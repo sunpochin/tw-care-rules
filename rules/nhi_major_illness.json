@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "effective_label_zh": "《全民健康保險保險對象免自行負擔費用辦法》附表一（民國 114 年 01 月 01 日以後適用，ICD-10-CM/PCS 2023 年版）",
+  "categories": [
+    {
+      "category_code": "1",
+      "title_zh": "一、需積極或長期治療之癌症",
+      "validity_zh": "三年（甲狀腺惡性腫瘤，以及口腔/口咽/下咽、乳房、子宮頸第一期）／五年（其他惡性腫瘤）",
+      "summary_plain_zh": "涵蓋常見需積極或長期治療的惡性腫瘤；不同癌別與期別核發效期不同（3 年或 5 年），效期內因該重大傷病就醫免部分負擔。",
+      "citations": [
+        {
+          "source_id": "l0060015_table1",
+          "article_or_section": "附表一 第一類（114年以後）",
+          "page_number": 13,
+          "verbatim_quote": "一、需積極或長期治療之癌症。",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+        },
+        {
+          "source_id": "l0060015_table1",
+          "article_or_section": "附表一 第一類(五)",
+          "page_number": 14,
+          "verbatim_quote": "(五)除(一)-(四)之其他惡性腫瘤 other malignant neoplasm 五年",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+        }
+      ]
+    },
+    {
+      "category_code": "2",
+      "title_zh": "二、遺傳性凝血因子缺乏",
+      "validity_zh": "永久",
+      "summary_plain_zh": "包含遺傳性第 VIII、IX、XI 及其他凝血因子缺乏症（如血友病）。",
+      "citations": [
+        {
+          "source_id": "l0060015_table1",
+          "article_or_section": "附表一 第二類（114年以後）",
+          "page_number": 14,
+          "verbatim_quote": "二、遺傳性凝血因子缺乏。 永久",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+        }
+      ]
+    },
+    {
+      "category_code": "4",
+      "title_zh": "四、慢性腎衰竭〔尿毒症〕，必須接受定期透析治療者",
+      "validity_zh": "永久（已確定需定期透析）／三個月（尚無法確定需定期透析）",
+      "summary_plain_zh": "申請時已確定須定期洗腎者核發永久效期；尚未確定者先核發三個月效期。",
+      "citations": [
+        {
+          "source_id": "l0060015_table1",
+          "article_or_section": "附表一 第四類（114年以後）",
+          "page_number": 14,
+          "verbatim_quote": "永久：申請時已確定需定期透析者 三個月：申請時尚無法確定需定期透析者",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+        }
+      ]
+    },
+    {
+      "category_code": "5",
+      "title_zh": "五、需終身治療之全身性自體免疫症候群",
+      "validity_zh": "永久",
+      "summary_plain_zh": "包含全身性紅斑狼瘡（SLE）、全身性硬化症、符合標準之類風濕關節炎、多發性肌炎、皮多肌炎及指定血管炎。",
+      "citations": [
+        {
+          "source_id": "l0060015_table1",
+          "article_or_section": "附表一 第五類（114年以後）",
+          "page_number": 15,
+          "verbatim_quote": "五、需終身治療之全身性自體免疫症候群。",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+        }
+      ]
+    },
+    {
+      "category_code": "28",
+      "title_zh": "二十八、運動神經元疾病（含 ALS 漸凍症例外）",
+      "validity_zh": "永久",
+      "summary_plain_zh": "原則上需達中度以上身障或須使用呼吸器；但經神經內科專科醫師診斷為肌萎縮性側索硬化症（ALS, G12.21）者，不受前述限制。",
+      "citations": [
+        {
+          "source_id": "l0060015_table1",
+          "article_or_section": "附表一 第二十八類（114年以後）",
+          "page_number": 26,
+          "verbatim_quote": "惟經神經內科專科醫師診斷為肌萎縮性側索硬化症者",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+        }
+      ]
+    },
+    {
+      "category_code": "30",
+      "title_zh": "三十、指定公告之罕見疾病",
+      "validity_zh": "永久",
+      "summary_plain_zh": "經中央主管機關依《罕見疾病防治及藥物法》第三條第一項指定公告之罕見疾病。",
+      "citations": [
+        {
+          "source_id": "l0060015_table1",
+          "article_or_section": "附表一 第三十類（114年以後）",
+          "page_number": 26,
+          "verbatim_quote": "三十、經中央主管機關依罕見疾病防治及藥物法第三條第一項指定公",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+        }
+      ]
+    }
+  ]
+}

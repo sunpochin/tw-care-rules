@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "effective_label_zh": "《長期照顧服務申請及給付辦法》（民國 114 年 06 月 19 日修正；第二組智慧科技輔具自民國 115 年 07 月 01 日施行）",
+  "prior_approval_warning_zh": "請先撥打 1966 長照專線或洽各縣市長期照顧管理中心，完成失能等級評估並取得核定計畫後，再向特約單位預約服務、購買輔具或施作居家無障礙改善；自行先購買或施工通常無法追溯核銷。",
+  "tiers": [
+    {
+      "cms_level": 2,
+      "care_professional_monthly_ntd": 10020,
+      "transportation_monthly_min_ntd": 1680,
+      "transportation_monthly_max_ntd": 2400,
+      "respite_yearly_ntd": 32340,
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 CMS 第 2 級",
+          "page_number": 1,
+          "verbatim_quote": "第二級 10,020",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        },
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 交通接送與喘息服務",
+          "page_number": 1,
+          "verbatim_quote": "1,680 1,840 2,000 2,400 40,000 60,000 32,340",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "cms_level": 3,
+      "care_professional_monthly_ntd": 15460,
+      "transportation_monthly_min_ntd": 1680,
+      "transportation_monthly_max_ntd": 2400,
+      "respite_yearly_ntd": 32340,
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 CMS 第 3 級",
+          "page_number": 1,
+          "verbatim_quote": "第三級 15,460",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "cms_level": 4,
+      "care_professional_monthly_ntd": 18580,
+      "transportation_monthly_min_ntd": 1680,
+      "transportation_monthly_max_ntd": 2400,
+      "respite_yearly_ntd": 32340,
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 CMS 第 4 級",
+          "page_number": 1,
+          "verbatim_quote": "第四級 18,580",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "cms_level": 5,
+      "care_professional_monthly_ntd": 24100,
+      "transportation_monthly_min_ntd": 1680,
+      "transportation_monthly_max_ntd": 2400,
+      "respite_yearly_ntd": 32340,
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 CMS 第 5 級",
+          "page_number": 1,
+          "verbatim_quote": "第五級 24,100",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "cms_level": 6,
+      "care_professional_monthly_ntd": 28070,
+      "transportation_monthly_min_ntd": 1680,
+      "transportation_monthly_max_ntd": 2400,
+      "respite_yearly_ntd": 32340,
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 CMS 第 6 級",
+          "page_number": 1,
+          "verbatim_quote": "第六級 28,070",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "cms_level": 7,
+      "care_professional_monthly_ntd": 32090,
+      "transportation_monthly_min_ntd": 1680,
+      "transportation_monthly_max_ntd": 2400,
+      "respite_yearly_ntd": 48510,
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 CMS 第 7 級",
+          "page_number": 1,
+          "verbatim_quote": "第七級 32,090 48,510",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "cms_level": 8,
+      "care_professional_monthly_ntd": 36180,
+      "transportation_monthly_min_ntd": 1680,
+      "transportation_monthly_max_ntd": 2400,
+      "respite_yearly_ntd": 48510,
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 CMS 第 8 級",
+          "page_number": 1,
+          "verbatim_quote": "第八級 36,180",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    }
+  ],
+  "assistive_options": [
+    {
+      "id": "group1_standard",
+      "label_zh": "第一組：一般輔具及居家無障礙（每 3 年 40,000 元）",
+      "quota_ntd": 40000,
+      "cycle_years": 3,
+      "summary_zh": "依附表四一般輔具及居家無障礙環境改善服務項目申請，每三年上限 4 萬元（仍受各單項補助上限與使用年限規範）。",
+      "effective_note_zh": "常態適用。",
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 備註三（一）",
+          "page_number": 1,
+          "verbatim_quote": "第一組給付項目：依附表四輔具及居家無障礙環境改善服務項目定之。",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "id": "group2_smart_tech",
+      "label_zh": "第二組：智慧科技輔具方案（每 3 年 60,000 元，擇一）",
+      "quota_ntd": 60000,
+      "cycle_years": 3,
+      "summary_zh": "包含 EA01、EB01-EB03、居家無障礙 FA08 至 FA44（三年期間以 2 萬元為限）及附表四之一智慧科技輔具 EI01 至 EI05（須甲類輔具評估人員評估）。",
+      "effective_note_zh": "自中華民國 115 年 7 月 1 日施行；115 年 6 月 30 日以前已獲第一組給付者，須滿三年後始得改申第二組。",
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 備註二",
+          "page_number": 1,
+          "verbatim_quote": "本表輔具及居家無障礙環境改善服務第二組規定，自中華民國一百十五年七月一日施行。",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        },
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 備註三（二）",
+          "page_number": 1,
+          "verbatim_quote": "其中居家無障礙環境改善服務給付額度，於三年期間，以二萬元為限。",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        },
+        {
+          "source_id": "l0070059_table4_1",
+          "article_or_section": "附表四之一 通則三",
+          "page_number": 1,
+          "verbatim_quote": "本表組合內容應依中央主管機關公告之智慧科技輔具評估報告書評定，並由甲類輔具評估人員出具評估報告",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    }
+  ],
+  "copay_rates": [
+    {
+      "service_code": "care_professional",
+      "label_zh": "照顧及專業服務（B、C 碼）",
+      "period_label_zh": "每月",
+      "low_pct": 0,
+      "mid_low_pct": 5,
+      "general_pct": 16,
+      "note_zh": "低收入戶 0%、中低收入戶 5%、一般戶 16%；超過每月給付額度部分全額自費。",
+      "citations": [
+        {
+          "source_id": "l0070059_table5",
+          "article_or_section": "附表五 部分負擔比率",
+          "page_number": 1,
+          "verbatim_quote": "0 5 16 0 10 30 0 9 27 0 8 25 0 7 21 0 10 30 0 5 16",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "service_code": "transportation",
+      "label_zh": "交通接送服務（D 碼）",
+      "period_label_zh": "每月",
+      "low_pct": 0,
+      "mid_low_pct": 10,
+      "general_pct": 30,
+      "note_zh": "此處試算採第一區比率（0% / 10% / 30%）；第二區為 0% / 9% / 27%、第三區為 0% / 8% / 25%、第四區為 0% / 7% / 21%（分區見附表三）。",
+      "citations": [
+        {
+          "source_id": "l0070059_table5",
+          "article_or_section": "附表五 交通接送分區部分負擔",
+          "page_number": 1,
+          "verbatim_quote": "0 10 30 0 9 27 0 8 25 0 7 21",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "service_code": "assistive_home",
+      "label_zh": "輔具及居家無障礙環境改善（E、F 碼）",
+      "period_label_zh": "每 3 年",
+      "low_pct": 0,
+      "mid_low_pct": 10,
+      "general_pct": 30,
+      "note_zh": "低收入戶 0%、中低收入戶 10%、一般戶 30%；居住原民區或離島之智慧科技輔具租賃另享免部分負擔等規定（詳附表四之一通則六）。",
+      "citations": [
+        {
+          "source_id": "l0070059_table5",
+          "article_or_section": "附表五 輔具部分負擔",
+          "page_number": 1,
+          "verbatim_quote": "0 10 30 0 5 16",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "service_code": "respite",
+      "label_zh": "家庭照顧者支持服務之喘息服務（G 碼）",
+      "period_label_zh": "每年",
+      "low_pct": 0,
+      "mid_low_pct": 5,
+      "general_pct": 16,
+      "note_zh": "低收入戶 0%、中低收入戶 5%、一般戶 16%；CMS 7–8 級每年額度提高至 48,510 元。",
+      "citations": [
+        {
+          "source_id": "l0070059_table5",
+          "article_or_section": "附表五 喘息服務部分負擔",
+          "page_number": 1,
+          "verbatim_quote": "部分負擔費用以小數點後無條件捨去計算。",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    }
+  ],
+  "notes_zh": [
+    "評估結果第 1 級為身體或心智未失能者，不納入長照給付範圍。",
+    "法定部分負擔金額採小數點後無條件捨去計算。",
+    "交通接送每月給付額度依戶籍所在區域分四區（第一區 1,680 元、第二區 1,840 元、第三區 2,000 元、第四區 2,400 元）。"
+  ]
+}

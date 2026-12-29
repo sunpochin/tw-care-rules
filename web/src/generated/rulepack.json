@@ -1,0 +1,1616 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-29T19:20:52Z",
+  "disclaimer_zh": "本工具僅協助民眾閱讀政府公開法規與整理就醫／申請提問清單，不構成醫療診斷、用藥建議或補助核定保證。實際健保給付與補助金額，請以主治醫師評估、中央健康保險署及各縣市主管機關最新核定為準。",
+  "sources": [
+    {
+      "id": "l0070059_table2",
+      "pcode": "L0070059",
+      "law_title": "長期照顧服務申請及給付辦法",
+      "attachment_title": "附表二 長照需要等級及長照服務給付項目之額度.PDF",
+      "amended_date_roc": "民國 114 年 06 月 19 日",
+      "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+      "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000398330&lan=C",
+      "local_filename": "L0070059_table2.pdf",
+      "sha256": "981cac6de424615936c1f88a15cc590892815649592261d17faacc868f7e999c",
+      "page_count": 1,
+      "fetched_at_utc": "2026-12-29T19:17:36Z"
+    },
+    {
+      "id": "l0070059_table4",
+      "pcode": "L0070059",
+      "law_title": "長期照顧服務申請及給付辦法",
+      "attachment_title": "附表四 照顧組合表.PDF",
+      "amended_date_roc": "民國 114 年 06 月 19 日",
+      "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+      "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000398331&lan=C",
+      "local_filename": "L0070059_table4.pdf",
+      "sha256": "78df59bc8828b7495da524a445c9a000e7bd20b7ce12b41f8b1a47705d95a9e4",
+      "page_count": 53,
+      "fetched_at_utc": "2026-12-29T19:17:36Z"
+    },
+    {
+      "id": "l0070059_table4_1",
+      "pcode": "L0070059",
+      "law_title": "長期照顧服務申請及給付辦法",
+      "attachment_title": "附表四之一 照顧組合表–智慧科技輔具.PDF",
+      "amended_date_roc": "民國 114 年 06 月 19 日",
+      "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+      "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000398332&lan=C",
+      "local_filename": "L0070059_table4_1.pdf",
+      "sha256": "0a14f07d06ed3b1dc4b74a43e39eba101d7a702463b38e8c53f78962db543e8e",
+      "page_count": 4,
+      "fetched_at_utc": "2026-12-29T19:17:36Z"
+    },
+    {
+      "id": "l0070059_table5",
+      "pcode": "L0070059",
+      "law_title": "長期照顧服務申請及給付辦法",
+      "attachment_title": "附表五 部分負擔比率.PDF",
+      "amended_date_roc": "民國 114 年 06 月 19 日",
+      "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+      "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000398333&lan=C",
+      "local_filename": "L0070059_table5.pdf",
+      "sha256": "43817b11e7bcf915299de52233b804287ed490ca267b80ddf8469da84b717576",
+      "page_count": 1,
+      "fetched_at_utc": "2026-12-29T19:17:36Z"
+    },
+    {
+      "id": "l0060035_annex6",
+      "pcode": "L0060035",
+      "law_title": "全民健康保險藥物給付項目及支付標準",
+      "attachment_title": "附件六 藥品給付規定.PDF",
+      "amended_date_roc": "民國 115 年 08 月 24 日",
+      "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035",
+      "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000423552&lan=C",
+      "local_filename": "L0060035_annex6_drug_rules.pdf",
+      "sha256": "5fa609978093631d6edba6484faa8a6bfc0c50057824829109bdb56f7f820df7",
+      "page_count": 136,
+      "fetched_at_utc": "2026-12-29T19:17:36Z"
+    },
+    {
+      "id": "l0060015_table1",
+      "pcode": "L0060015",
+      "law_title": "全民健康保險保險對象免自行負擔費用辦法",
+      "attachment_title": "附表一：全民健康保險重大傷病項目及其證明有效期限.PDF",
+      "amended_date_roc": "民國 113 年 09 月 16 日",
+      "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015",
+      "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000375263&lan=C",
+      "local_filename": "L0060015_table1_major_illness.pdf",
+      "sha256": "b01e360f9b916f0ab0f24f2ece351366b453351917ecd69a37dfc6a2ce444811",
+      "page_count": 27,
+      "fetched_at_utc": "2026-12-29T19:17:36Z"
+    }
+  ],
+  "verification": {
+    "strict_pdf_verified": true,
+    "total_citations": 53,
+    "verified_source_count": 6,
+    "verified_at_utc": "2026-12-29T19:20:52Z"
+  },
+  "ltc": {
+    "schema_version": "1.0",
+    "effective_label_zh": "《長期照顧服務申請及給付辦法》（民國 114 年 06 月 19 日修正；第二組智慧科技輔具自民國 115 年 07 月 01 日施行）",
+    "prior_approval_warning_zh": "請先撥打 1966 長照專線或洽各縣市長期照顧管理中心，完成失能等級評估並取得核定計畫後，再向特約單位預約服務、購買輔具或施作居家無障礙改善；自行先購買或施工通常無法追溯核銷。",
+    "tiers": [
+      {
+        "cms_level": 2,
+        "care_professional_monthly_ntd": 10020,
+        "transportation_monthly_min_ntd": 1680,
+        "transportation_monthly_max_ntd": 2400,
+        "respite_yearly_ntd": 32340,
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 CMS 第 2 級",
+            "page_number": 1,
+            "verbatim_quote": "第二級 10,020",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          },
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 交通接送與喘息服務",
+            "page_number": 1,
+            "verbatim_quote": "1,680 1,840 2,000 2,400 40,000 60,000 32,340",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "cms_level": 3,
+        "care_professional_monthly_ntd": 15460,
+        "transportation_monthly_min_ntd": 1680,
+        "transportation_monthly_max_ntd": 2400,
+        "respite_yearly_ntd": 32340,
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 CMS 第 3 級",
+            "page_number": 1,
+            "verbatim_quote": "第三級 15,460",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "cms_level": 4,
+        "care_professional_monthly_ntd": 18580,
+        "transportation_monthly_min_ntd": 1680,
+        "transportation_monthly_max_ntd": 2400,
+        "respite_yearly_ntd": 32340,
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 CMS 第 4 級",
+            "page_number": 1,
+            "verbatim_quote": "第四級 18,580",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "cms_level": 5,
+        "care_professional_monthly_ntd": 24100,
+        "transportation_monthly_min_ntd": 1680,
+        "transportation_monthly_max_ntd": 2400,
+        "respite_yearly_ntd": 32340,
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 CMS 第 5 級",
+            "page_number": 1,
+            "verbatim_quote": "第五級 24,100",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "cms_level": 6,
+        "care_professional_monthly_ntd": 28070,
+        "transportation_monthly_min_ntd": 1680,
+        "transportation_monthly_max_ntd": 2400,
+        "respite_yearly_ntd": 32340,
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 CMS 第 6 級",
+            "page_number": 1,
+            "verbatim_quote": "第六級 28,070",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "cms_level": 7,
+        "care_professional_monthly_ntd": 32090,
+        "transportation_monthly_min_ntd": 1680,
+        "transportation_monthly_max_ntd": 2400,
+        "respite_yearly_ntd": 48510,
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 CMS 第 7 級",
+            "page_number": 1,
+            "verbatim_quote": "第七級 32,090 48,510",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "cms_level": 8,
+        "care_professional_monthly_ntd": 36180,
+        "transportation_monthly_min_ntd": 1680,
+        "transportation_monthly_max_ntd": 2400,
+        "respite_yearly_ntd": 48510,
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 CMS 第 8 級",
+            "page_number": 1,
+            "verbatim_quote": "第八級 36,180",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      }
+    ],
+    "assistive_options": [
+      {
+        "id": "group1_standard",
+        "label_zh": "第一組：一般輔具及居家無障礙（每 3 年 40,000 元）",
+        "quota_ntd": 40000,
+        "cycle_years": 3,
+        "summary_zh": "依附表四一般輔具及居家無障礙環境改善服務項目申請，每三年上限 4 萬元（仍受各單項補助上限與使用年限規範）。",
+        "effective_note_zh": "常態適用。",
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 備註三（一）",
+            "page_number": 1,
+            "verbatim_quote": "第一組給付項目：依附表四輔具及居家無障礙環境改善服務項目定之。",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "id": "group2_smart_tech",
+        "label_zh": "第二組：智慧科技輔具方案（每 3 年 60,000 元，擇一）",
+        "quota_ntd": 60000,
+        "cycle_years": 3,
+        "summary_zh": "包含 EA01、EB01-EB03、居家無障礙 FA08 至 FA44（三年期間以 2 萬元為限）及附表四之一智慧科技輔具 EI01 至 EI05（須甲類輔具評估人員評估）。",
+        "effective_note_zh": "自中華民國 115 年 7 月 1 日施行；115 年 6 月 30 日以前已獲第一組給付者，須滿三年後始得改申第二組。",
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 備註二",
+            "page_number": 1,
+            "verbatim_quote": "本表輔具及居家無障礙環境改善服務第二組規定，自中華民國一百十五年七月一日施行。",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          },
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 備註三（二）",
+            "page_number": 1,
+            "verbatim_quote": "其中居家無障礙環境改善服務給付額度，於三年期間，以二萬元為限。",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          },
+          {
+            "source_id": "l0070059_table4_1",
+            "article_or_section": "附表四之一 通則三",
+            "page_number": 1,
+            "verbatim_quote": "本表組合內容應依中央主管機關公告之智慧科技輔具評估報告書評定，並由甲類輔具評估人員出具評估報告",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      }
+    ],
+    "copay_rates": [
+      {
+        "service_code": "care_professional",
+        "label_zh": "照顧及專業服務（B、C 碼）",
+        "period_label_zh": "每月",
+        "low_pct": 0,
+        "mid_low_pct": 5,
+        "general_pct": 16,
+        "note_zh": "低收入戶 0%、中低收入戶 5%、一般戶 16%；超過每月給付額度部分全額自費。",
+        "citations": [
+          {
+            "source_id": "l0070059_table5",
+            "article_or_section": "附表五 部分負擔比率",
+            "page_number": 1,
+            "verbatim_quote": "0 5 16 0 10 30 0 9 27 0 8 25 0 7 21 0 10 30 0 5 16",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "service_code": "transportation",
+        "label_zh": "交通接送服務（D 碼）",
+        "period_label_zh": "每月",
+        "low_pct": 0,
+        "mid_low_pct": 10,
+        "general_pct": 30,
+        "note_zh": "此處試算採第一區比率（0% / 10% / 30%）；第二區為 0% / 9% / 27%、第三區為 0% / 8% / 25%、第四區為 0% / 7% / 21%（分區見附表三）。",
+        "citations": [
+          {
+            "source_id": "l0070059_table5",
+            "article_or_section": "附表五 交通接送分區部分負擔",
+            "page_number": 1,
+            "verbatim_quote": "0 10 30 0 9 27 0 8 25 0 7 21",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "service_code": "assistive_home",
+        "label_zh": "輔具及居家無障礙環境改善（E、F 碼）",
+        "period_label_zh": "每 3 年",
+        "low_pct": 0,
+        "mid_low_pct": 10,
+        "general_pct": 30,
+        "note_zh": "低收入戶 0%、中低收入戶 10%、一般戶 30%；居住原民區或離島之智慧科技輔具租賃另享免部分負擔等規定（詳附表四之一通則六）。",
+        "citations": [
+          {
+            "source_id": "l0070059_table5",
+            "article_or_section": "附表五 輔具部分負擔",
+            "page_number": 1,
+            "verbatim_quote": "0 10 30 0 5 16",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "service_code": "respite",
+        "label_zh": "家庭照顧者支持服務之喘息服務（G 碼）",
+        "period_label_zh": "每年",
+        "low_pct": 0,
+        "mid_low_pct": 5,
+        "general_pct": 16,
+        "note_zh": "低收入戶 0%、中低收入戶 5%、一般戶 16%；CMS 7–8 級每年額度提高至 48,510 元。",
+        "citations": [
+          {
+            "source_id": "l0070059_table5",
+            "article_or_section": "附表五 喘息服務部分負擔",
+            "page_number": 1,
+            "verbatim_quote": "部分負擔費用以小數點後無條件捨去計算。",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      }
+    ],
+    "notes_zh": [
+      "評估結果第 1 級為身體或心智未失能者，不納入長照給付範圍。",
+      "法定部分負擔金額採小數點後無條件捨去計算。",
+      "交通接送每月給付額度依戶籍所在區域分四區（第一區 1,680 元、第二區 1,840 元、第三區 2,000 元、第四區 2,400 元）。"
+    ]
+  },
+  "local_subsidies": {
+    "schema_version": "1.0",
+    "status_note_zh": "本版 MVP 已 100% 完成中央《長期照顧服務申請及給付辦法》（L0070059）官方 PDF 逐字驗證。各縣市敬老假牙等地方加碼補助頁（如北市、新北等）於本次自動化探測遇到 404 或空回應，為避免收錄未經逐字核對的補助金額，目前誠實保留空清單，待以人工匯入官方簡章 PDF 後納入嚴格驗證。",
+    "programs": []
+  },
+  "nhi_oncology": {
+    "schema_version": "1.0",
+    "effective_label_zh": "《全民健康保險藥物給付項目及支付標準》附件六「藥品給付規定」（民國 115 年 01 月份內容，法規修正日期 民國 115 年 08 月 24 日）",
+    "drugs": [
+      {
+        "id": "trastuzumab_9_18",
+        "section_code": "9.18",
+        "drug_generic_name": "Trastuzumab",
+        "drug_display_zh": "Trastuzumab（如 Herceptin，HER2 標靶）",
+        "cancer_types_zh": [
+          "乳癌",
+          "胃癌"
+        ],
+        "summary_plain_zh": "主要用於 HER2 過度表現（IHC 3+ 或 FISH+）的早期乳癌、轉移性乳癌，以及未接受化療的轉移性胃癌；所有適應症皆須經事前審查核准後使用，且早期與晚期療程上限與重新審查週期不同。",
+        "latest_effective_note_zh": "條文最近修訂註記至 114/12/1（早期乳癌）、114/5/1（事前審查週期）。",
+        "questions": [
+          {
+            "id": "indication",
+            "prompt_zh": "目前的診斷與期別屬於哪一種？",
+            "help_zh": null,
+            "input_type": "single_select",
+            "options": [
+              {
+                "value": "early_breast_ln_pos",
+                "label_zh": "早期乳癌（有腋下淋巴結轉移、無遠處臟器轉移）"
+              },
+              {
+                "value": "early_breast_ln_neg",
+                "label_zh": "早期乳癌（無腋下淋巴結轉移）"
+              },
+              {
+                "value": "metastatic_breast",
+                "label_zh": "轉移性乳癌"
+              },
+              {
+                "value": "metastatic_gastric",
+                "label_zh": "轉移性胃腺癌／胃食道接合處腺癌"
+              }
+            ]
+          },
+          {
+            "id": "her2_positive",
+            "prompt_zh": "病理報告是否顯示 HER2 過度表現（IHC 3+ 或 FISH+）？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "er_negative",
+            "prompt_zh": "（早期無淋巴結轉移乳癌）雌激素受體（ER）是否為陰性？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "tumor_gt_2cm",
+            "prompt_zh": "（早期無淋巴結轉移乳癌）腫瘤是否大於 2 公分？",
+            "help_zh": "需經乳房超音波、乳房 X 光攝影或核磁共振診斷。",
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "prior_chemo",
+            "prompt_zh": "是否曾接受過化學治療？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "prior_trastuzumab",
+            "prompt_zh": "先前是否曾使用過 trastuzumab？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          }
+        ],
+        "eligibility_branches": [
+          {
+            "id": "early_breast_ln_pos",
+            "title_zh": "早期乳癌（有腋下淋巴結轉移）輔助性治療",
+            "plain_explanation_zh": "須具 HER2 過度表現、有腋下淋巴結轉移且無遠處臟器轉移，並於外科手術前後或化療後作為輔助治療。手術後若達 pCR 或 non-pCR，合併計算總療程以 18 個療程為上限。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "需經事前審查核准；早期乳癌核准後每 24 週須檢附療效評估資料再次申請。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "indication",
+                  "value": "early_breast_ln_pos",
+                  "label_zh": "早期乳癌且具腋下淋巴結轉移、無遠處轉移"
+                },
+                {
+                  "op": "eq",
+                  "field": "her2_positive",
+                  "value": true,
+                  "label_zh": "HER2 過度表現（IHC 3+ 或 FISH+）"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "術後達 pCR：合併相關抗 HER2 製劑總療程上限 18 個療程。",
+              "術後未達 pCR（non-pCR）：與 trastuzumab emtansine 合併計算總療程上限 18 個療程（其中 trastuzumab emtansine 上限 14 個療程）。"
+            ],
+            "doctor_questions_zh": [
+              "我的病理報告是 IHC 3+ 還是 FISH+？是否有腋下淋巴結轉移紀錄？",
+              "手術後屬於 pCR 還是 non-pCR？會影響合併計算的 18 個療程規劃嗎？",
+              "院方何時送事前審查？後續每 24 週需要準備哪些追蹤評估？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.18.1.(1)",
+                "page_number": 53,
+                "verbatim_quote": "具 HER2過度表現(IHC3+或 FISH+)，且具腋下淋巴結轉移但無遠處臟器轉移之早期乳癌患者，作為輔助性治療用藥",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.18.4",
+                "page_number": 54,
+                "verbatim_quote": "經事前審查核准後使用，核准後早期乳癌及轉移性胃癌每24週、晚期乳癌每18週須檢附療效評估資料再次申請",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "early_breast_ln_neg",
+            "title_zh": "早期乳癌（無腋下淋巴結轉移）輔助性治療",
+            "plain_explanation_zh": "即使無腋下淋巴結轉移，若同時符合 HER2 陽性、ER 陰性且腫瘤大於 2 公分，仍可申請作為輔助性治療；達 pCR 者上限 9 個療程。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "需經事前審查核准；核准後每 24 週須檢附療效評估資料再次申請。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "indication",
+                  "value": "early_breast_ln_neg",
+                  "label_zh": "早期乳癌且未發生腋下淋巴結轉移"
+                },
+                {
+                  "op": "eq",
+                  "field": "her2_positive",
+                  "value": true,
+                  "label_zh": "HER2 過度表現（IHC 3+ 或 FISH+）"
+                },
+                {
+                  "op": "eq",
+                  "field": "er_negative",
+                  "value": true,
+                  "label_zh": "雌激素受體（ER）陰性"
+                },
+                {
+                  "op": "eq",
+                  "field": "tumor_gt_2cm",
+                  "value": true,
+                  "label_zh": "腫瘤大於 2 公分（影像診斷確認）"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "術後達 pCR：手術前後以 9 個療程為上限。",
+              "術後為 non-pCR：與 trastuzumab emtansine 合併上限 18 個療程（trastuzumab emtansine 上限 14 個療程）。"
+            ],
+            "doctor_questions_zh": [
+              "病理報告中 ER 是否確認為陰性，且影像上的腫瘤尺寸是否大於 2 公分？",
+              "依我的狀況，術後健保給付上限是 9 個療程還是合併 18 個療程？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.18.1.(2)",
+                "page_number": 53,
+                "verbatim_quote": "Ⅱ.雌激素受體（ER)為陰性。 Ⅲ.腫瘤大於2公分。須經乳房超音波或乳房 X 光攝影或核磁共振診斷。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.18.1.(2).Ⅴ",
+                "page_number": 53,
+                "verbatim_quote": "外科手術後達病理上緩解(pCR)，本藥品使用於外科手術前後以9個療程為上限。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "metastatic_breast_first_use",
+            "title_zh": "轉移性乳癌（先前未使用過 trastuzumab）",
+            "plain_explanation_zh": "HER2 過度表現的轉移性乳癌病人，先前未用過 trastuzumab 者可依是否曾化療選擇單用或併用紫杉醇類藥物。（註：若先前曾併用 pertuzumab 達 18 個月上限且未惡化者另有例外條款。）",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "需經事前審查核准；晚期乳癌核准後每 18 週須檢附療效評估資料再次申請。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "indication",
+                  "value": "metastatic_breast",
+                  "label_zh": "轉移性乳癌"
+                },
+                {
+                  "op": "eq",
+                  "field": "her2_positive",
+                  "value": true,
+                  "label_zh": "HER2 過度表現（IHC 3+ 或 FISH+）"
+                },
+                {
+                  "op": "eq",
+                  "field": "prior_trastuzumab",
+                  "value": false,
+                  "label_zh": "先前未使用過 trastuzumab"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "曾接受一次以上化療者：單獨使用；未曾化療者：與 paclitaxel 或 docetaxel 併用。",
+              "若有疾病惡化情形即不應再行申請。"
+            ],
+            "doctor_questions_zh": [
+              "依目前是否曾化療，我要走單用還是併用 paclitaxel / docetaxel？",
+              "如果以前用過 pertuzumab 合併方案，是否符合 18 個月未惡化的再次申請例外？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.18.2.(3)",
+                "page_number": 53,
+                "verbatim_quote": "轉移性乳癌且 HER2過度表現之病人，僅限先前未使用過本藥品者方可使用。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "metastatic_gastric",
+            "title_zh": "轉移性胃癌（限 IV 劑型，未曾化療）",
+            "plain_explanation_zh": "限靜脈注射劑型（IV），須合併 capecitabine（或 5-fluorouracil）及 cisplatin，用於未曾接受化療且 HER2 過度表現之轉移性胃腺癌或胃食道接合處腺癌。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "需經事前審查核准；轉移性胃癌核准後每 24 週須檢附療效評估資料再次申請。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "indication",
+                  "value": "metastatic_gastric",
+                  "label_zh": "轉移性胃腺癌或胃食道接合處腺癌"
+                },
+                {
+                  "op": "eq",
+                  "field": "her2_positive",
+                  "value": true,
+                  "label_zh": "HER2 過度表現（IHC 3+ 或 FISH+）"
+                },
+                {
+                  "op": "eq",
+                  "field": "prior_chemo",
+                  "value": false,
+                  "label_zh": "未曾接受過化學治療"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "限 IV 劑型並合併指定化療處方。",
+              "每 24 週須重新檢附療效評估資料申請續用。"
+            ],
+            "doctor_questions_zh": [
+              "胃癌病理切片的 HER2 檢測結果是否達 IHC 3+ 或 FISH+？",
+              "併用化療會採用 capecitabine 還是 5-FU 加 cisplatin？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.18.3",
+                "page_number": 53,
+                "verbatim_quote": "適用於未曾接受過化學治療之 HER2過度表現(IHC3+或 FISH+)轉移性胃腺癌(或胃食道接合處腺癌)的治療。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          }
+        ],
+        "general_doctor_questions_zh": [
+          "若不符合目前給付條件，是否有其他健保給付的抗 HER2 藥物或替代方案？"
+        ],
+        "citations": [
+          {
+            "source_id": "l0060035_annex6",
+            "article_or_section": "9.18 標題",
+            "page_number": 53,
+            "verbatim_quote": "9.18.Trastuzumab (如 Herceptin)",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          }
+        ]
+      },
+      {
+        "id": "erlotinib_9_29",
+        "section_code": "9.29",
+        "drug_generic_name": "Erlotinib",
+        "drug_display_zh": "Erlotinib（如 Tarceva，EGFR 肺腺癌標靶）",
+        "cancer_types_zh": [
+          "非小細胞肺癌",
+          "肺腺癌"
+        ],
+        "summary_plain_zh": "涵蓋 EGFR-TK 突變局部侵犯性或轉移性肺腺癌第一線、含鉑化療後穩定之維持療法、以及非小細胞肺癌二／三線治療；另有腦轉移且帶 Exon 21 L858R 突變併用 bevacizumab 之第一線條件。",
+        "latest_effective_note_zh": "條文最近修訂註記至 114/4/1。",
+        "questions": [
+          {
+            "id": "line",
+            "prompt_zh": "目前預計在哪一個治療階段使用？",
+            "help_zh": null,
+            "input_type": "single_select",
+            "options": [
+              {
+                "value": "first_line_mono",
+                "label_zh": "第一線單獨使用（肺腺癌）"
+              },
+              {
+                "value": "maintenance",
+                "label_zh": "含鉑第一線化療 4 個週期後維持療法"
+              },
+              {
+                "value": "second_line",
+                "label_zh": "第二線治療（第一線化療失敗惡化）"
+              },
+              {
+                "value": "third_line",
+                "label_zh": "第三線治療（含鉑與紫杉醇皆失敗惡化）"
+              }
+            ]
+          },
+          {
+            "id": "egfr_tk_mutant",
+            "prompt_zh": "基因檢測是否確認具有 EGFR-TK 突變？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "stage_advanced_adeno",
+            "prompt_zh": "是否為第 IIIB、IIIC 或第 IV 期（局部侵犯性或轉移性）肺腺癌？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "stable_after_4_platinum",
+            "prompt_zh": "是否已完成 4 個週期含鉑第一線化療且腫瘤範圍穩定（SD）？",
+            "help_zh": "條文特別排除 PR（部分緩解）或 CR（完全緩解），須為 stable disease。",
+            "input_type": "boolean",
+            "options": []
+          }
+        ],
+        "eligibility_branches": [
+          {
+            "id": "first_line_egfr",
+            "title_zh": "第一線單獨使用：EGFR-TK 突變晚期肺腺癌",
+            "plain_explanation_zh": "限單獨使用於第 IIIB、IIIC 或第 IV 期且具 EGFR-TK 突變之肺腺癌病患，並須檢附符合通則十二之 EGFR 基因檢測報告；不得與 gefitinib、afatinib 併用。",
+            "prior_auth_required": false,
+            "prior_auth_note_zh": "本條未明文要求送事前審查，但須檢附 EGFR 基因檢測結果報告（符合通則十二）；每次處方以 4 週為限，實際申報請與院方確認。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "line",
+                  "value": "first_line_mono",
+                  "label_zh": "預計作為第一線單獨使用"
+                },
+                {
+                  "op": "eq",
+                  "field": "egfr_tk_mutant",
+                  "value": true,
+                  "label_zh": "具有 EGFR-TK 突變"
+                },
+                {
+                  "op": "eq",
+                  "field": "stage_advanced_adeno",
+                  "value": true,
+                  "label_zh": "第 IIIB、IIIC 或第 IV 期肺腺癌"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "每次處方以 4 週為限；每 8 至 12 週需進行完整療效評估。",
+              "第一線與 osimertinib、dacomitinib 僅得擇一使用，除因耐受性不良不得互換。"
+            ],
+            "doctor_questions_zh": [
+              "我的 EGFR 突變位點是 Exon 19 Del、Exon 21 L858R，還是其他少見突變？",
+              "我有沒有符合併用 bevacizumab（針對腦轉移且 L858R）或改用 osimertinib／dacomitinib 的條件？",
+              "一旦選擇本藥作為第一線，未來換藥會有什麼限制？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.29.1.(1)",
+                "page_number": 54,
+                "verbatim_quote": "適用於具有 EGFR-TK 突變之局部侵犯性或轉移性(即第ⅢB、ⅢC 或第Ⅳ期)之肺腺癌病患之第一線治療，需檢附 EGFR 基因檢測結果報告",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.29.3.(6)",
+                "page_number": 55,
+                "verbatim_quote": "本藥品於第一線使用時，與 osimertinib 及 dacomitinib 僅得擇一使用，除因耐受性不良，不得互換。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "maintenance_sd",
+            "title_zh": "含鉑第一線化療後維持療法（限 SD）",
+            "plain_explanation_zh": "完成 4 個週期含鉑第一線化療後，影像證實腫瘤維持穩定（stable disease，不含 PR 或 CR）之局部晚期或轉移性肺腺癌維持療法。",
+            "prior_auth_required": false,
+            "prior_auth_note_zh": "病歷應留存病理報告及 4 個週期含鉑化療後之影像診斷證明。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "line",
+                  "value": "maintenance",
+                  "label_zh": "作為維持療法"
+                },
+                {
+                  "op": "eq",
+                  "field": "stable_after_4_platinum",
+                  "value": true,
+                  "label_zh": "4 週期含鉑化療後腫瘤範圍穩定（SD）"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "條文排除部分緩解（PR）與完全緩解（CR），僅適用 stable disease。",
+              "每次處方以 4 週為限，每 4 週需追蹤影像、每 8 至 12 週完整評估。"
+            ],
+            "doctor_questions_zh": [
+              "我目前的影像報告判定是 SD（穩定），還是 PR（部分緩解）？",
+              "若後續需追蹤，每 4 週的影像檢查怎麼安排？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.29.1.(2)",
+                "page_number": 54,
+                "verbatim_quote": "已接受4個週期 platinum 類第一線化學療法後，腫瘤範圍穩定(stable disease，不含 partial response 或 complete response)之局部晚期或轉移性肺腺癌的維持療法。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "second_or_third_line",
+            "title_zh": "第二線／第三線用藥（化療失敗惡化後）",
+            "plain_explanation_zh": "第二線須曾接受含鉑第一線化療（或 70 歲以上第一線化療）後仍局部惡化或轉移（腺性 NSCLC）；第三線須已接受含鉑及 docetaxel 或 paclitaxel 治療後仍惡化。",
+            "prior_auth_required": false,
+            "prior_auth_note_zh": "病歷應留存病理報告、先前化學治療證明及疾病惡化影像證明。",
+            "condition": {
+              "op": "in",
+              "field": "line",
+              "values": [
+                "second_line",
+                "third_line"
+              ],
+              "label_zh": "屬於第二線或第三線治療階段"
+            },
+            "key_limits_zh": [
+              "不得與 gefitinib 及 afatinib 併用。",
+              "需備妥先前化療紀錄與目前疾病惡化之影像診斷證明。"
+            ],
+            "doctor_questions_zh": [
+              "病歷上的先前化療紀錄與目前影像惡化證明是否齊全？",
+              "是否曾檢驗過抗藥性突變以評估其他二線標靶選項？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.29.1.(3)-(4)",
+                "page_number": 54,
+                "verbatim_quote": "先前已使用過 platinum 類及 docetaxel 或 paclitaxel 化學治療後，但仍局部惡化或轉移之非小細胞肺癌之第三線用藥。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          }
+        ],
+        "general_doctor_questions_zh": [
+          "除 erlotinib 外，健保目前還有哪些同類第一線 EGFR 標靶可供擇一比較副作用？"
+        ],
+        "citations": [
+          {
+            "source_id": "l0060035_annex6",
+            "article_or_section": "9.29 標題",
+            "page_number": 54,
+            "verbatim_quote": "9.29. Erlotinib（如 Tarceva）",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          }
+        ]
+      },
+      {
+        "id": "midostaurin_9_76",
+        "section_code": "9.76",
+        "drug_generic_name": "Midostaurin",
+        "drug_display_zh": "Midostaurin（如 Rydapt，AML FLT3 標靶）",
+        "cancer_types_zh": [
+          "急性骨髓性白血病（AML）"
+        ],
+        "summary_plain_zh": "限用於新確診且具 FLT3 突變陽性的成人急性骨髓性白血病（AML），合併標準前導與鞏固性化療；特色是「首次前導期可免事前審查（限 2 療程）」，續用則必須事前審查，每人總上限 6 個療程。",
+        "latest_effective_note_zh": "條文最近修訂註記至 114/10/1（新增與 quizartinib 擇一規定）。",
+        "questions": [
+          {
+            "id": "newly_diagnosed_aml",
+            "prompt_zh": "是否為新確診之成人急性骨髓性白血病（AML）？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "flt3_positive",
+            "prompt_zh": "基因檢測是否為 FLT3 突變陽性？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "is_apl",
+            "prompt_zh": "是否屬於急性前骨髓性細胞白血病（APL）？",
+            "help_zh": "本條規定需排除 APL 患者。",
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "phase",
+            "prompt_zh": "目前處於哪一個治療階段？",
+            "help_zh": null,
+            "input_type": "single_select",
+            "options": [
+              {
+                "value": "induction_first",
+                "label_zh": "首次標準前導期（免事前審查階段）"
+              },
+              {
+                "value": "continuation",
+                "label_zh": "續用／鞏固期（須事前審查）"
+              },
+              {
+                "value": "post_hsct",
+                "label_zh": "已接受造血幹細胞移植後"
+              }
+            ]
+          }
+        ],
+        "eligibility_branches": [
+          {
+            "id": "induction_no_pa",
+            "title_zh": "首次標準前導期（可免事前審查，限 2 療程）",
+            "plain_explanation_zh": "新確診 FLT3 突變陽性成人 AML 且排除 APL 者，首次用於標準前導期可免事前審查，以 2 個療程為限；若 2 療程後未達完全緩解即不得再使用。",
+            "prior_auth_required": false,
+            "prior_auth_note_zh": "首次用於標準前導期可免事前審查（以 2 個療程為限）。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "newly_diagnosed_aml",
+                  "value": true,
+                  "label_zh": "新確診成人 AML"
+                },
+                {
+                  "op": "eq",
+                  "field": "flt3_positive",
+                  "value": true,
+                  "label_zh": "FLT3 突變陽性"
+                },
+                {
+                  "op": "eq",
+                  "field": "is_apl",
+                  "value": false,
+                  "label_zh": "排除 APL 患者"
+                },
+                {
+                  "op": "eq",
+                  "field": "phase",
+                  "value": "induction_first",
+                  "label_zh": "首次標準前導期"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "首次前導期最多 2 個療程；若未達完全緩解不得續用。",
+              "與 quizartinib 僅得擇一使用，除因耐受性不良不得互換。"
+            ],
+            "doctor_questions_zh": [
+              "FLT3 突變檢測報告已經出來了嗎？確認不是 APL 嗎？",
+              "前導期兩個療程結束後，要如何評估是否達到完全緩解以申請續用？",
+              "與另一種 FLT3 抑制劑 quizartinib 相比，我的情況建議選哪一種？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.76.1-3",
+                "page_number": 76,
+                "verbatim_quote": "首次用於標準前導期，可免事前審查，以2個療程為限，若2個療程後仍未達完全緩解之病患即不得再使用。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "continuation_pa",
+            "title_zh": "續用／鞏固期（須事前審查，總上限 6 療程）",
+            "plain_explanation_zh": "續用階段必須經事前審查核准並檢附 FLT3 檢測報告、化療紀錄及無疾病進展之評估資料；每次申請限 2 個療程，每人總計給付上限 6 個療程，移植後不再給付。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "續用時必須經事前審查核准，每次以 2 個療程為限。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "newly_diagnosed_aml",
+                  "value": true,
+                  "label_zh": "新確診成人 AML"
+                },
+                {
+                  "op": "eq",
+                  "field": "flt3_positive",
+                  "value": true,
+                  "label_zh": "FLT3 突變陽性"
+                },
+                {
+                  "op": "eq",
+                  "field": "is_apl",
+                  "value": false,
+                  "label_zh": "排除 APL 患者"
+                },
+                {
+                  "op": "eq",
+                  "field": "phase",
+                  "value": "continuation",
+                  "label_zh": "續用／鞏固期（尚未移植）"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "每人總共給付 6 個療程為上限。",
+              "接受造血幹細胞移植後即不再給付本藥品。"
+            ],
+            "doctor_questions_zh": [
+              "目前累計用了幾個療程？距離總上限 6 個療程還有幾個？",
+              "送審需要的 FLT3 報告、日期及前次療效評估是否都已備妥？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.76.4-5",
+                "page_number": 76,
+                "verbatim_quote": "每次續用申請以2個療程為限，並需檢附前次治療結果評估資料證實無疾病進展，才可繼續使用。每人以總共給付6個療程為上限。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.76.6",
+                "page_number": 76,
+                "verbatim_quote": "本藥品與 quizartinib 僅得擇一使用，除因耐受性不良，不得互換。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          }
+        ],
+        "general_doctor_questions_zh": [
+          "如果規劃後續進行造血幹細胞移植，停藥與用藥銜接的時程該怎麼抓？"
+        ],
+        "citations": [
+          {
+            "source_id": "l0060035_annex6",
+            "article_or_section": "9.76 標題",
+            "page_number": 76,
+            "verbatim_quote": "9.76.Midostaurin (如 Rydapt)",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          }
+        ]
+      },
+      {
+        "id": "parp_9_85",
+        "section_code": "9.85",
+        "drug_generic_name": "Olaparib / Niraparib / Talazoparib",
+        "drug_display_zh": "PARP 抑制劑（olaparib / niraparib / talazoparib）",
+        "cancer_types_zh": [
+          "卵巢癌",
+          "乳癌",
+          "攝護腺癌"
+        ],
+        "summary_plain_zh": "與 BRCA 1/2 或 HRD 基因檢測高度綁定的口服標靶家族，涵蓋第 III/IV 期卵巢癌維持治療（限用 2 年）、BRCA 突變早期高復發風險乳癌（限用 1 年）、三陰性乳癌與攝護腺癌 mCRPC；全數須事前審查核准。",
+        "latest_effective_note_zh": "條文最近修訂註記至 114/10/1（含 114/6/1 新增高復發風險早期乳癌輔助治療）。",
+        "questions": [
+          {
+            "id": "cancer_group",
+            "prompt_zh": "屬於哪一種癌別與情境？",
+            "help_zh": null,
+            "input_type": "single_select",
+            "options": [
+              {
+                "value": "ovarian_maint",
+                "label_zh": "卵巢／輸卵管／原發性腹膜癌（FIGO III/IV 期維持治療）"
+              },
+              {
+                "value": "early_bc_high_risk",
+                "label_zh": "高復發風險早期乳癌（HER2 陰性術後輔助）"
+              },
+              {
+                "value": "mcrpc",
+                "label_zh": "去勢療法無效轉移性攝護腺癌（mCRPC）"
+              }
+            ]
+          },
+          {
+            "id": "brca_mutant",
+            "prompt_zh": "基因檢測是否具 BRCA 1/2 致病性或疑似致病性突變？",
+            "help_zh": "早期乳癌須為遺傳性（germline）BRCA 1/2；卵巢癌與 mCRPC 條文允許 germline 或 somatic。",
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "hrd_positive",
+            "prompt_zh": "（卵巢癌若無 BRCA 突變）是否檢測為 HRD（同源重組缺陷）陽性？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "prior_chemo_response",
+            "prompt_zh": "（卵巢癌）是否對第一線含鉑化療有治療反應（CR 或 PR）？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "completed_6_cycles",
+            "prompt_zh": "（早期高復發風險乳癌）是否已完成至少 6 個週期指定前導或術後化療？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          }
+        ],
+        "eligibility_branches": [
+          {
+            "id": "ovarian_maintenance",
+            "title_zh": "晚期卵巢癌第一線含鉑化療後維持治療（限用 2 年）",
+            "plain_explanation_zh": "FIGO 第 III 或 IV 期且對第一線含鉑化療有反應後，具 BRCA 1/2 突變（olaparib 或 niraparib 擇一）或 HRD 陽性（niraparib 或 olaparib 併用 bevacizumab），最長給付 2 年。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "須經事前審查核准；每次申請療程以 6 個月為限，再次申請須提出影像學等無惡化客觀證據。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "cancer_group",
+                  "value": "ovarian_maint",
+                  "label_zh": "FIGO III/IV 期卵巢／輸卵管／原發性腹膜癌"
+                },
+                {
+                  "op": "eq",
+                  "field": "prior_chemo_response",
+                  "value": true,
+                  "label_zh": "對第一線含鉑化療有治療反應"
+                },
+                {
+                  "op": "any",
+                  "items": [
+                    {
+                      "op": "eq",
+                      "field": "brca_mutant",
+                      "value": true,
+                      "label_zh": "BRCA 1/2 致病性或疑似致病性突變"
+                    },
+                    {
+                      "op": "eq",
+                      "field": "hrd_positive",
+                      "value": true,
+                      "label_zh": "HRD 陽性（適用 niraparib 或指定併用方案）"
+                    }
+                  ],
+                  "label_zh": "符合任一基因／修復缺陷條件"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "限用兩年，每次事前審查申請以 6 個月為限。",
+              "BRCA 突變病人 olaparib 與 niraparib 僅得擇一使用，除因耐受性不良不得互換。"
+            ],
+            "doctor_questions_zh": [
+              "我的基因檢測報告是 germline 還是 somatic BRCA 突變？有沒有加做 HRD 檢測？",
+              "依我的狀況，要選 olaparib 單用、niraparib 單用，還是 olaparib 併用 bevacizumab？",
+              "使用 niraparib 的話，依我的體重與血小板上限是每日 200mg 還是 300mg？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.85.1.(1)",
+                "page_number": 78,
+                "verbatim_quote": "單獨使用 olaparib 於具下列所有條件的病人做為維持治療，限用兩年",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.85.1.(4)",
+                "page_number": 79,
+                "verbatim_quote": "須經事前審查核准後使用：(109/11/1、111/6/1、111/8/1、113/6/1、114/6/1) I.每次申請之療程以6個月為限。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "early_bc_adjuvant",
+            "title_zh": "高復發風險早期乳癌（HER2 陰性＋遺傳性 BRCA 突變，限用 1 年）",
+            "plain_explanation_zh": "olaparib 適用於具遺傳性（germline）BRCA 1/2 突變併 HER2 陰性之高復發風險早期乳癌，完成至少 6 週期指定化療，並須在最後一次治療完成後 12 週內開始使用。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "須經事前審查核准；每次申請療程以 3 個月為限，且與 pembrolizumab 僅能擇一給付。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "cancer_group",
+                  "value": "early_bc_high_risk",
+                  "label_zh": "高復發風險早期乳癌（HER2 陰性）"
+                },
+                {
+                  "op": "eq",
+                  "field": "brca_mutant",
+                  "value": true,
+                  "label_zh": "遺傳性 germline BRCA 1/2 突變"
+                },
+                {
+                  "op": "eq",
+                  "field": "completed_6_cycles",
+                  "value": true,
+                  "label_zh": "完成至少 6 個週期指定化療"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "依仿單記載以 1 年為上限，每次申請以 3 個月為限。",
+              "用於術後輔助治療，olaparib 與 pembrolizumab 僅能擇一給付。"
+            ],
+            "doctor_questions_zh": [
+              "確認我的報告是遺傳性（germline）BRCA 突變而非僅腫瘤（somatic）突變嗎？",
+              "我最後一次手術／化療／放療完成至今，還在 12 週申請期限內嗎？",
+              "是否符合三陰性 non-pCR / ≧pN1 / ≧pT2 或 HR+ 的 4 顆以上陽性淋巴結條件？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.85.4.(1)",
+                "page_number": 80,
+                "verbatim_quote": "且具遺傳性 BRCA1/2 (germline BRCA1/2)突變併 HER2陰性而有高復發風險之早期乳癌成年病人術後輔助治療，依藥品仿單記載以1年為上限。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.85.4.(5).IV",
+                "page_number": 80,
+                "verbatim_quote": "用於術後輔助治療，olaparib 與 pembrolizumab 僅能擇一給付。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "mcrpc_olaparib",
+            "title_zh": "去勢療法無效的轉移性攝護腺癌（mCRPC）",
+            "plain_explanation_zh": "具 germline 或 somatic BRCA 1/2 突變者，可單用（先前新荷爾蒙藥物治療後惡化）或併用 abiraterone 等藥物（尚未化療且符合新荷爾蒙用藥史限制）。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "須經事前審查核准，每 3 個月需再次申請，並追蹤 PSA 變化與影像證據。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "cancer_group",
+                  "value": "mcrpc",
+                  "label_zh": "mCRPC 攝護腺癌"
+                },
+                {
+                  "op": "eq",
+                  "field": "brca_mutant",
+                  "value": true,
+                  "label_zh": "germline 或 somatic BRCA 1/2 突變"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "不得合併化療使用。",
+              "再申請時若 PSA 下降未超過治療前 50% 以上，則需停藥。"
+            ],
+            "doctor_questions_zh": [
+              "我的既往新型荷爾蒙藥物用藥史，是適合單用 olaparib 還是併用 abiraterone？",
+              "送審需要備齊哪些系列 PSA 與睪固酮數據？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.85.3.(3).Ⅲ",
+                "page_number": 80,
+                "verbatim_quote": "再申請時若 PSA 值下降未超過治療前的50%以上，則需停藥。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          }
+        ],
+        "general_doctor_questions_zh": [
+          "我的基因檢測機構與報告格式是否符合《藥品給付規定》通則十二的要求？"
+        ],
+        "citations": [
+          {
+            "source_id": "l0060035_annex6",
+            "article_or_section": "9.85 標題",
+            "page_number": 78,
+            "verbatim_quote": "9.85.PARP 抑制劑(如 olaparib、niraparib、talazoparib)",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          }
+        ]
+      },
+      {
+        "id": "ici_9_69",
+        "section_code": "9.69",
+        "drug_generic_name": "Pembrolizumab / Nivolumab / Atezolizumab / Avelumab / Durvalumab",
+        "drug_display_zh": "免疫檢查點抑制劑（9.69 專章）",
+        "cancer_types_zh": [
+          "非小細胞肺癌",
+          "黑色素瘤",
+          "頭頸部鱗狀細胞癌",
+          "泌尿道上皮癌"
+        ],
+        "summary_plain_zh": "免疫療法給付條件非常細碎，重點在「癌別＋線別＋基因是否原生型（如 EGFR/ALK/ROS-1）＋ PD-L1 檢測閾值」，且全數必須透過單筆電子申請事前審查核准，不適用緊急報備（轉院續用除外）。",
+        "latest_effective_note_zh": "條文最近修訂註記至 114/10/1。",
+        "questions": [
+          {
+            "id": "ici_cancer",
+            "prompt_zh": "想查詢哪一種常見免疫治療適應症？",
+            "help_zh": null,
+            "input_type": "single_select",
+            "options": [
+              {
+                "value": "nsclc_1l",
+                "label_zh": "轉移性非小細胞肺癌第一線（單用）"
+              },
+              {
+                "value": "nsclc_consolid",
+                "label_zh": "第三期不可手術非小細胞肺癌鞏固治療（durvalumab）"
+              },
+              {
+                "value": "hnscc_1l",
+                "label_zh": "復發／轉移頭頸部鱗狀細胞癌第一線（不含鼻咽癌）"
+              }
+            ]
+          },
+          {
+            "id": "driver_wildtype",
+            "prompt_zh": "（非小細胞肺癌）腫瘤驅動基因是否為原生型（無 EGFR/ALK/ROS-1 異常）？",
+            "help_zh": "鱗狀癌條文要求 EGFR/ALK 原生型；非鱗狀癌條文要求 EGFR/ALK/ROS-1 原生型。",
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "pdl1_high",
+            "prompt_zh": "PD-L1 檢測是否已達到對應藥品的高閾值？",
+            "help_zh": "例如：NSCLC 第一線單用 pembrolizumab 需 TPS≧50%；頭頸癌第一線 pembrolizumab 需 CPS≧20；鞏固治療 durvalumab 需 PD-L1≧1%。",
+            "input_type": "boolean",
+            "options": []
+          }
+        ],
+        "eligibility_branches": [
+          {
+            "id": "nsclc_first_line_mono",
+            "title_zh": "轉移性非小細胞肺癌第一線（單用）",
+            "plain_explanation_zh": "需確認驅動基因原生型，並依選用藥品檢附對應 PD-L1 檢測報告（如 pembrolizumab 為 TPS≧50%、atezolizumab 為 TC≧50% 或 IC≧10%），且給付時程期限自初次處方起算 2 年。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "需經單筆電子申請事前審查核准後使用，不適用特殊病例事前審查或緊急報備（轉院續用除外）。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "ici_cancer",
+                  "value": "nsclc_1l",
+                  "label_zh": "轉移性 NSCLC 第一線單用"
+                },
+                {
+                  "op": "eq",
+                  "field": "driver_wildtype",
+                  "value": true,
+                  "label_zh": "EGFR/ALK（非鱗狀含 ROS-1）為原生型"
+                },
+                {
+                  "op": "eq",
+                  "field": "pdl1_high",
+                  "value": true,
+                  "label_zh": "達對應藥品 PD-L1 檢測閾值（如 TPS≧50%）"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "每位病人每個適應症限給付一種免疫檢查點抑制劑且不得互換。",
+              "給付時程期限自初次處方用藥日起算 2 年。"
+            ],
+            "doctor_questions_zh": [
+              "我的病理與基因報告是否已確認無 EGFR/ALK/ROS-1 異常？",
+              "醫院做的 PD-L1 檢測平台（如 Dako 22C3 / Ventana SP263 / SP142）與數值符合哪一顆藥？",
+              "這項免疫療法核定後，若未來想改用標靶藥是否會有給付限制？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.69.1.(2).II",
+                "page_number": 67,
+                "verbatim_quote": "轉移性非小細胞肺癌成人病人，非鱗狀癌者需為 EGFR/ALK/ROS-1腫瘤基因原生型、鱗狀癌者需為 EGFR/ALK 腫瘤基因原生型。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.69 附表 P013",
+                "page_number": 70,
+                "verbatim_quote": "TPS≧50%",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.69.(4)-(6)",
+                "page_number": 71,
+                "verbatim_quote": "需經單筆電子申請事前審查核准後使用，申請時需上傳病歷資料(不適用特殊病例事前審查，亦不適用緊急報備",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "nsclc_durvalumab_consolid",
+            "title_zh": "第三期不可手術 NSCLC 鞏固治療（durvalumab，限 1 年）",
+            "plain_explanation_zh": "限 durvalumab 用於接受根治性同步放化療後無惡化、且 PD-L1≧1%、基因原生型之第三期不可手術切除 NSCLC，給付時程自初次處方起算 1 年。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "需經單筆電子申請事前審查核准後使用（事審代碼 P015）。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "ici_cancer",
+                  "value": "nsclc_consolid",
+                  "label_zh": "第三期不可手術 NSCLC 鞏固治療"
+                },
+                {
+                  "op": "eq",
+                  "field": "driver_wildtype",
+                  "value": true,
+                  "label_zh": "EGFR/ALK（非鱗狀含 ROS-1）為原生型"
+                },
+                {
+                  "op": "eq",
+                  "field": "pdl1_high",
+                  "value": true,
+                  "label_zh": "腫瘤表現 PD-L1 ≥ 1%"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "durvalumab 鞏固治療自初次處方用藥日起算以 1 年（至多 12 個月）為限。",
+              "須於接受根治性同步放療合併至少 2 週期含鉑化療後無惡化。"
+            ],
+            "doctor_questions_zh": [
+              "放化療結束後的影像檢查確認目前沒有疾病惡化（無 PD）嗎？",
+              "PD-L1 檢測值有達 ≥ 1% 嗎？預計什麼時候送出 P015 電子事前審查？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.69.1.(2).I",
+                "page_number": 67,
+                "verbatim_quote": "限 durvalumab 用於第三期局部晚期、無法手術切除且腫瘤表現 PD-L1 ≥ 1%之非小細胞肺癌成人病人",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.69.(5)",
+                "page_number": 71,
+                "verbatim_quote": "durvalumab 用於鞏固治療自初次處方用藥日起算1年",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "hnscc_first_line",
+            "title_zh": "頭頸部鱗狀細胞癌第一線（不含鼻咽癌）",
+            "plain_explanation_zh": "先前未曾接受全身性治療且無法手術切除之第三／四期頭頸部鱗狀細胞癌（不含鼻咽癌），表列第一線 pembrolizumab 需達 CPS≧20，且與 cetuximab 僅能擇一使用。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "需經單筆電子申請事前審查核准後使用（事審代碼 P082）。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "ici_cancer",
+                  "value": "hnscc_1l",
+                  "label_zh": "復發或轉移頭頸部鱗狀細胞癌第一線"
+                },
+                {
+                  "op": "eq",
+                  "field": "pdl1_high",
+                  "value": true,
+                  "label_zh": "PD-L1 達 CPS≧20（pembrolizumab）"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "免疫檢查點抑制劑與 cetuximab 僅能擇一使用，治療失敗時不可互換。",
+              "給付時程期限自初次處方起算 2 年。"
+            ],
+            "doctor_questions_zh": [
+              "確認腫瘤部位不屬於鼻咽癌嗎？我的 PD-L1 CPS 分數是多少？",
+              "如果選用免疫治療與選用 cetuximab，後續若失效各有什麼限制？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.69.1.(5).III",
+                "page_number": 67,
+                "verbatim_quote": "本類藥品與 cetuximab 僅能擇一使用，且治療失敗時不可互換。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.69 附表 P082",
+                "page_number": 71,
+                "verbatim_quote": "頭頸部鱗狀細胞癌第一線用藥 P082 CPS≧20",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          }
+        ],
+        "general_doctor_questions_zh": [
+          "免疫治療事前審查核准後，多久必須送一次療效追蹤？最長 2 年到期後有哪些選擇？"
+        ],
+        "citations": [
+          {
+            "source_id": "l0060035_annex6",
+            "article_or_section": "9.69 標題",
+            "page_number": 66,
+            "verbatim_quote": "9.69.免疫檢查點抑制劑",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          }
+        ]
+      }
+    ]
+  },
+  "major_illness": {
+    "schema_version": "1.0",
+    "effective_label_zh": "《全民健康保險保險對象免自行負擔費用辦法》附表一（民國 114 年 01 月 01 日以後適用，ICD-10-CM/PCS 2023 年版）",
+    "categories": [
+      {
+        "category_code": "1",
+        "title_zh": "一、需積極或長期治療之癌症",
+        "validity_zh": "三年（甲狀腺惡性腫瘤，以及口腔/口咽/下咽、乳房、子宮頸第一期）／五年（其他惡性腫瘤）",
+        "summary_plain_zh": "涵蓋常見需積極或長期治療的惡性腫瘤；不同癌別與期別核發效期不同（3 年或 5 年），效期內因該重大傷病就醫免部分負擔。",
+        "citations": [
+          {
+            "source_id": "l0060015_table1",
+            "article_or_section": "附表一 第一類（114年以後）",
+            "page_number": 13,
+            "verbatim_quote": "一、需積極或長期治療之癌症。",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+          },
+          {
+            "source_id": "l0060015_table1",
+            "article_or_section": "附表一 第一類(五)",
+            "page_number": 14,
+            "verbatim_quote": "(五)除(一)-(四)之其他惡性腫瘤 other malignant neoplasm 五年",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+          }
+        ]
+      },
+      {
+        "category_code": "2",
+        "title_zh": "二、遺傳性凝血因子缺乏",
+        "validity_zh": "永久",
+        "summary_plain_zh": "包含遺傳性第 VIII、IX、XI 及其他凝血因子缺乏症（如血友病）。",
+        "citations": [
+          {
+            "source_id": "l0060015_table1",
+            "article_or_section": "附表一 第二類（114年以後）",
+            "page_number": 14,
+            "verbatim_quote": "二、遺傳性凝血因子缺乏。 永久",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+          }
+        ]
+      },
+      {
+        "category_code": "4",
+        "title_zh": "四、慢性腎衰竭〔尿毒症〕，必須接受定期透析治療者",
+        "validity_zh": "永久（已確定需定期透析）／三個月（尚無法確定需定期透析）",
+        "summary_plain_zh": "申請時已確定須定期洗腎者核發永久效期；尚未確定者先核發三個月效期。",
+        "citations": [
+          {
+            "source_id": "l0060015_table1",
+            "article_or_section": "附表一 第四類（114年以後）",
+            "page_number": 14,
+            "verbatim_quote": "永久：申請時已確定需定期透析者 三個月：申請時尚無法確定需定期透析者",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+          }
+        ]
+      },
+      {
+        "category_code": "5",
+        "title_zh": "五、需終身治療之全身性自體免疫症候群",
+        "validity_zh": "永久",
+        "summary_plain_zh": "包含全身性紅斑狼瘡（SLE）、全身性硬化症、符合標準之類風濕關節炎、多發性肌炎、皮多肌炎及指定血管炎。",
+        "citations": [
+          {
+            "source_id": "l0060015_table1",
+            "article_or_section": "附表一 第五類（114年以後）",
+            "page_number": 15,
+            "verbatim_quote": "五、需終身治療之全身性自體免疫症候群。",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+          }
+        ]
+      },
+      {
+        "category_code": "28",
+        "title_zh": "二十八、運動神經元疾病（含 ALS 漸凍症例外）",
+        "validity_zh": "永久",
+        "summary_plain_zh": "原則上需達中度以上身障或須使用呼吸器；但經神經內科專科醫師診斷為肌萎縮性側索硬化症（ALS, G12.21）者，不受前述限制。",
+        "citations": [
+          {
+            "source_id": "l0060015_table1",
+            "article_or_section": "附表一 第二十八類（114年以後）",
+            "page_number": 26,
+            "verbatim_quote": "惟經神經內科專科醫師診斷為肌萎縮性側索硬化症者",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+          }
+        ]
+      },
+      {
+        "category_code": "30",
+        "title_zh": "三十、指定公告之罕見疾病",
+        "validity_zh": "永久",
+        "summary_plain_zh": "經中央主管機關依《罕見疾病防治及藥物法》第三條第一項指定公告之罕見疾病。",
+        "citations": [
+          {
+            "source_id": "l0060015_table1",
+            "article_or_section": "附表一 第三十類（114年以後）",
+            "page_number": 26,
+            "verbatim_quote": "三十、經中央主管機關依罕見疾病防治及藥物法第三條第一項指定公",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015"
+          }
+        ]
+      }
+    ]
+  }
+}
