@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from tw_care_rules.fetcher import load_manifest
-from tw_care_rules.pdf_extractor import extract_pdf_pages, normalize_for_match
+from tw_care_rules.pdf_extractor import extract_pdf_pages_dual, normalize_for_match
 from tw_care_rules.schemas import (
     CitationAnchor,
     ConditionNode,
@@ -100,9 +100,12 @@ def _validate_ast_values(
         if meta is None:
             errors.append(f"{context}: 條件引用了不存在的提問 ID `{node.field}`")
             return
-        _, options = meta
+        input_type, options = meta
+        if input_type != "single_select":
+            errors.append(f"{context}: `in` 條件僅支援 single_select 題，不可用於 `{node.field}` ({input_type})")
+            return
         for val in node.values:
-            if options and val not in options:
+            if val not in options:
                 errors.append(f"{context}: 單選題 `{node.field}` 的 in 值 `{val}` 不在選項內")
     elif node.op == "not":
         _validate_ast_values(node.item, question_map, context, errors)
@@ -159,10 +162,13 @@ def verify_rules(
     report = VerificationReport()
     rules = load_rules(rules_dir)
 
-    # 1. 檢查 CMS 2–8 級齊全且無重複
+    # 1. 檢查 CMS 2–8 級與交通接送 1–4 區齊全且無重複
     cms_levels = [t.cms_level for t in rules.ltc.tiers]
     if sorted(cms_levels) != [2, 3, 4, 5, 6, 7, 8]:
         report.errors.append(f"ltc.tiers 必須完整涵蓋 CMS 2–8 級，實際：{cms_levels}")
+    transport_zones = [z.zone for z in rules.ltc.transportation_zones]
+    if sorted(transport_zones) != [1, 2, 3, 4]:
+        report.errors.append(f"ltc.transportation_zones 必須完整涵蓋第 1–4 區，實際：{transport_zones}")
 
     # 2. 檢查健保藥品 ID、提問 ID、AST 條件值一致性
     seen_drugs: set[str] = set()
@@ -212,13 +218,19 @@ def verify_rules(
             return report
         sources = load_manifest(raw_dir)
         source_map: dict[str, SourceDocument] = {s.id: s for s in sources}
-        pages_cache: dict[str, list[str]] = {}
+        pages_cache: dict[str, list[tuple[str, ...]]] = {}
         invalid_sources: set[str] = set()
 
         for loc, anchor in citations:
             source = source_map.get(anchor.source_id)
             if source is None:
                 report.errors.append(f"{loc}: 未知的 source_id `{anchor.source_id}`")
+                continue
+
+            if anchor.url != source.page_url:
+                report.errors.append(
+                    f"{loc}: 引用 URL 與 manifest 來源不一致（anchor={anchor.url!r}, source={source.page_url!r}）"
+                )
                 continue
 
             if source.id in invalid_sources:
@@ -243,14 +255,17 @@ def verify_rules(
                     )
                     invalid_sources.add(source.id)
                     continue
-                extracted_pages = extract_pdf_pages(pdf_path)
+                extracted_pages = extract_pdf_pages_dual(pdf_path)
                 if len(extracted_pages) != source.page_count:
                     report.errors.append(
                         f"{loc}: `{source.local_filename}` 頁數不符（manifest={source.page_count}, actual={len(extracted_pages)}）"
                     )
                     invalid_sources.add(source.id)
                     continue
-                pages_cache[source.id] = [normalize_for_match(p) for p in extracted_pages]
+                pages_cache[source.id] = [
+                    tuple(normalize_for_match(variant) for variant in variants)
+                    for variants in extracted_pages
+                ]
 
             pages = pages_cache[source.id]
             if anchor.page_number > len(pages):
@@ -265,11 +280,15 @@ def verify_rules(
                     f"{loc}: verbatim_quote 正規化後長度不足 6 字元：{anchor.verbatim_quote!r}"
                 )
                 continue
-            target_page_text = pages[anchor.page_number - 1]
+            target_page_variants = pages[anchor.page_number - 1]
             report.pdf_checked_citations += 1
-            if needle not in target_page_text:
+            if not any(needle in variant for variant in target_page_variants):
                 # 主動提醒實際落在哪一頁，方便修訂而不放寬嚴格檢查
-                found_pages = [i + 1 for i, txt in enumerate(pages) if needle in txt]
+                found_pages = [
+                    i + 1
+                    for i, variants in enumerate(pages)
+                    if any(needle in variant for variant in variants)
+                ]
                 hint = f"（實際出現在第 {found_pages} 頁）" if found_pages else "（整份 PDF 皆未找到完全相符文字）"
                 report.errors.append(
                     f"{loc}: 第 {anchor.page_number} 頁找不到逐字引句 {anchor.verbatim_quote!r} {hint}"

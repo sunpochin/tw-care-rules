@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ExternalLink, ShieldCheck, X } from 'lucide-react';
 import { RULEPACK } from '../engine/rulepackLoader';
 
@@ -7,16 +8,35 @@ interface SourcesModalProps {
 }
 
 export function SourcesModal({ open, onClose }: SourcesModalProps) {
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open, onClose]);
+
   if (!open) {
     return null;
   }
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 print:hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="sources-modal-title"
+      onClick={(event) => {
+        // 點擊背景遮罩可直接關閉，提升鍵盤與觸控體驗
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
     >
       <div className="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
         <div className="flex items-start justify-between gap-3 border-b border-stone-200 pb-4">

@@ -8,12 +8,14 @@
    - 從全國法規資料庫（`law.moj.gov.tw`）動態解析最新修正日期與 `LawGetFile.ashx` 下載連結（不寫死會隨修法失效的 `FileId`）。
    - 將原始 PDF 存放於 gitignored 的 `data/raw/` 並記錄 SHA-256 至 `manifest.json`。
    - 驗證 `rules/*.json`：
-     - 結構層：Pydantic v2 `extra="forbid"` 嚴格驗證、CMS 2–8 級完整性、AST 條件節點引用之提問 ID 與單選值一致性。
-     - 反幻覺層（`--strict-pdf`）：透過 `pypdf` 抽取指定頁碼文字，經 `NFKC` 與移除排版空白（處理政府表格與中文斷行）後，強制檢查每筆 `CitationAnchor.verbatim_quote` **逐字存在於所標註的原始 PDF 頁碼**；若錯誤則拒絕編譯 `rulepack.json`。
+     - 結構層：Pydantic v2 `extra="forbid"` 嚴格驗證、CMS 2–8 級與交通接送第 1–4 區完整性、AST 條件節點引用之提問 ID 與運算子型別一致性（`in` 僅限 `single_select`）、`local_filename` 安全檔名限制與 `anchor.url == source.page_url` 來源綁定。
+     - 反幻覺層（`--strict-pdf`）：採用 `pypdf` + `pdfplumber` **雙引擎逐頁抽取**（處理部分附件六頁面之 CMap 異常），同時驗證原始 PDF 的 SHA-256 與總頁數，經 `NFKC` 與移除排版空白後，強制檢查每筆 `CitationAnchor.verbatim_quote`（扣除空白後 ≥ 6 字元）**逐字存在於所標註的原始 PDF 頁碼**；若錯誤則拒絕編譯 `rulepack.json`。
+   - 支援 `import-local-pdf`（匯入人工取得之地方簡章 PDF 並併入 `manifest.json`）與 `check-updates`（定期比對全國法規資料庫修正日期與附件下載連結，偵測修法異動後僅提醒人工重驗，絕不自動改寫規則）。
 2. **線上層（`web/`，Vite + React + TypeScript + Tailwind CSS v4 + Zod）**
    - 部署為 **Cloudflare Pages** 純靜態網站，零後端、零資料庫、零執行期 LLM 呼叫。
    - 啟動時透過 Zod 再次驗證 `src/generated/rulepack.json`，避免前端使用任何 TypeScript `as` 斷言或靜默讀錯欄位。
-   - 使用者的失能等級、身分別、癌症期別與基因檢測勾選**全程僅存在瀏覽器記憶體**，不離開使用者裝置，最大化醫療隱私保護。
+   - 使用者的失能等級、交通分區、身分別、癌症期別與基因檢測勾選**全程僅存在瀏覽器記憶體**，不離開使用者裝置，最大化醫療隱私保護。
+   - 提供 `@media print` 友善列印版「診間提問清單」，方便家屬直接列印或另存 PDF 帶往門診。
 
 ## 2. 排除的替代方案
 
@@ -33,6 +35,6 @@
 
 ## 4. 已知限制與後續路線
 
-- `pypdf` 讀取 `L0060035` 附件六少數頁碼會產生 `Odd-length string` CMap 警告，搜尋 `osimertinib` 時未完整列出其專章頁碼；MVP 優先收錄 `pypdf` 文字抽取完全乾淨的 5 個代表性條目（`9.18`、`9.29`、`9.69`、`9.76`、`9.85`）。後續可補上 PDF 視覺／`pdfplumber` 雙引擎抽取以覆蓋更多抗癌藥。
-- 地方縣市加碼補助（如敬老假牙、輔具加碼）尚未收錄；後續可增加本地簡章 PDF 匯入器（`rules/local_subsidies.json`），同樣經過 `verify --strict-pdf` 後才進入編譯產物。
+- 雙引擎抽取（`pypdf` + `pdfplumber`）已顯著提升附件六文字覆蓋率並擴充至 **8 個抗癌瘤藥物專章（77 筆已驗證逐字引句）**；惟 `osimertinib` 專章與 `alectinib` 在目前文字層仍未完整列出，後續可搭配 PDF 頁面轉圖視覺檢核逐步補齊。
+- 地方縣市加碼補助（如敬老假牙、輔具加碼）已提供 `tw-care-rules import-local-pdf` 匯入器，待收集各縣市官方簡章 PDF 並逐筆通過 `verify --strict-pdf` 後納入編譯。
 - `web/` 目前採 Cloudflare Pages 部署；所有計算邏輯已完全獨立於 `src/engine/`，未來可無痛包裝為 Workers Static Assets 或提供靜態 JSON API。

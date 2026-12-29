@@ -63,4 +63,43 @@ describe('nhiEvaluator', () => {
     expect(text).toContain('事前審查：需要');
     expect(text).toContain('pcode=L0060035');
   });
+
+  it('正確支援 op: any 三值邏輯求值（任一 matched 即通過）', () => {
+    const node = {
+      op: 'any' as const,
+      items: [
+        { op: 'eq' as const, field: 'a', value: true, label_zh: '條件 A' },
+        { op: 'eq' as const, field: 'b', value: true, label_zh: '條件 B' },
+      ],
+    };
+
+    expect(evaluateConditionNode(node, {}).status).toBe('pending');
+    expect(evaluateConditionNode(node, { a: false }).status).toBe('pending');
+    expect(evaluateConditionNode(node, { a: false, b: false }).status).toBe('unmatched');
+    expect(evaluateConditionNode(node, { a: false, b: true }).status).toBe('matched');
+    expect(evaluateConditionNode(node, { a: true }).status).toBe('matched');
+  });
+
+  it('規則包涵蓋 8 個抗癌瘤藥物專章且皆可正常求值並產生提問清單', () => {
+    expect(RULEPACK.nhi_oncology.drugs).toHaveLength(8);
+    for (const drug of RULEPACK.nhi_oncology.drugs) {
+      const evals = evaluateDrugRule(drug, {});
+      expect(evals.length).toBeGreaterThan(0);
+      expect(evals.every((e) => e.status === 'pending')).toBe(true);
+      expect(buildDoctorChecklistText(drug, evals)).toContain(drug.section_code);
+    }
+
+    const cdk46 = RULEPACK.nhi_oncology.drugs.find((d) => d.id === 'cdk46_9_72');
+    expect(cdk46).toBeDefined();
+    if (!cdk46) return;
+    const matched = evaluateDrugRule(cdk46, {
+      patient_group: 'post_endocrine_palbo_fulv',
+      hr_gt_30_her2_neg: true,
+      no_visceral_crisis_no_cns: true,
+      not_bone_only: true,
+      prior_cdk46_or_everolimus_failed: false,
+    });
+    expect(matched.find((e) => e.branch.id === 'cdk46_palbo_fulvestrant')?.status).toBe('matched');
+    expect(matched.find((e) => e.branch.id === 'cdk46_postmenopausal')?.status).toBe('unmatched');
+  });
 });
