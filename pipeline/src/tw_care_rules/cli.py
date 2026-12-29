@@ -93,16 +93,21 @@ def _cmd_verify(args: argparse.Namespace) -> int:
 
 
 def _cmd_import_local_pdf(args: argparse.Namespace) -> int:
-    doc = import_local_pdf(
-        Path(args.file),
-        source_id=args.source_id,
-        pcode=args.pcode,
-        law_title=args.law_title,
-        attachment_title=args.attachment_title,
-        amended_date_roc=args.amended_date,
-        page_url=args.page_url,
-        raw_dir=Path(args.raw_dir),
-    )
+    try:
+        doc = import_local_pdf(
+            Path(args.file),
+            source_id=args.source_id,
+            pcode=args.pcode,
+            law_title=args.law_title,
+            attachment_title=args.attachment_title,
+            amended_date_roc=args.amended_date,
+            page_url=args.page_url,
+            raw_dir=Path(args.raw_dir),
+            overwrite=args.overwrite,
+        )
+    except Exception as exc:
+        print(f"[FAIL] {exc}", file=sys.stderr)
+        return 1
     print(
         f"[OK] 已匯入 {doc.id} | {doc.local_filename} | {doc.page_count} 頁 | sha256={doc.sha256[:12]}..."
     )
@@ -174,6 +179,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_import.add_argument("--amended-date", required=True)
     p_import.add_argument("--page-url", required=True)
     p_import.add_argument("--raw-dir", default=str(root / "data" / "raw"))
+    p_import.add_argument("--overwrite", action="store_true", help="允許覆寫既有本地匯入來源")
     p_import.set_defaults(func=_cmd_import_local_pdf)
 
     p_check = sub.add_parser("check-updates", help="檢查全國法規資料庫是否已有修法或附件更新")

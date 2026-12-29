@@ -27,7 +27,7 @@ export function SourcesModal({ open, onClose }: SourcesModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 print:hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="sources-modal-title"

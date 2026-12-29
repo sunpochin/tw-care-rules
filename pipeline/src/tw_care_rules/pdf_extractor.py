@@ -40,17 +40,14 @@ def extract_pdf_pages_dual(pdf_path: Path) -> list[tuple[str, ...]]:
         for page in pdf.pages:
             plumber_pages.append(page.extract_text() or "")
 
-    total = max(len(pypdf_pages), len(plumber_pages))
+    if len(pypdf_pages) != len(plumber_pages):
+        raise ValueError(
+            f"雙引擎 PDF 頁數不一致：{pdf_path.name} (pypdf={len(pypdf_pages)}, pdfplumber={len(plumber_pages)})"
+        )
     combined: list[tuple[str, ...]] = []
-    for idx in range(total):
-        candidates: list[str] = []
-        if idx < len(pypdf_pages):
-            candidates.append(pypdf_pages[idx])
-        if idx < len(plumber_pages):
-            text = plumber_pages[idx]
-            if text not in candidates:
-                candidates.append(text)
-        combined.append(tuple(candidates))
+    for pypdf_text, plumber_text in zip(pypdf_pages, plumber_pages, strict=True):
+        candidates = (pypdf_text,) if pypdf_text == plumber_text else (pypdf_text, plumber_text)
+        combined.append(candidates)
     return combined
 
 

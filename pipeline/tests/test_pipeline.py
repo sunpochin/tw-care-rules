@@ -417,6 +417,209 @@ def test_import_local_pdf_upserts_manifest_without_losing_entries(tmp_path: Path
     assert (raw / "taipei_dental_115.pdf").exists()
     assert (raw / "ntpc_dental_115.pdf").exists()
 
+    # 預設拒絕覆寫既有本地來源；加上 overwrite=True 才更新
+    with pytest.raises(ValueError, match="overwrite"):
+        import_local_pdf(
+            src2,
+            source_id="taipei_dental_115",
+            pcode="LOCAL_TPE",
+            law_title="台北市敬老假牙補助簡章",
+            attachment_title="115年修訂版.pdf",
+            amended_date_roc="民國 115 年 03 月 01 日",
+            page_url="https://example.gov.tw/taipei",
+            raw_dir=raw,
+        )
+    updated = import_local_pdf(
+        src2,
+        source_id="taipei_dental_115",
+        pcode="LOCAL_TPE",
+        law_title="台北市敬老假牙補助簡章",
+        attachment_title="115年修訂版.pdf",
+        amended_date_roc="民國 115 年 03 月 01 日",
+        page_url="https://example.gov.tw/taipei",
+        raw_dir=raw,
+        overwrite=True,
+    )
+    assert updated.sha256 == doc2.sha256
+    assert len(load_manifest(raw)) == 2
+
+
+def test_import_local_pdf_blocks_symlink_and_official_override(tmp_path: Path) -> None:
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    src = tmp_path / "sample.pdf"
+    _write_minimal_pdf(src, ["VALID LOCAL PDF"])
+
+    # 禁止覆寫內建官方來源（含大小寫不分碰撞）
+    with pytest.raises(ValueError, match="內建官方來源"):
+        import_local_pdf(
+            src,
+            source_id="l0070059_table2",
+            pcode="L0070059",
+            law_title="Fake",
+            attachment_title="Fake.pdf",
+            amended_date_roc="115/01/01",
+            page_url="https://evil.example/fake",
+            raw_dir=raw,
+        )
+
+    # 禁止不合法 source_id 字元
+    with pytest.raises(ValueError, match="source_id"):
+        import_local_pdf(
+            src,
+            source_id="../escape",
+            pcode="LOCAL_X",
+            law_title="Bad",
+            attachment_title="Bad.pdf",
+            amended_date_roc="115/01/01",
+            page_url="https://example.gov.tw/bad",
+            raw_dir=raw,
+        )
+
+    # 禁止覆寫符號連結目標
+    outside = tmp_path / "outside.pdf"
+    outside.write_bytes(b"ORIGINAL_OUTSIDE")
+    (raw / "symlink_doc.pdf").symlink_to(outside)
+    with pytest.raises(ValueError, match="符號連結"):
+        import_local_pdf(
+            src,
+            source_id="symlink_doc",
+            pcode="LOCAL_SYM",
+            law_title="Sym",
+            attachment_title="Sym.pdf",
+            amended_date_roc="115/01/01",
+            page_url="https://example.gov.tw/sym",
+            raw_dir=raw,
+            overwrite=True,
+        )
+    assert outside.read_bytes() == b"ORIGINAL_OUTSIDE"
+
+
+def test_check_law_updates_returns_empty_when_unchanged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pack_path = tmp_path / "rulepack.json"
+    baseline = [
+        {
+            "id": "l0070059_table2",
+            "pcode": "L0070059",
+            "law_title": "長期照顧服務申請及給付辦法",
+            "attachment_title": "附表二 額度.PDF",
+            "amended_date_roc": "民國 114 年 06 月 19 日",
+            "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+            "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=T2&lan=C",
+            "local_filename": "L0070059_table2.pdf",
+            "sha256": "0" * 64,
+            "page_count": 1,
+            "fetched_at_utc": "2026-12-29T00:00:00Z",
+        },
+        {
+            "id": "l0070059_table4",
+            "pcode": "L0070059",
+            "law_title": "長期照顧服務申請及給付辦法",
+            "attachment_title": "附表四 照顧組合表.PDF",
+            "amended_date_roc": "民國 114 年 06 月 19 日",
+            "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+            "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=T4&lan=C",
+            "local_filename": "L0070059_table4.pdf",
+            "sha256": "0" * 64,
+            "page_count": 1,
+            "fetched_at_utc": "2026-12-29T00:00:00Z",
+        },
+        {
+            "id": "l0070059_table4_1",
+            "pcode": "L0070059",
+            "law_title": "長期照顧服務申請及給付辦法",
+            "attachment_title": "附表四之一 智慧科技輔具.PDF",
+            "amended_date_roc": "民國 114 年 06 月 19 日",
+            "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+            "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=T41&lan=C",
+            "local_filename": "L0070059_table4_1.pdf",
+            "sha256": "0" * 64,
+            "page_count": 1,
+            "fetched_at_utc": "2026-12-29T00:00:00Z",
+        },
+        {
+            "id": "l0070059_table5",
+            "pcode": "L0070059",
+            "law_title": "長期照顧服務申請及給付辦法",
+            "attachment_title": "附表五 部分負擔.PDF",
+            "amended_date_roc": "民國 114 年 06 月 19 日",
+            "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+            "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=T5&lan=C",
+            "local_filename": "L0070059_table5.pdf",
+            "sha256": "0" * 64,
+            "page_count": 1,
+            "fetched_at_utc": "2026-12-29T00:00:00Z",
+        },
+        {
+            "id": "l0060035_annex6",
+            "pcode": "L0060035",
+            "law_title": "全民健康保險藥物給付項目及支付標準",
+            "attachment_title": "附件六 藥品給付規定.PDF",
+            "amended_date_roc": "民國 115 年 08 月 24 日",
+            "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035",
+            "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=A6&lan=C",
+            "local_filename": "L0060035_annex6_drug_rules.pdf",
+            "sha256": "0" * 64,
+            "page_count": 1,
+            "fetched_at_utc": "2026-12-29T00:00:00Z",
+        },
+        {
+            "id": "l0060015_table1",
+            "pcode": "L0060015",
+            "law_title": "全民健康保險保險對象免自行負擔費用辦法",
+            "attachment_title": "附表一 重大傷病項目.PDF",
+            "amended_date_roc": "民國 113 年 09 月 16 日",
+            "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015",
+            "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=M1&lan=C",
+            "local_filename": "L0060015_table1_major_illness.pdf",
+            "sha256": "0" * 64,
+            "page_count": 1,
+            "fetched_at_utc": "2026-12-29T00:00:00Z",
+        },
+    ]
+    pack_path.write_text(json.dumps({"sources": baseline}), encoding="utf-8")
+
+    class FakeResp:
+        def __init__(self, text: str) -> None:
+            self.text = text
+
+        def raise_for_status(self) -> None:
+            return None
+
+    class FakeClient:
+        def __init__(self, **_: object) -> None:
+            pass
+
+        def __enter__(self) -> FakeClient:
+            return self
+
+        def __exit__(self, *_: object) -> None:
+            return None
+
+        def get(self, url: str) -> FakeResp:
+            if "L0070059" in url:
+                return FakeResp(
+                    "<th>修正日期</th><td>民國 114 年 06 月 19 日</td>"
+                    '<a href="LawGetFile.ashx?FileId=T2&amp;lan=C">附表二 額度.PDF</a>'
+                    '<a href="LawGetFile.ashx?FileId=T4&amp;lan=C">附表四 照顧組合表.PDF</a>'
+                    '<a href="LawGetFile.ashx?FileId=T41&amp;lan=C">附表四之一 智慧科技輔具.PDF</a>'
+                    '<a href="LawGetFile.ashx?FileId=T5&amp;lan=C">附表五 部分負擔.PDF</a>'
+                )
+            if "L0060035" in url:
+                return FakeResp(
+                    "<th>修正日期</th><td>民國 115 年 08 月 24 日</td>"
+                    '<a href="LawGetFile.ashx?FileId=A6&amp;lan=C">附件六 藥品給付規定.PDF</a>'
+                )
+            return FakeResp(
+                "<th>修正日期</th><td>民國 113 年 09 月 16 日</td>"
+                '<a href="LawGetFile.ashx?FileId=M1&amp;lan=C">附表一 重大傷病項目.PDF</a>'
+            )
+
+    monkeypatch.setattr("tw_care_rules.fetcher.httpx.Client", FakeClient)
+    assert check_law_updates(rulepack_path=pack_path) == []
+
 
 def test_check_law_updates_detects_amendment_and_url_changes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
