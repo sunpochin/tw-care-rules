@@ -3,6 +3,7 @@ import type {
   IncomeTier,
   LtcCentralRuleSet,
   LtcCopayEntry,
+  LtcTransportationZone,
   ServiceCode,
 } from './types';
 
@@ -27,6 +28,8 @@ export interface LtcCalculationResult {
   assistiveOptionId: string;
   assistiveOptionLabelZh: string;
   assistiveEffectiveNoteZh: string | null | undefined;
+  transportationZone: number;
+  transportationZoneLabelZh: string;
   packages: LtcPackageCalculation[];
 }
 
@@ -36,7 +39,10 @@ export const INCOME_TIER_LABELS: Record<IncomeTier, string> = {
   general: '第三類：長照一般戶',
 };
 
-function getCopayPct(entry: LtcCopayEntry, incomeTier: IncomeTier): number {
+function getCopayPct(
+  entry: Pick<LtcCopayEntry, 'low_pct' | 'mid_low_pct' | 'general_pct'>,
+  incomeTier: IncomeTier,
+): number {
   switch (incomeTier) {
     case 'low':
       return entry.low_pct;
@@ -58,23 +64,30 @@ export function computeCopayNtd(amountNtd: number, copayPct: number): number {
 }
 
 /**
- * 純確定性計算長照四包錢各項目於指定 CMS 等級、身分別與輔具方案的法定額度與部分負擔。
+ * 純確定性計算長照四包錢各項目於指定 CMS 等級、身分別、輔具方案與交通分區的法定額度與部分負擔。
  */
 export function calculateLtcBenefits(
   ltc: LtcCentralRuleSet,
   cmsLevel: number,
   incomeTier: IncomeTier,
   assistiveOptionId: string,
+  transportationZone = 1,
 ): LtcCalculationResult {
   const tier = ltc.tiers.find((t) => t.cms_level === cmsLevel);
   if (!tier) {
     throw new Error(`不支援的 CMS 長照等級：${cmsLevel}（僅支援 2 至 8 級）`);
   }
 
-  const assistiveOption =
-    ltc.assistive_options.find((opt) => opt.id === assistiveOptionId) ?? ltc.assistive_options[0];
+  const assistiveOption = ltc.assistive_options.find((opt) => opt.id === assistiveOptionId);
   if (!assistiveOption) {
-    throw new Error('規則包缺少輔具給付方案定義');
+    throw new Error(`不支援的輔具方案 ID：${assistiveOptionId}`);
+  }
+
+  const zoneEntry: LtcTransportationZone | undefined = ltc.transportation_zones.find(
+    (z) => z.zone === transportationZone,
+  );
+  if (!zoneEntry) {
+    throw new Error(`不支援的交通接送分區：${transportationZone}（僅支援第 1 至 4 區）`);
   }
 
   const copayMap = new Map<ServiceCode, LtcCopayEntry>(
@@ -85,25 +98,26 @@ export function calculateLtcBenefits(
     serviceCode: ServiceCode,
     quotaNtd: number,
     extraCitations: CitationAnchor[],
-    quotaRangeMaxNtd?: number,
-    overrideNoteZh?: string | null,
+    options?: {
+      overrideRate?: Pick<LtcCopayEntry, 'low_pct' | 'mid_low_pct' | 'general_pct'>;
+      overrideNoteZh?: string | null;
+    },
   ): LtcPackageCalculation => {
     const entry = copayMap.get(serviceCode);
     if (!entry) {
       throw new Error(`規則包缺少服務項目部分負擔比率：${serviceCode}`);
     }
-    const copayPct = getCopayPct(entry, incomeTier);
+    const copayPct = getCopayPct(options?.overrideRate ?? entry, incomeTier);
     const copayAtFullQuotaNtd = computeCopayNtd(quotaNtd, copayPct);
     return {
       serviceCode,
       labelZh: entry.label_zh,
       periodLabelZh: entry.period_label_zh,
       quotaNtd,
-      ...(quotaRangeMaxNtd !== undefined ? { quotaRangeMaxNtd } : {}),
       copayPct,
       copayAtFullQuotaNtd,
       govSubsidyAtFullQuotaNtd: quotaNtd - copayAtFullQuotaNtd,
-      noteZh: overrideNoteZh ?? entry.note_zh,
+      noteZh: options?.overrideNoteZh ?? entry.note_zh,
       citations: [...extraCitations, ...entry.citations],
     };
   };
@@ -115,21 +129,18 @@ export function calculateLtcBenefits(
     assistiveOptionId: assistiveOption.id,
     assistiveOptionLabelZh: assistiveOption.label_zh,
     assistiveEffectiveNoteZh: assistiveOption.effective_note_zh,
+    transportationZone: zoneEntry.zone,
+    transportationZoneLabelZh: zoneEntry.label_zh,
     packages: [
       buildPkg('care_professional', tier.care_professional_monthly_ntd, tier.citations),
-      buildPkg(
-        'transportation',
-        tier.transportation_monthly_min_ntd,
-        tier.citations,
-        tier.transportation_monthly_max_ntd,
-      ),
-      buildPkg(
-        'assistive_home',
-        assistiveOption.quota_ntd,
-        assistiveOption.citations,
-        undefined,
-        `${assistiveOption.summary_zh}${assistiveOption.effective_note_zh ? `（${assistiveOption.effective_note_zh}）` : ''}`,
-      ),
+      buildPkg('transportation', zoneEntry.monthly_quota_ntd, zoneEntry.citations, {
+        overrideRate: zoneEntry,
+        // 依附表二、附表五精準套用所選分區額度與部分負擔比率，避免誤將第一區當成全區最高補助
+        overrideNoteZh: `目前試算第 ${zoneEntry.zone} 區（每月上限 ${zoneEntry.monthly_quota_ntd.toLocaleString('zh-TW')} 元；部分負擔比率 低收 ${zoneEntry.low_pct}%／中低收 ${zoneEntry.mid_low_pct}%／一般戶 ${zoneEntry.general_pct}%，實際分區依附表三認定）。`,
+      }),
+      buildPkg('assistive_home', assistiveOption.quota_ntd, assistiveOption.citations, {
+        overrideNoteZh: `${assistiveOption.summary_zh}${assistiveOption.effective_note_zh ? `（${assistiveOption.effective_note_zh}）` : ''}${copayMap.get('assistive_home')?.note_zh ? ` ${copayMap.get('assistive_home')?.note_zh}` : ''}`,
+      }),
       buildPkg('respite', tier.respite_yearly_ntd, tier.citations),
     ],
   };

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-29T19:20:52Z",
+  "generated_at_utc": "2026-12-29T19:51:28Z",
   "disclaimer_zh": "本工具僅協助民眾閱讀政府公開法規與整理就醫／申請提問清單，不構成醫療診斷、用藥建議或補助核定保證。實際健保給付與補助金額，請以主治醫師評估、中央健康保險署及各縣市主管機關最新核定為準。",
   "sources": [
     {
@@ -84,9 +84,9 @@
   ],
   "verification": {
     "strict_pdf_verified": true,
-    "total_citations": 53,
+    "total_citations": 61,
     "verified_source_count": 6,
-    "verified_at_utc": "2026-12-29T19:20:52Z"
+    "verified_at_utc": "2026-12-29T19:51:28Z"
   },
   "ltc": {
     "schema_version": "1.0",
@@ -332,6 +332,104 @@
             "article_or_section": "附表五 喘息服務部分負擔",
             "page_number": 1,
             "verbatim_quote": "部分負擔費用以小數點後無條件捨去計算。",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      }
+    ],
+    "transportation_zones": [
+      {
+        "zone": 1,
+        "label_zh": "第一區（每月 1,680 元）",
+        "monthly_quota_ntd": 1680,
+        "low_pct": 0,
+        "mid_low_pct": 10,
+        "general_pct": 30,
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 交通接送分區額度",
+            "page_number": 1,
+            "verbatim_quote": "1,680 1,840 2,000 2,400",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          },
+          {
+            "source_id": "l0070059_table5",
+            "article_or_section": "附表五 交通接送分區部分負擔",
+            "page_number": 1,
+            "verbatim_quote": "0 10 30 0 9 27 0 8 25 0 7 21",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "zone": 2,
+        "label_zh": "第二區（每月 1,840 元）",
+        "monthly_quota_ntd": 1840,
+        "low_pct": 0,
+        "mid_low_pct": 9,
+        "general_pct": 27,
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 交通接送分區額度",
+            "page_number": 1,
+            "verbatim_quote": "1,680 1,840 2,000 2,400",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          },
+          {
+            "source_id": "l0070059_table5",
+            "article_or_section": "附表五 交通接送分區部分負擔",
+            "page_number": 1,
+            "verbatim_quote": "0 10 30 0 9 27 0 8 25 0 7 21",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "zone": 3,
+        "label_zh": "第三區（每月 2,000 元）",
+        "monthly_quota_ntd": 2000,
+        "low_pct": 0,
+        "mid_low_pct": 8,
+        "general_pct": 25,
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 交通接送分區額度",
+            "page_number": 1,
+            "verbatim_quote": "1,680 1,840 2,000 2,400",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          },
+          {
+            "source_id": "l0070059_table5",
+            "article_or_section": "附表五 交通接送分區部分負擔",
+            "page_number": 1,
+            "verbatim_quote": "0 10 30 0 9 27 0 8 25 0 7 21",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          }
+        ]
+      },
+      {
+        "zone": 4,
+        "label_zh": "第四區（每月 2,400 元）",
+        "monthly_quota_ntd": 2400,
+        "low_pct": 0,
+        "mid_low_pct": 7,
+        "general_pct": 21,
+        "citations": [
+          {
+            "source_id": "l0070059_table2",
+            "article_or_section": "附表二 交通接送分區額度",
+            "page_number": 1,
+            "verbatim_quote": "1,680 1,840 2,000 2,400",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+          },
+          {
+            "source_id": "l0070059_table5",
+            "article_or_section": "附表五 交通接送分區部分負擔",
+            "page_number": 1,
+            "verbatim_quote": "0 10 30 0 9 27 0 8 25 0 7 21",
             "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
           }
         ]

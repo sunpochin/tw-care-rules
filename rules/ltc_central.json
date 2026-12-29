@@ -247,6 +247,104 @@
       ]
     }
   ],
+  "transportation_zones": [
+    {
+      "zone": 1,
+      "label_zh": "第一區（每月 1,680 元）",
+      "monthly_quota_ntd": 1680,
+      "low_pct": 0,
+      "mid_low_pct": 10,
+      "general_pct": 30,
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 交通接送分區額度",
+          "page_number": 1,
+          "verbatim_quote": "1,680 1,840 2,000 2,400",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        },
+        {
+          "source_id": "l0070059_table5",
+          "article_or_section": "附表五 交通接送分區部分負擔",
+          "page_number": 1,
+          "verbatim_quote": "0 10 30 0 9 27 0 8 25 0 7 21",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "zone": 2,
+      "label_zh": "第二區（每月 1,840 元）",
+      "monthly_quota_ntd": 1840,
+      "low_pct": 0,
+      "mid_low_pct": 9,
+      "general_pct": 27,
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 交通接送分區額度",
+          "page_number": 1,
+          "verbatim_quote": "1,680 1,840 2,000 2,400",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        },
+        {
+          "source_id": "l0070059_table5",
+          "article_or_section": "附表五 交通接送分區部分負擔",
+          "page_number": 1,
+          "verbatim_quote": "0 10 30 0 9 27 0 8 25 0 7 21",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "zone": 3,
+      "label_zh": "第三區（每月 2,000 元）",
+      "monthly_quota_ntd": 2000,
+      "low_pct": 0,
+      "mid_low_pct": 8,
+      "general_pct": 25,
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 交通接送分區額度",
+          "page_number": 1,
+          "verbatim_quote": "1,680 1,840 2,000 2,400",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        },
+        {
+          "source_id": "l0070059_table5",
+          "article_or_section": "附表五 交通接送分區部分負擔",
+          "page_number": 1,
+          "verbatim_quote": "0 10 30 0 9 27 0 8 25 0 7 21",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    },
+    {
+      "zone": 4,
+      "label_zh": "第四區（每月 2,400 元）",
+      "monthly_quota_ntd": 2400,
+      "low_pct": 0,
+      "mid_low_pct": 7,
+      "general_pct": 21,
+      "citations": [
+        {
+          "source_id": "l0070059_table2",
+          "article_or_section": "附表二 交通接送分區額度",
+          "page_number": 1,
+          "verbatim_quote": "1,680 1,840 2,000 2,400",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        },
+        {
+          "source_id": "l0070059_table5",
+          "article_or_section": "附表五 交通接送分區部分負擔",
+          "page_number": 1,
+          "verbatim_quote": "0 10 30 0 9 27 0 8 25 0 7 21",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059"
+        }
+      ]
+    }
+  ],
   "notes_zh": [
     "評估結果第 1 級為身體或心智未失能者，不納入長照給付範圍。",
     "法定部分負擔金額採小數點後無條件捨去計算。",

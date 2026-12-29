@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -11,8 +12,8 @@ from pydantic import ValidationError
 
 from tw_care_rules.compiler import compile_rulepack
 from tw_care_rules.pdf_extractor import normalize_for_match
-from tw_care_rules.schemas import CitationAnchor, CompiledRulePack
-from tw_care_rules.verifier import verify_rules
+from tw_care_rules.schemas import CitationAnchor, CompiledRulePack, SourceDocument
+from tw_care_rules.verifier import load_rules, verify_rules
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RULES_DIR = REPO_ROOT / "rules"
@@ -169,6 +170,7 @@ def test_verifier_rejects_tampered_quote_and_wrong_page(tmp_path: Path) -> None:
     mi_path.write_text(json.dumps(mi_data, ensure_ascii=False), encoding="utf-8")
 
     _write_minimal_pdf(raw / "mock.pdf", ["HEADER ONLY PAGE ONE", "REAL CLAUSE ON PAGE TWO"])
+    mock_sha256 = hashlib.sha256((raw / "mock.pdf").read_bytes()).hexdigest()
     manifest = [
         {
             "id": "mock_pdf",
@@ -179,12 +181,19 @@ def test_verifier_rejects_tampered_quote_and_wrong_page(tmp_path: Path) -> None:
             "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
             "download_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
             "local_filename": "mock.pdf",
-            "sha256": "0" * 64,
+            "sha256": mock_sha256,
             "page_count": 2,
             "fetched_at_utc": "2026-12-30T00:00:00Z",
         }
     ]
     (raw / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    # 補齊最小 transportation_zones 使用 mock_pdf，確保焦點僅測引用比對
+    ltc_data["transportation_zones"] = [
+        {**z, "citations": [ltc_data["tiers"][0]["citations"][0]]}
+        for z in ltc_data["transportation_zones"]
+    ]
+    ltc_path.write_text(json.dumps(ltc_data, ensure_ascii=False), encoding="utf-8")
 
     report = verify_rules(rules_dir=rules, raw_dir=raw, strict_pdf=True)
     assert not report.ok
@@ -195,11 +204,98 @@ def test_verifier_rejects_tampered_quote_and_wrong_page(tmp_path: Path) -> None:
         compile_rulepack(rules_dir=rules, raw_dir=raw, output_path=tmp_path / "out.json", strict_pdf=True)
 
 
-def test_verifier_passes_real_compiled_rulepack_schema() -> None:
+def test_schema_rejects_whitespace_quote_and_path_traversal() -> None:
+    with pytest.raises(ValidationError):
+        CitationAnchor.model_validate(
+            {
+                "source_id": "s1",
+                "article_or_section": "1.1",
+                "page_number": 1,
+                "verbatim_quote": "      ",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+            }
+        )
+    with pytest.raises(ValidationError):
+        SourceDocument.model_validate(
+            {
+                "id": "s1",
+                "pcode": "MOCK",
+                "law_title": "Mock",
+                "attachment_title": "Mock.pdf",
+                "amended_date_roc": "115/01/01",
+                "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+                "download_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+                "local_filename": "../escape.pdf",
+                "sha256": "0" * 64,
+                "page_count": 1,
+                "fetched_at_utc": "2026-12-30T00:00:00Z",
+            }
+        )
+
+
+def test_verifier_rejects_tampered_pdf_sha256(tmp_path: Path) -> None:
+    rules = _copy_rules(tmp_path)
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    _write_minimal_pdf(raw / "mock.pdf", ["REAL CLAUSE ON PAGE ONE"])
+    quote = "REAL CLAUSE ON PAGE ONE"
+    anchor = {
+        "source_id": "mock_pdf",
+        "article_or_section": "Table",
+        "page_number": 1,
+        "verbatim_quote": quote,
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+    }
+    ltc_path = rules / "ltc_central.json"
+    ltc_data = json.loads(ltc_path.read_text(encoding="utf-8"))
+    for tier in ltc_data["tiers"]:
+        tier["citations"] = [anchor]
+    ltc_data["assistive_options"] = [{**ltc_data["assistive_options"][0], "citations": [anchor]}]
+    ltc_data["copay_rates"] = [{**ltc_data["copay_rates"][0], "citations": [anchor]}]
+    ltc_data["transportation_zones"] = [{**z, "citations": [anchor]} for z in ltc_data["transportation_zones"]]
+    ltc_path.write_text(json.dumps(ltc_data, ensure_ascii=False), encoding="utf-8")
+
+    nhi_path = rules / "nhi_section9_oncology.json"
+    nhi_data = json.loads(nhi_path.read_text(encoding="utf-8"))
+    nhi_data["drugs"] = [{**nhi_data["drugs"][0], "citations": [anchor], "eligibility_branches": [{**nhi_data["drugs"][0]["eligibility_branches"][0], "citations": [anchor]}]}]
+    nhi_path.write_text(json.dumps(nhi_data, ensure_ascii=False), encoding="utf-8")
+
+    mi_path = rules / "nhi_major_illness.json"
+    mi_data = json.loads(mi_path.read_text(encoding="utf-8"))
+    mi_data["categories"] = [{**mi_data["categories"][0], "citations": [anchor]}]
+    mi_path.write_text(json.dumps(mi_data, ensure_ascii=False), encoding="utf-8")
+
+    # 故意寫入錯誤 SHA-256 驗證攔截
+    manifest = [
+        {
+            "id": "mock_pdf",
+            "pcode": "MOCK",
+            "law_title": "Mock",
+            "attachment_title": "Mock.pdf",
+            "amended_date_roc": "115/01/01",
+            "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+            "download_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+            "local_filename": "mock.pdf",
+            "sha256": "a" * 64,
+            "page_count": 1,
+            "fetched_at_utc": "2026-12-30T00:00:00Z",
+        }
+    ]
+    (raw / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    report = verify_rules(rules_dir=rules, raw_dir=raw, strict_pdf=True)
+    assert not report.ok
+    assert any("SHA-256 不符" in err for err in report.errors)
+
+
+def test_verifier_passes_real_compiled_rulepack_schema_and_parity() -> None:
     compiled_path = REPO_ROOT / "web" / "src" / "generated" / "rulepack.json"
     if not compiled_path.exists():
         pytest.skip("rulepack.json 尚未編譯")
     pack = CompiledRulePack.model_validate(json.loads(compiled_path.read_text(encoding="utf-8")))
+    loaded = load_rules(RULES_DIR)
     assert pack.verification.strict_pdf_verified is True
-    assert len(pack.ltc.tiers) == 7
-    assert len(pack.nhi_oncology.drugs) == 5
+    assert pack.ltc.model_dump() == loaded.ltc.model_dump()
+    assert pack.local_subsidies.model_dump() == loaded.local_subsidies.model_dump()
+    assert pack.nhi_oncology.model_dump() == loaded.nhi_oncology.model_dump()
+    assert pack.major_illness.model_dump() == loaded.major_illness.model_dump()

@@ -6,9 +6,10 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Annotated, Literal, Union
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class StrictModel(BaseModel):
@@ -32,6 +33,14 @@ class SourceDocument(StrictModel):
     page_count: int = Field(ge=1)
     fetched_at_utc: str = Field(min_length=1)
 
+    @field_validator("local_filename")
+    @classmethod
+    def _validate_safe_filename(cls, value: str) -> str:
+        # 防止 manifest.json 被竄改填入 .. 或絕對路徑而讀取 raw_dir 以外的檔案
+        if value in (".", "..") or "/" in value or "\\" in value or Path(value).name != value:
+            raise ValueError(f"local_filename 必須為單一安全檔名，不可含路徑分隔符或 '..'：{value!r}")
+        return value
+
 
 class CitationAnchor(StrictModel):
     """逐字引用錨點；離線驗證器會對照原始 PDF 指定頁碼檢查引句是否存在。"""
@@ -41,6 +50,15 @@ class CitationAnchor(StrictModel):
     page_number: int = Field(ge=1)
     verbatim_quote: str = Field(min_length=6)
     url: str = Field(pattern=r"^https?://")
+
+    @field_validator("verbatim_quote")
+    @classmethod
+    def _validate_non_whitespace_quote(cls, value: str) -> str:
+        # 正規化會移除空白，若只檢查原始長度可能放行純空白引句（空字串永遠命中任何頁）
+        compact = "".join(value.split())
+        if len(compact) < 6:
+            raise ValueError(f"verbatim_quote 扣除空白後至少須 6 字元，實際 {len(compact)} 字元：{value!r}")
+        return value
 
 
 # ---------- 長照與地方補助（Module A） ----------
@@ -87,6 +105,18 @@ class LtcCopayEntry(StrictModel):
     citations: list[CitationAnchor] = Field(min_length=1)
 
 
+class LtcTransportationZone(StrictModel):
+    """交通接送服務（D 碼）依附表二、附表五之四分區額度與部分負擔比率。"""
+
+    zone: int = Field(ge=1, le=4)
+    label_zh: str = Field(min_length=1)
+    monthly_quota_ntd: int = Field(ge=0)
+    low_pct: int = Field(ge=0, le=100)
+    mid_low_pct: int = Field(ge=0, le=100)
+    general_pct: int = Field(ge=0, le=100)
+    citations: list[CitationAnchor] = Field(min_length=1)
+
+
 class LtcCentralRuleSet(StrictModel):
     """中央《長期照顧服務申請及給付辦法》（L0070059）結構化規則集。"""
 
@@ -96,6 +126,7 @@ class LtcCentralRuleSet(StrictModel):
     tiers: list[LtcTierQuota] = Field(min_length=7, max_length=7)
     assistive_options: list[LtcAssistiveOption] = Field(min_length=1)
     copay_rates: list[LtcCopayEntry] = Field(min_length=1)
+    transportation_zones: list[LtcTransportationZone] = Field(min_length=4, max_length=4)
     notes_zh: list[str] = Field(default_factory=list)
 
 

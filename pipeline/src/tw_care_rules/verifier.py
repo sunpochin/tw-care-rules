@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -110,6 +111,15 @@ def _validate_ast_values(
             _validate_ast_values(child, question_map, context, errors)
 
 
+def resolve_safe_pdf_path(raw_dir: Path, local_filename: str) -> Path:
+    """確保 manifest 內的檔名解析後仍嚴格位於 raw_dir 內，防範路徑穿越。"""
+    raw_root = raw_dir.resolve()
+    candidate = (raw_root / local_filename).resolve()
+    if not candidate.is_relative_to(raw_root) or candidate == raw_root:
+        raise ValueError(f"拒絕讀取 raw_dir 以外的檔案：{local_filename!r}")
+    return candidate
+
+
 def collect_all_citations(rules: LoadedRules) -> list[tuple[str, CitationAnchor]]:
     """彙整所有規則內的 CitationAnchor，附帶人類可讀的位置標籤。"""
     collected: list[tuple[str, CitationAnchor]] = []
@@ -122,6 +132,9 @@ def collect_all_citations(rules: LoadedRules) -> list[tuple[str, CitationAnchor]
     for entry in rules.ltc.copay_rates:
         for c in entry.citations:
             collected.append((f"ltc.copay.{entry.service_code}", c))
+    for zone in rules.ltc.transportation_zones:
+        for c in zone.citations:
+            collected.append((f"ltc.transportation_zone.{zone.zone}", c))
     for prog in rules.local_subsidies.programs:
         for c in prog.citations:
             collected.append((f"local.{prog.id}", c))
@@ -200,6 +213,7 @@ def verify_rules(
         sources = load_manifest(raw_dir)
         source_map: dict[str, SourceDocument] = {s.id: s for s in sources}
         pages_cache: dict[str, list[str]] = {}
+        invalid_sources: set[str] = set()
 
         for loc, anchor in citations:
             source = source_map.get(anchor.source_id)
@@ -207,12 +221,36 @@ def verify_rules(
                 report.errors.append(f"{loc}: 未知的 source_id `{anchor.source_id}`")
                 continue
 
+            if source.id in invalid_sources:
+                continue
+
             if source.id not in pages_cache:
-                pdf_path = raw_dir / source.local_filename
+                try:
+                    pdf_path = resolve_safe_pdf_path(raw_dir, source.local_filename)
+                except ValueError as exc:
+                    report.errors.append(f"{loc}: {exc}")
+                    invalid_sources.add(source.id)
+                    continue
                 if not pdf_path.exists():
                     report.errors.append(f"{loc}: 找不到原始 PDF 檔 `{pdf_path}`")
+                    invalid_sources.add(source.id)
                     continue
-                pages_cache[source.id] = [normalize_for_match(p) for p in extract_pdf_pages(pdf_path)]
+                # 驗證原始 PDF 檔案雜湊與頁數，避免檔案遭替換或損毀卻仍沿用舊 manifest 通過
+                actual_sha256 = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
+                if actual_sha256 != source.sha256:
+                    report.errors.append(
+                        f"{loc}: `{source.local_filename}` SHA-256 不符（manifest={source.sha256[:12]}..., actual={actual_sha256[:12]}...）"
+                    )
+                    invalid_sources.add(source.id)
+                    continue
+                extracted_pages = extract_pdf_pages(pdf_path)
+                if len(extracted_pages) != source.page_count:
+                    report.errors.append(
+                        f"{loc}: `{source.local_filename}` 頁數不符（manifest={source.page_count}, actual={len(extracted_pages)}）"
+                    )
+                    invalid_sources.add(source.id)
+                    continue
+                pages_cache[source.id] = [normalize_for_match(p) for p in extracted_pages]
 
             pages = pages_cache[source.id]
             if anchor.page_number > len(pages):
@@ -222,6 +260,11 @@ def verify_rules(
                 continue
 
             needle = normalize_for_match(anchor.verbatim_quote)
+            if len(needle) < 6:
+                report.errors.append(
+                    f"{loc}: verbatim_quote 正規化後長度不足 6 字元：{anchor.verbatim_quote!r}"
+                )
+                continue
             target_page_text = pages[anchor.page_number - 1]
             report.pdf_checked_citations += 1
             if needle not in target_page_text:

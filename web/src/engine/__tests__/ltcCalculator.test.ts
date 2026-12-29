@@ -38,11 +38,31 @@ describe('ltcCalculator', () => {
     expect(care?.copayPct).toBe(16);
     expect(care?.copayAtFullQuotaNtd).toBe(Math.floor((36180 * 16) / 100));
     expect(transport?.quotaNtd).toBe(1680);
-    expect(transport?.quotaRangeMaxNtd).toBe(2400);
+    expect(transport?.copayPct).toBe(30);
+    expect(transport?.govSubsidyAtFullQuotaNtd).toBe(1176);
     expect(assistive?.quotaNtd).toBe(60000);
     expect(assistive?.copayPct).toBe(30);
     expect(assistive?.copayAtFullQuotaNtd).toBe(18000);
     expect(respite?.quotaNtd).toBe(48510);
+  });
+
+  it('正確計算交通接送第四區額度與最高政府補助', () => {
+    const general = calculateLtcBenefits(RULEPACK.ltc, 4, 'general', 'group1_standard', 4);
+    const transportG = general.packages.find((p) => p.serviceCode === 'transportation');
+    expect(transportG?.quotaNtd).toBe(2400);
+    expect(transportG?.copayPct).toBe(21);
+    expect(transportG?.copayAtFullQuotaNtd).toBe(504);
+    expect(transportG?.govSubsidyAtFullQuotaNtd).toBe(1896);
+
+    const midLow = calculateLtcBenefits(RULEPACK.ltc, 4, 'mid_low', 'group1_standard', 4);
+    const transportM = midLow.packages.find((p) => p.serviceCode === 'transportation');
+    expect(transportM?.copayAtFullQuotaNtd).toBe(168);
+    expect(transportM?.govSubsidyAtFullQuotaNtd).toBe(2232);
+  });
+
+  it('未知輔具方案或交通分區時立即拋錯', () => {
+    expect(() => calculateLtcBenefits(RULEPACK.ltc, 4, 'general', 'unknown_opt')).toThrow();
+    expect(() => calculateLtcBenefits(RULEPACK.ltc, 4, 'general', 'group1_standard', 5)).toThrow();
   });
 
   it('CMS 等級超出 2–8 級時立即拋錯', () => {

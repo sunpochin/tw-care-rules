@@ -62,6 +62,16 @@ export const LtcCopayEntrySchema = z.object({
   citations: z.array(CitationAnchorSchema),
 });
 
+export const LtcTransportationZoneSchema = z.object({
+  zone: z.number().int().min(1).max(4),
+  label_zh: z.string(),
+  monthly_quota_ntd: z.number().int().nonnegative(),
+  low_pct: z.number().int().min(0).max(100),
+  mid_low_pct: z.number().int().min(0).max(100),
+  general_pct: z.number().int().min(0).max(100),
+  citations: z.array(CitationAnchorSchema),
+});
+
 export const LtcCentralRuleSetSchema = z.object({
   schema_version: z.literal('1.0'),
   effective_label_zh: z.string(),
@@ -69,6 +79,7 @@ export const LtcCentralRuleSetSchema = z.object({
   tiers: z.array(LtcTierQuotaSchema),
   assistive_options: z.array(LtcAssistiveOptionSchema),
   copay_rates: z.array(LtcCopayEntrySchema),
+  transportation_zones: z.array(LtcTransportationZoneSchema).length(4),
   notes_zh: z.array(z.string()),
 });
 
@@ -97,6 +108,7 @@ export type IncomeTier = z.infer<typeof IncomeTierSchema>;
 export type LtcTierQuota = z.infer<typeof LtcTierQuotaSchema>;
 export type LtcAssistiveOption = z.infer<typeof LtcAssistiveOptionSchema>;
 export type LtcCopayEntry = z.infer<typeof LtcCopayEntrySchema>;
+export type LtcTransportationZone = z.infer<typeof LtcTransportationZoneSchema>;
 export type LtcCentralRuleSet = z.infer<typeof LtcCentralRuleSetSchema>;
 
 export type ConditionNode =

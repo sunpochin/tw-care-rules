@@ -17,10 +17,18 @@ export function LtcCalculatorTab() {
   const [incomeTier, setIncomeTier] = useState<IncomeTier>('general');
   const defaultOptionId = RULEPACK.ltc.assistive_options[0]?.id ?? 'group1_standard';
   const [assistiveOptionId, setAssistiveOptionId] = useState<string>(defaultOptionId);
+  const [transportationZone, setTransportationZone] = useState<number>(1);
 
   const result = useMemo(
-    () => calculateLtcBenefits(RULEPACK.ltc, cmsLevel, incomeTier, assistiveOptionId),
-    [cmsLevel, incomeTier, assistiveOptionId],
+    () =>
+      calculateLtcBenefits(
+        RULEPACK.ltc,
+        cmsLevel,
+        incomeTier,
+        assistiveOptionId,
+        transportationZone,
+      ),
+    [cmsLevel, incomeTier, assistiveOptionId, transportationZone],
   );
 
   return (
@@ -127,6 +135,35 @@ export function LtcCalculatorTab() {
             })}
           </div>
         </div>
+
+        <div className="space-y-2">
+          <p className="text-sm font-semibold text-stone-800">
+            4. 交通接送區域分區（D 碼，依附表三認定）
+          </p>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="選擇交通接送分區">
+            {RULEPACK.ltc.transportation_zones.map((z) => {
+              const active = z.zone === transportationZone;
+              return (
+                <button
+                  key={z.zone}
+                  type="button"
+                  onClick={() => setTransportationZone(z.zone)}
+                  className={`min-h-[44px] rounded-xl border px-3 py-2 text-left text-xs font-semibold transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500 ${
+                    active
+                      ? 'border-teal-700 bg-teal-700 text-white shadow-sm'
+                      : 'border-stone-300 bg-white text-stone-800 hover:border-teal-400 hover:bg-teal-50'
+                  }`}
+                  aria-pressed={active}
+                >
+                  <div>{z.label_zh}</div>
+                  <div className={`mt-0.5 font-normal ${active ? 'text-teal-100' : 'text-stone-500'}`}>
+                    自付 {z.low_pct}%／{z.mid_low_pct}%／{z.general_pct}%
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       <section className="space-y-3">
@@ -155,9 +192,7 @@ export function LtcCalculatorTab() {
                   <div>
                     <p className="text-xs text-stone-500">給付額度上限</p>
                     <p className="mt-1 text-sm font-bold text-stone-900 sm:text-base">
-                      {pkg.quotaRangeMaxNtd !== undefined
-                        ? `${formatNtd(pkg.quotaNtd)}～${pkg.quotaRangeMaxNtd.toLocaleString('zh-TW')}`
-                        : formatNtd(pkg.quotaNtd)}
+                      {formatNtd(pkg.quotaNtd)}
                     </p>
                   </div>
                   <div>

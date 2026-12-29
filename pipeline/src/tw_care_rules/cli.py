@@ -10,7 +10,7 @@ from pathlib import Path
 from tw_care_rules.compiler import compile_rulepack
 from tw_care_rules.fetcher import fetch_all_official_pdfs, load_manifest
 from tw_care_rules.pdf_extractor import extract_pdf_pages, search_pdf_pages
-from tw_care_rules.verifier import verify_rules
+from tw_care_rules.verifier import resolve_safe_pdf_path, verify_rules
 
 
 def _repo_root() -> Path:
@@ -36,7 +36,11 @@ def _cmd_inspect_pdf(args: argparse.Namespace) -> int:
         print(f"找不到 source_id: {args.source}（可用：{list(sources.keys())}）", file=sys.stderr)
         return 1
 
-    pdf_path = raw_dir / source.local_filename
+    try:
+        pdf_path = resolve_safe_pdf_path(raw_dir, source.local_filename)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
     pages = extract_pdf_pages(pdf_path)
 
     if args.query:
