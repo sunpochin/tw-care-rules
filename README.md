@@ -7,13 +7,13 @@
 ## 核心模組
 
 - **Module A｜長照四包錢與輔具試算**（《長期照顧服務申請及給付辦法》`L0070059`）
-  - CMS 第 2–8 級：照顧及專業服務（月）、交通接送分區（月）、輔具及居家無障礙（3 年 4 萬元第一組／115 年 7 月起 3 年 6 萬元智慧科技輔具第二組擇一）、喘息服務（年）
+  - CMS 第 2–8 級：照顧及專業服務（月）、交通接送第 1–4 區切換試算（月，依附表二與附表五精準計算各區額度與部分負擔）、輔具及居家無障礙（3 年 4 萬元第一組／115 年 7 月起 3 年 6 萬元智慧科技輔具第二組擇一）、喘息服務（年）
   - 低收／中低收／一般戶部分負擔比率（附表五），金額採無條件捨去
   - 1966 事前評估核定防踩雷提醒與逐字法規引句抽屜
-  - 地方加碼補助（如敬老假牙）：因部分縣市官網頁面對自動化探測回傳 404 或空回應，`rules/local_subsidies.json` 誠實保留空清單，避免混入未驗證數字
+  - 地方加碼補助（如敬老假牙）：已內建 `import-local-pdf` 官方簡章匯入器；因自動化探測尚遇 404 或空回應，`rules/local_subsidies.json` 誠實保留空清單，避免混入未驗證數字
 - **Module B｜健保給付規定白話查（抗癌／重大傷病）**（`L0060035` 附件六、`L0060015` 附表一）
-  - 涵蓋第 9 節抗癌瘤藥物 5 個代表條目：`9.18 Trastuzumab`、`9.29 Erlotinib`、`9.69 免疫檢查點抑制劑`、`9.76 Midostaurin`、`9.85 PARP 抑制劑`
-  - 三值邏輯互動條件樹（`matched` / `unmatched` / `pending`）＋一鍵複製診間提問清單
+  - 涵蓋第 9 節抗癌瘤藥物 **8 個代表條目**：`9.18 Trastuzumab`、`9.29 Erlotinib`、`9.69 免疫檢查點抑制劑`、`9.70 Pertuzumab`、`9.72 CDK4/6 抑制劑`、`9.74 Cabozantinib`、`9.76 Midostaurin`、`9.85 PARP 抑制劑`（共 **77 筆**官方 PDF 逐字引句已通過嚴格驗證）
+  - 三值邏輯互動條件樹（`matched` / `unmatched` / `pending`）＋一鍵複製／**列印或存成 PDF** 診間提問清單
   - 民國 114 年以後適用之常見重大傷病項目與證明有效期限速查
 
 ## 目錄結構
@@ -38,7 +38,21 @@ uv sync --python 3.13
 uv run tw-care-rules fetch
 uv run tw-care-rules verify --strict-pdf
 uv run tw-care-rules build-rulepack
+uv run tw-care-rules check-updates
 uv run pytest -v
+```
+
+匯入人工取得的縣市官方補助簡章 PDF（會自動計算 SHA-256 與頁數並併入 `data/raw/manifest.json`）：
+
+```bash
+uv run tw-care-rules import-local-pdf \
+  --file /path/to/official.pdf \
+  --source-id county_subsidy_115 \
+  --pcode LOCAL_XXX \
+  --law-title "XX市補助辦法" \
+  --attachment-title "115年簡章.pdf" \
+  --amended-date "民國 115 年 01 月 01 日" \
+  --page-url "https://example.gov.tw/subsidy"
 ```
 
 ### 2. 前端純靜態網站

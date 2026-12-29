@@ -8,8 +8,13 @@ import sys
 from pathlib import Path
 
 from tw_care_rules.compiler import compile_rulepack
-from tw_care_rules.fetcher import fetch_all_official_pdfs, load_manifest
-from tw_care_rules.pdf_extractor import extract_pdf_pages, search_pdf_pages
+from tw_care_rules.fetcher import (
+    check_law_updates,
+    fetch_all_official_pdfs,
+    import_local_pdf,
+    load_manifest,
+)
+from tw_care_rules.pdf_extractor import extract_pdf_pages_dual, search_pdf_pages
 from tw_care_rules.verifier import resolve_safe_pdf_path, verify_rules
 
 
@@ -41,17 +46,24 @@ def _cmd_inspect_pdf(args: argparse.Namespace) -> int:
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
         return 1
-    pages = extract_pdf_pages(pdf_path)
+    pages = extract_pdf_pages_dual(pdf_path)
 
     if args.query:
         hits = search_pdf_pages(pages, args.query, max_hits=args.max_hits)
         print(json.dumps({"source": args.source, "total_pages": len(pages), "hits": hits}, ensure_ascii=False, indent=2))
         return 0
 
-    start = max(1, args.page)
+    if args.page < 1 or args.page > len(pages):
+        print(f"頁碼超出範圍：{args.page}（總頁數 {len(pages)}）", file=sys.stderr)
+        return 1
+    start = args.page
     end = min(len(pages), args.end_page if args.end_page else start)
+    if end < start:
+        print(f"end-page ({end}) 不可小於 page ({start})", file=sys.stderr)
+        return 1
     for page_num in range(start, end + 1):
-        text = pages[page_num - 1].strip()
+        variants = pages[page_num - 1]
+        text = variants[0].strip() if variants else ""
         # 限制單次輸出長度，避免大型法規 PDF 爆掉終端機或上下文
         limit = args.max_chars
         truncated = text[:limit] + ("\n... [已截斷]" if len(text) > limit else "")
@@ -78,6 +90,39 @@ def _cmd_verify(args: argparse.Namespace) -> int:
         f"| pdf_checked={report.pdf_checked_citations}"
     )
     return 0
+
+
+def _cmd_import_local_pdf(args: argparse.Namespace) -> int:
+    doc = import_local_pdf(
+        Path(args.file),
+        source_id=args.source_id,
+        pcode=args.pcode,
+        law_title=args.law_title,
+        attachment_title=args.attachment_title,
+        amended_date_roc=args.amended_date,
+        page_url=args.page_url,
+        raw_dir=Path(args.raw_dir),
+    )
+    print(
+        f"[OK] 已匯入 {doc.id} | {doc.local_filename} | {doc.page_count} 頁 | sha256={doc.sha256[:12]}..."
+    )
+    return 0
+
+
+def _cmd_check_updates(args: argparse.Namespace) -> int:
+    changes = check_law_updates(rulepack_path=Path(args.rulepack))
+    if args.json:
+        print(json.dumps({"has_updates": bool(changes), "changes": changes}, ensure_ascii=False, indent=2))
+    elif changes:
+        print(f"[UPDATE] 偵測到 {len(changes)} 項官方來源異動：")
+        for ch in changes:
+            print(
+                f"  - {ch['source_id']} ({ch['pcode']}): "
+                f"{ch['baseline_amended_date']} -> {ch['live_amended_date']} ({ch['reason']})"
+            )
+    else:
+        print("[OK] 所有官方來源修正日期與附件連結皆與 rulepack.json 一致")
+    return 2 if changes else 0
 
 
 def _cmd_build_rulepack(args: argparse.Namespace) -> int:
@@ -119,6 +164,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_verify.add_argument("--raw-dir", default=str(root / "data" / "raw"))
     p_verify.add_argument("--strict-pdf", action="store_true")
     p_verify.set_defaults(func=_cmd_verify)
+
+    p_import = sub.add_parser("import-local-pdf", help="匯入人工下載之官方簡章 PDF 並更新 manifest.json")
+    p_import.add_argument("--file", required=True)
+    p_import.add_argument("--source-id", required=True)
+    p_import.add_argument("--pcode", required=True)
+    p_import.add_argument("--law-title", required=True)
+    p_import.add_argument("--attachment-title", required=True)
+    p_import.add_argument("--amended-date", required=True)
+    p_import.add_argument("--page-url", required=True)
+    p_import.add_argument("--raw-dir", default=str(root / "data" / "raw"))
+    p_import.set_defaults(func=_cmd_import_local_pdf)
+
+    p_check = sub.add_parser("check-updates", help="檢查全國法規資料庫是否已有修法或附件更新")
+    p_check.add_argument("--rulepack", default=str(root / "web" / "src" / "generated" / "rulepack.json"))
+    p_check.add_argument("--json", action="store_true")
+    p_check.set_defaults(func=_cmd_check_updates)
 
     p_build = sub.add_parser("build-rulepack", help="驗證並編譯 web/src/generated/rulepack.json")
     p_build.add_argument("--rules-dir", default=str(root / "rules"))

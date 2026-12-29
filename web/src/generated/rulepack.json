@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-29T19:51:28Z",
+  "generated_at_utc": "2026-12-29T19:54:59Z",
   "disclaimer_zh": "本工具僅協助民眾閱讀政府公開法規與整理就醫／申請提問清單，不構成醫療診斷、用藥建議或補助核定保證。實際健保給付與補助金額，請以主治醫師評估、中央健康保險署及各縣市主管機關最新核定為準。",
   "sources": [
     {
@@ -84,9 +84,9 @@
   ],
   "verification": {
     "strict_pdf_verified": true,
-    "total_citations": 61,
+    "total_citations": 77,
     "verified_source_count": 6,
-    "verified_at_utc": "2026-12-29T19:51:28Z"
+    "verified_at_utc": "2026-12-29T19:54:59Z"
   },
   "ltc": {
     "schema_version": "1.0",
@@ -1602,6 +1602,648 @@
             "article_or_section": "9.69 標題",
             "page_number": 66,
             "verbatim_quote": "9.69.免疫檢查點抑制劑",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          }
+        ]
+      },
+      {
+        "id": "pertuzumab_9_70",
+        "section_code": "9.70",
+        "drug_generic_name": "Pertuzumab",
+        "drug_display_zh": "Pertuzumab（如 Perjeta，HER2 雙標靶）",
+        "cancer_types_zh": [
+          "乳癌"
+        ],
+        "summary_plain_zh": "與 trastuzumab 併用治療 HER2 過度表現（IHC 3+ 或 FISH+）之早期（具腋下淋巴結轉移且無遠處臟器轉移）與轉移性乳癌；均須經事前審查核准後使用，且早期與轉移性合併計算上限不同。",
+        "latest_effective_note_zh": "條文最近修訂註記至 114/12/1。",
+        "questions": [
+          {
+            "id": "stage",
+            "prompt_zh": "目前的乳癌分期與治療情境？",
+            "help_zh": null,
+            "input_type": "single_select",
+            "options": [
+              {
+                "value": "early_ln_pos",
+                "label_zh": "早期乳癌（具腋下淋巴結轉移、無遠處臟器轉移）"
+              },
+              {
+                "value": "metastatic",
+                "label_zh": "轉移性乳癌（轉移後未曾使用抗 HER2 或化療）"
+              }
+            ]
+          },
+          {
+            "id": "her2_positive",
+            "prompt_zh": "病理報告是否顯示 HER2 過度表現（IHC 3+ 或 FISH+）？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "prior_early_dual_her2",
+            "prompt_zh": "（轉移性）先前早期乳癌是否已使用 pertuzumab 與 trastuzumab 併用（或 Phesgo），且結束至復發轉移未超過 12 個月？",
+            "help_zh": "若早期治療結束至首次復發轉移超過 12 個月，條文仍允許再次申請。",
+            "input_type": "boolean",
+            "options": []
+          }
+        ],
+        "eligibility_branches": [
+          {
+            "id": "pertuzumab_early_breast",
+            "title_zh": "早期乳癌（具腋下淋巴結轉移）術前／術後輔助治療",
+            "plain_explanation_zh": "須與 trastuzumab 及化學療法併用，適用具 HER2 過度表現且有腋下淋巴結轉移、無遠處臟器轉移之早期乳癌病人。相關製劑（含皮下注射複方製劑如 Phesgo）於手術前後合併計算以 18 個療程為上限。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "須經事前審查核准，核准後每 24 週須檢附療效評估資料再次申請；若疾病惡化即不應再行申請。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "stage",
+                  "value": "early_ln_pos",
+                  "label_zh": "早期乳癌（具腋下淋巴結轉移、無遠處臟器轉移）"
+                },
+                {
+                  "op": "eq",
+                  "field": "her2_positive",
+                  "value": true,
+                  "label_zh": "HER2 過度表現（IHC 3+ 或 FISH+）"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "pertuzumab＋trastuzumab 併用、trastuzumab 單用、及皮下複方製劑（如 Phesgo）手術前後總療程合併計算，上限 18 個療程。",
+              "術前輔助治療手術後達 pCR 者，得繼續使用至 18 個療程為上限。"
+            ],
+            "doctor_questions_zh": [
+              "我的腋下淋巴結與遠處臟器檢查結果是否符合條文條件？",
+              "目前規劃使用靜脈併用或皮下複方製劑（如 Phesgo）？如何計算 18 個療程上限？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.70.1",
+                "page_number": 73,
+                "verbatim_quote": "本藥品與 trastuzumab 及化學療法併用於具 HER2過度表現（IHC3+或 FISH+），且具腋下淋巴結轉移但無遠處臟器轉移之早期乳癌病人",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.70.1.(4)",
+                "page_number": 73,
+                "verbatim_quote": "須經事前審查核准後使用，核准後每24週須檢附療效評估資料再次申請",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "pertuzumab_metastatic_breast",
+            "title_zh": "轉移性乳癌第一線雙標靶治療",
+            "plain_explanation_zh": "須與 trastuzumab 及 docetaxel 併用，用於轉移後未曾以抗 HER2 或化療治療之 HER2 過度表現轉移性乳癌病人。每位病人至多給付 18 個月。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "須經事前審查核准，核准後每 18 週須檢附療效評估資料再次申請；若疾病惡化即不應再行申請。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "stage",
+                  "value": "metastatic",
+                  "label_zh": "轉移性乳癌（轉移後未曾使用抗 HER2 或化療）"
+                },
+                {
+                  "op": "eq",
+                  "field": "her2_positive",
+                  "value": true,
+                  "label_zh": "HER2 過度表現（IHC 3+ 或 FISH+）"
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "eq",
+                    "field": "prior_early_dual_her2",
+                    "value": true,
+                    "label_zh": "早期曾用雙標靶且結束至復發未超過 12 個月"
+                  },
+                  "label_zh": "非屬早期使用後 12 個月內復發限制"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "pertuzumab＋trastuzumab 併用與皮下複方製劑（如 Phesgo）於轉移性乳癌總療程合併計算，以 18 個月為上限。",
+              "早期曾使用雙標靶者，須於治療結束至首次復發轉移超過 12 個月以上始得再次申請。"
+            ],
+            "doctor_questions_zh": [
+              "距離上次早期抗 HER2 治療結束到復發轉移，是否已超過 12 個月？",
+              "事前審查核准後每 18 週要準備哪些影像或療效評估資料？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.70.2.(1)-(2)",
+                "page_number": 73,
+                "verbatim_quote": "Pertuzumab 與 trastuzumab 及 docetaxel 併用於治療轉移後未曾以抗 HER2或化學療法治療之 HER2過度表現(IHC3+或 FISH+)轉移性乳癌病人",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.70.2.(4)",
+                "page_number": 73,
+                "verbatim_quote": "惟於早期乳癌治療結束至首次疾病復發轉移時間超過12個月以上者得再次申請",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          }
+        ],
+        "general_doctor_questions_zh": [
+          "靜脈注射併用與皮下複方製劑（如 Phesgo）在給付療程合併計算上有什麼差異？"
+        ],
+        "citations": [
+          {
+            "source_id": "l0060035_annex6",
+            "article_or_section": "9.70 標題",
+            "page_number": 73,
+            "verbatim_quote": "9.70.Pertuzumab(如 Perjeta)",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          }
+        ]
+      },
+      {
+        "id": "cdk46_9_72",
+        "section_code": "9.72",
+        "drug_generic_name": "Ribociclib / Palbociclib",
+        "drug_display_zh": "CDK4/6 抑制劑（Ribociclib、Palbociclib）",
+        "cancer_types_zh": [
+          "乳癌"
+        ],
+        "summary_plain_zh": "用於荷爾蒙受體強陽性（ER 或 PR > 30%）且 HER-2 陰性之晚期／轉移性乳癌；涵蓋停經後遠端轉移、停經前／正在停經及男性乳癌（併用芳香環轉化酶抑制劑與 GnRH analogue），以及 115 年起新增 palbociclib 併用 fulvestrant 用於曾接受內分泌療法之族群。",
+        "latest_effective_note_zh": "條文最近修訂註記至 115/1/1（新增 palbociclib 併用 fulvestrant 情境）。",
+        "questions": [
+          {
+            "id": "patient_group",
+            "prompt_zh": "符合哪一類病人情境？",
+            "help_zh": null,
+            "input_type": "single_select",
+            "options": [
+              {
+                "value": "postmenopausal_distant",
+                "label_zh": "停經後婦女遠端轉移乳癌"
+              },
+              {
+                "value": "premenopausal_or_male",
+                "label_zh": "停經前／正在停經婦女或男性遠端轉移乳癌"
+              },
+              {
+                "value": "post_endocrine_palbo_fulv",
+                "label_zh": "曾接受內分泌療法之局部晚期或轉移性乳癌（palbociclib＋fulvestrant）"
+              }
+            ]
+          },
+          {
+            "id": "hr_gt_30_her2_neg",
+            "prompt_zh": "病理報告是否同時為「ER 或 PR > 30%」且「HER-2 陰性」？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "no_visceral_crisis_no_cns",
+            "prompt_zh": "是否「未出現器官轉移危急症狀（visceral crisis）」且「無中樞神經系統（CNS）轉移」？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "not_bone_only",
+            "prompt_zh": "骨轉移是否「不是」唯一轉移部位？",
+            "help_zh": "條文要求：骨轉移不可為唯一轉移部位。",
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "prior_cdk46_or_everolimus_failed",
+            "prompt_zh": "先前是否曾在晚期使用 ribociclib/palbociclib 無效、早期使用 abemaciclib 無效，或使用 everolimus 無效？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          }
+        ],
+        "eligibility_branches": [
+          {
+            "id": "cdk46_postmenopausal",
+            "title_zh": "停經後婦女遠端轉移乳癌",
+            "plain_explanation_zh": "適用停經後婦女發生遠端轉移之全身性藥物治療；病患目前須未接受卵巢功能抑制治療（含 GnRH analogue 等），並滿足年齡滿 55 歲、曾雙側卵巢切除、或 FSH/estradiol 在停經後範圍內其中一項。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "經事前審查核准後使用，每 24 週須檢附療效評估資料再次申請；疾病惡化須停用。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "patient_group",
+                  "value": "postmenopausal_distant",
+                  "label_zh": "停經後婦女遠端轉移乳癌"
+                },
+                {
+                  "op": "eq",
+                  "field": "hr_gt_30_her2_neg",
+                  "value": true,
+                  "label_zh": "ER 或 PR > 30% 且 HER-2 陰性"
+                },
+                {
+                  "op": "eq",
+                  "field": "no_visceral_crisis_no_cns",
+                  "value": true,
+                  "label_zh": "無 visceral crisis 且無 CNS 轉移"
+                },
+                {
+                  "op": "eq",
+                  "field": "not_bone_only",
+                  "value": true,
+                  "label_zh": "骨轉移非唯一轉移部位"
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "eq",
+                    "field": "prior_cdk46_or_everolimus_failed",
+                    "value": true,
+                    "label_zh": "先前使用 abemaciclib / ribociclib / palbociclib / everolimus 無效"
+                  },
+                  "label_zh": "無先前失敗限制"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "ribociclib 每日最多處方 3 粒；palbociclib 每日最多處方 1 粒。",
+              "ribociclib 與 palbociclib 僅得擇一使用（耐受不良才可轉換），合併計算終生給付上限 24 個月。"
+            ],
+            "doctor_questions_zh": [
+              "我的 ER/PR 百分比是否大於 30%？骨轉移以外是否還有其他轉移部位？",
+              "我是否符合條文認定的停經後條件（滿 55 歲、雙側卵巢切除或荷爾蒙數值）？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.72.1",
+                "page_number": 74,
+                "verbatim_quote": "1.用於停經後乳癌婦女發生遠端轉移後之全身性藥物治療，須完全符合以下條件",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.72.5.(3)",
+                "page_number": 75,
+                "verbatim_quote": "ribociclib 與 palbociclib 僅得擇一使用，唯有在耐受不良時方可轉換使用，使用總療程合併計算，以每人終生給付24個月為上限",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "cdk46_premenopausal_male",
+            "title_zh": "停經前／正在停經婦女及男性遠端轉移乳癌",
+            "plain_explanation_zh": "須與芳香環轉化酶抑制劑及 GnRH analogue 併用，並滿足 ER 或 PR > 30%、HER-2 陰性、無器官轉移危急症狀與無 CNS 轉移、且骨轉移不可為唯一轉移部位。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "經事前審查核准後使用，每 24 週須檢附療效評估資料再次申請。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "patient_group",
+                  "value": "premenopausal_or_male",
+                  "label_zh": "停經前／正在停經婦女或男性遠端轉移乳癌"
+                },
+                {
+                  "op": "eq",
+                  "field": "hr_gt_30_her2_neg",
+                  "value": true,
+                  "label_zh": "ER 或 PR > 30% 且 HER-2 陰性"
+                },
+                {
+                  "op": "eq",
+                  "field": "no_visceral_crisis_no_cns",
+                  "value": true,
+                  "label_zh": "無 visceral crisis 且無 CNS 轉移"
+                },
+                {
+                  "op": "eq",
+                  "field": "not_bone_only",
+                  "value": true,
+                  "label_zh": "骨轉移非唯一轉移部位"
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "eq",
+                    "field": "prior_cdk46_or_everolimus_failed",
+                    "value": true,
+                    "label_zh": "先前使用 abemaciclib / ribociclib / palbociclib / everolimus 無效"
+                  },
+                  "label_zh": "無先前失敗限制"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "須與芳香環轉化酶抑制劑及 GnRH analogue 併用。",
+              "ribociclib 與 palbociclib 終生合併給付上限 24 個月。"
+            ],
+            "doctor_questions_zh": [
+              "併用芳香環轉化酶抑制劑與 GnRH analogue 的時程與副作用追蹤方式為何？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.72.2",
+                "page_number": 75,
+                "verbatim_quote": "2.用於停經前/正在停經乳癌婦女及男性乳癌發生遠端轉移後之全身性藥物治療，須與芳香環轉化酶抑制劑及 GnRH analogue 併用",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "cdk46_palbo_fulvestrant",
+            "title_zh": "palbociclib 併用 fulvestrant（115/1/1 新增）",
+            "plain_explanation_zh": "限 palbociclib 與 fulvestrant 併用於曾接受過內分泌療法之局部晚期或轉移性乳癌病人，同樣須符合 ER/PR > 30%、HER-2 陰性、無 visceral crisis 與 CNS 轉移、且骨轉移不可為唯一部位。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "經事前審查核准後使用，每 24 週須檢附療效評估資料再次申請；疾病惡化不得再申請本類藥品。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "patient_group",
+                  "value": "post_endocrine_palbo_fulv",
+                  "label_zh": "曾接受內分泌療法之局部晚期或轉移性乳癌"
+                },
+                {
+                  "op": "eq",
+                  "field": "hr_gt_30_her2_neg",
+                  "value": true,
+                  "label_zh": "ER 或 PR > 30% 且 HER-2 陰性"
+                },
+                {
+                  "op": "eq",
+                  "field": "no_visceral_crisis_no_cns",
+                  "value": true,
+                  "label_zh": "無 visceral crisis 且無 CNS 轉移"
+                },
+                {
+                  "op": "eq",
+                  "field": "not_bone_only",
+                  "value": true,
+                  "label_zh": "骨轉移非唯一轉移部位"
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "eq",
+                    "field": "prior_cdk46_or_everolimus_failed",
+                    "value": true,
+                    "label_zh": "先前使用 abemaciclib / ribociclib / palbociclib / everolimus 無效"
+                  },
+                  "label_zh": "無先前失敗限制"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "此情境限使用 palbociclib 併用 fulvestrant（每日最多處方 1 粒）。",
+              "先前於早期使用 abemaciclib 無效、或晚期使用本類藥品／everolimus 無效者不得再申請。"
+            ],
+            "doctor_questions_zh": [
+              "我先前接受過的內分泌療法紀錄是否足夠作為申請 palbociclib＋fulvestrant 的佐證？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.72.3",
+                "page_number": 75,
+                "verbatim_quote": "3.限 palbociclib 與 fulvestrant 併用於治療曾接受過內分泌療法之局部晚期或轉移性乳癌病人",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.72.5.(4)",
+                "page_number": 75,
+                "verbatim_quote": "若先前於早期乳癌使用 abemaciclib 無效後，或於晚期乳癌使用 ribociclib、palbociclib 無效後，不得再申請 ribociclib、palbociclib",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          }
+        ],
+        "general_doctor_questions_zh": [
+          "ribociclib 與 palbociclib 僅能擇一使用且合併上限 24 個月，依我的共病與抽血數值較適合哪一種？"
+        ],
+        "citations": [
+          {
+            "source_id": "l0060035_annex6",
+            "article_or_section": "9.72 標題",
+            "page_number": 74,
+            "verbatim_quote": "9.72. CDK4/6抑制劑 (如 ribociclib；palbociclib)",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          }
+        ]
+      },
+      {
+        "id": "cabozantinib_9_74",
+        "section_code": "9.74",
+        "drug_generic_name": "Cabozantinib",
+        "drug_display_zh": "Cabozantinib（如 Cabometyx，多靶點標靶）",
+        "cancer_types_zh": [
+          "腎細胞癌",
+          "甲狀腺癌"
+        ],
+        "summary_plain_zh": "涵蓋晚期腎細胞癌（第一線中／重度風險或抗血管新生療法無效後）與分化型甲狀腺癌（12 歲以上、VEGFR 標靶後惡化且放射碘無效或不適用），每日限用 1 粒，每次申請療程以 3 個月為限。",
+        "latest_effective_note_zh": "條文最近修訂註記至 114/8/1（甲狀腺癌）。",
+        "questions": [
+          {
+            "id": "cancer_indication",
+            "prompt_zh": "目前的診斷與治療線別？",
+            "help_zh": null,
+            "input_type": "single_select",
+            "options": [
+              {
+                "value": "rcc_1l_int_poor",
+                "label_zh": "晚期腎細胞癌（未曾治療、中度／重度風險）"
+              },
+              {
+                "value": "rcc_post_anti_angiogenic",
+                "label_zh": "晚期腎細胞癌（抗血管新生療法無效後）"
+              },
+              {
+                "value": "dtc_post_vegfr",
+                "label_zh": "局部晚期或轉移性分化型甲狀腺癌（12 歲以上）"
+              }
+            ]
+          },
+          {
+            "id": "dtc_prior_vegfr_rai",
+            "prompt_zh": "（甲狀腺癌）是否曾接受 VEGFR 標靶治療後惡化，且放射碘治療無效或不適用放射碘治療？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "prior_cabo_1l_failed",
+            "prompt_zh": "（腎細胞癌）是否曾於第一線使用本藥品後復發或惡化？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          }
+        ],
+        "eligibility_branches": [
+          {
+            "id": "cabo_rcc_1l",
+            "title_zh": "晚期腎細胞癌第一線（中度／重度風險）",
+            "plain_explanation_zh": "適用於未曾接受過治療的中度／重度風險晚期腎細胞癌病人。第一線使用後若復發或惡化，不得再次申請本藥品，且無效後不給付 temsirolimus。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "須經事前審查核准，每次申請療程以 3 個月為限；送審須檢附影像資料，每 3 個月評估一次，無惡化方可續用。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "cancer_indication",
+                  "value": "rcc_1l_int_poor",
+                  "label_zh": "未曾治療之中度／重度風險晚期腎細胞癌"
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "eq",
+                    "field": "prior_cabo_1l_failed",
+                    "value": true,
+                    "label_zh": "曾於第一線使用本藥品後復發或惡化"
+                  },
+                  "label_zh": "未曾於第一線使用本藥後惡化"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "每日限用 1 粒；每次申請以 3 個月為限。",
+              "第一線使用本藥無效後不給付 temsirolimus，且不得再次申請本藥品。"
+            ],
+            "doctor_questions_zh": [
+              "依風險分層評估，我屬於中度還是重度風險？若未來需要接續治療有哪些選擇？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.74.1.(1)",
+                "page_number": 75,
+                "verbatim_quote": "適用於未曾接受過治療的中度/重度風險晚期腎細胞癌病人",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.74.1.(3)-(4)",
+                "page_number": 75,
+                "verbatim_quote": "病人於第一線使用本藥物後再復發或惡化時，不得再次申請使用",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "cabo_rcc_later_line",
+            "title_zh": "晚期腎細胞癌（抗血管新生療法無效後）",
+            "plain_explanation_zh": "適用於先前經抗血管新生療法（anti-angiogenic therapy）治療無效的晚期腎細胞癌病人；須每 3 個月送審影像資料確認無疾病惡化。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "須經事前審查核准，每次申請療程以 3 個月為限，每 3 個月評估影像資料一次。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "cancer_indication",
+                  "value": "rcc_post_anti_angiogenic",
+                  "label_zh": "抗血管新生療法治療無效之晚期腎細胞癌"
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "eq",
+                    "field": "prior_cabo_1l_failed",
+                    "value": true,
+                    "label_zh": "曾於第一線使用本藥品後復發或惡化"
+                  },
+                  "label_zh": "未曾於第一線使用本藥後惡化"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "每日限用 1 粒；每 3 個月需檢附影像資料再次申請。"
+            ],
+            "doctor_questions_zh": [
+              "前線抗血管新生療法的影像惡化紀錄是否備妥可供事前審查？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.74.1.(2)",
+                "page_number": 75,
+                "verbatim_quote": "適用於先前經抗血管新生療法 (anti-angiogenic therapy)治療無效的晚期腎細胞癌病人",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "cabo_thyroid",
+            "title_zh": "局部晚期或轉移性分化型甲狀腺癌（114/8/1 新增）",
+            "plain_explanation_zh": "適用於治療成人及 12 歲以上兒童曾接受 VEGFR 標靶治療後惡化、放射碘治療無效或不適用放射碘治療的局部晚期或轉移性分化型甲狀腺癌病人。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "須經事前審查核准，每次申請療程以 3 個月為限，送審需檢附影像資料，每 3 個月評估一次。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "cancer_indication",
+                  "value": "dtc_post_vegfr",
+                  "label_zh": "局部晚期或轉移性分化型甲狀腺癌（12 歲以上）"
+                },
+                {
+                  "op": "eq",
+                  "field": "dtc_prior_vegfr_rai",
+                  "value": true,
+                  "label_zh": "曾接受 VEGFR 標靶後惡化，且放射碘無效或不適用"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "每日限用 1 粒；每 3 個月需檢附影像資料再次申請。"
+            ],
+            "doctor_questions_zh": [
+              "病歷中是否已完整記載放射碘治療無效（或不適用）以及前線 VEGFR 標靶惡化影像？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.74.2.(1)",
+                "page_number": 75,
+                "verbatim_quote": "適用於治療成人及12歲以上兒童曾接受 VEGFR 標靶治療後惡化、放射碘治療無效或不適用放射碘治療的局部晚期或轉移性分化型甲狀腺癌病人",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          }
+        ],
+        "general_doctor_questions_zh": [
+          "每日限用 1 粒的前提下，若出現副作用，減量或換藥的流程與健保規定為何？"
+        ],
+        "citations": [
+          {
+            "source_id": "l0060035_annex6",
+            "article_or_section": "9.74 標題",
+            "page_number": 75,
+            "verbatim_quote": "9.74.Cabozantinib (如 Cabometyx)",
             "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
           }
         ]

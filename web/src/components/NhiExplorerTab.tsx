@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Check, CheckCircle2, ClipboardCopy, HelpCircle, XCircle } from 'lucide-react';
+import { Check, CheckCircle2, ClipboardCopy, HelpCircle, Printer, XCircle } from 'lucide-react';
 import { RULEPACK } from '../engine/rulepackLoader';
 import {
   buildDoctorChecklistText,
@@ -121,7 +121,7 @@ export function NhiExplorerTab() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm space-y-3">
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm space-y-3 print:hidden">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg font-bold text-stone-900">1. 選擇要查詢的抗癌瘤藥物／專章</h2>
           <span className="text-xs text-stone-500">{RULEPACK.nhi_oncology.effective_label_zh}</span>
@@ -169,17 +169,17 @@ export function NhiExplorerTab() {
             <button
               type="button"
               onClick={resetCurrent}
-              className="text-xs font-medium text-stone-600 underline hover:text-stone-900 cursor-pointer"
+              className="text-xs font-medium text-stone-600 underline hover:text-stone-900 cursor-pointer print:hidden"
             >
               清除目前勾選
             </button>
           </div>
           <p className="text-sm leading-relaxed text-stone-700">{selectedDrug.summary_plain_zh}</p>
           <p className="text-xs text-teal-800">{selectedDrug.latest_effective_note_zh}</p>
-          <CitationDrawer citations={selectedDrug.citations} label="查看條文總覽引句" />
+          <CitationDrawer key={selectedDrug.id} citations={selectedDrug.citations} label="查看條文總覽引句" />
         </div>
 
-        <div className="border-t border-stone-200 pt-4 space-y-4">
+        <div className="border-t border-stone-200 pt-4 space-y-4 print:hidden">
           <h3 className="text-base font-bold text-stone-900">
             2. 勾選已知病理或治療狀況（不確定可先留空）
           </h3>
@@ -191,7 +191,7 @@ export function NhiExplorerTab() {
                 {q.help_zh && <p className="text-xs text-stone-600">{q.help_zh}</p>}
 
                 {q.input_type === 'boolean' ? (
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2" role="group" aria-label={q.prompt_zh}>
                     {[
                       { value: true, label: '是' },
                       { value: false, label: '否' },
@@ -215,7 +215,7 @@ export function NhiExplorerTab() {
                     })}
                   </div>
                 ) : (
-                  <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap" role="group" aria-label={q.prompt_zh}>
                     {q.options.map((opt) => {
                       const active = val === opt.value;
                       return (
@@ -242,28 +242,46 @@ export function NhiExplorerTab() {
         </div>
       </section>
 
+      {/* 列印／另存 PDF 專用精簡診間提問清單，方便門診攜帶 */}
+      <section className="hidden print:block rounded-xl border border-stone-400 p-4">
+        <h3 className="text-base font-bold text-stone-900">診間提問清單（列印版）</h3>
+        <pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-relaxed text-stone-900">
+          {checklistText}
+        </pre>
+      </section>
+
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-lg font-bold text-stone-900">3. 給付情境條件拆解</h3>
-          <button
-            type="button"
-            onClick={() => {
-              void handleCopyChecklist();
-            }}
-            className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
-          >
-            {copied ? (
-              <>
-                <Check className="h-4 w-4" aria-hidden="true" />
-                已複製診間提問清單
-              </>
-            ) : (
-              <>
-                <ClipboardCopy className="h-4 w-4" aria-hidden="true" />
-                一鍵複製診間提問清單
-              </>
-            )}
-          </button>
+          <div className="flex flex-wrap items-center gap-2 print:hidden">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-2 rounded-xl border border-teal-700 bg-white px-4 py-2.5 text-sm font-semibold text-teal-800 shadow-sm hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
+            >
+              <Printer className="h-4 w-4" aria-hidden="true" />
+              列印／存成 PDF
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                void handleCopyChecklist();
+              }}
+              className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                  已複製診間提問清單
+                </>
+              ) : (
+                <>
+                  <ClipboardCopy className="h-4 w-4" aria-hidden="true" />
+                  一鍵複製診間提問清單
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         <div className="space-y-4">
@@ -271,7 +289,7 @@ export function NhiExplorerTab() {
             const badge = statusBadge(ev.status);
             return (
               <article
-                key={ev.branch.id}
+                key={`${selectedDrug.id}:${ev.branch.id}`}
                 className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">

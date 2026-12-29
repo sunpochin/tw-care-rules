@@ -10,6 +10,7 @@ import hashlib
 import html as html_lib
 import json
 import re
+import shutil
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -179,3 +180,123 @@ def load_manifest(raw_dir: Path) -> list[SourceDocument]:
         )
     raw_items = json.loads(manifest_path.read_text(encoding="utf-8"))
     return [SourceDocument.model_validate(item) for item in raw_items]
+
+
+def import_local_pdf(
+    pdf_path: Path,
+    *,
+    source_id: str,
+    pcode: str,
+    law_title: str,
+    attachment_title: str,
+    amended_date_roc: str,
+    page_url: str,
+    raw_dir: Path,
+) -> SourceDocument:
+    """將人工取得的官方簡章 PDF（例如縣市加碼補助）匯入 raw_dir 並更新 manifest.json。"""
+    if not pdf_path.exists():
+        raise FileNotFoundError(f"找不到本機 PDF 檔案：{pdf_path}")
+    if source_id in (".", "..") or "/" in source_id or "\\" in source_id or not source_id.strip():
+        raise ValueError(f"source_id 不可含路徑分隔符或空白：{source_id!r}")
+
+    payload = pdf_path.read_bytes()
+    if not payload.startswith(b"%PDF"):
+        raise ValueError(f"檔案內容非有效 PDF：{pdf_path}")
+
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    local_filename = f"{source_id}.pdf"
+    dest_path = raw_dir / local_filename
+    if pdf_path.resolve() != dest_path.resolve():
+        shutil.copyfile(pdf_path, dest_path)
+
+    digest = hashlib.sha256(dest_path.read_bytes()).hexdigest()
+    page_count = len(PdfReader(str(dest_path)).pages)
+    fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    doc = SourceDocument(
+        id=source_id,
+        pcode=pcode,
+        law_title=law_title,
+        attachment_title=attachment_title,
+        amended_date_roc=amended_date_roc,
+        page_url=page_url,
+        download_url=page_url,
+        local_filename=local_filename,
+        sha256=digest,
+        page_count=page_count,
+        fetched_at_utc=fetched_at,
+    )
+
+    manifest_path = raw_dir / "manifest.json"
+    existing: list[SourceDocument] = load_manifest(raw_dir) if manifest_path.exists() else []
+    # 只替換同 source_id 條目，保留其他官方來源紀錄不遺失
+    updated = [item for item in existing if item.id != source_id] + [doc]
+    manifest_path.write_text(
+        json.dumps([item.model_dump() for item in updated], ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return doc
+
+
+def check_law_updates(
+    rulepack_path: Path,
+    timeout_seconds: float = 30.0,
+) -> list[dict[str, str]]:
+    """比對 rulepack.json 基準與全國法規資料庫最新頁面，偵測修正日期或附件連結異動。"""
+    if not rulepack_path.exists():
+        raise FileNotFoundError(f"找不到 rulepack.json：{rulepack_path}")
+
+    pack_data = json.loads(rulepack_path.read_text(encoding="utf-8"))
+    baseline_sources: dict[str, SourceDocument] = {
+        s.id: s for s in (SourceDocument.model_validate(item) for item in pack_data.get("sources", []))
+    }
+
+    by_pcode: dict[str, list[TargetAttachment]] = {}
+    for item in TARGET_ATTACHMENTS:
+        by_pcode.setdefault(item.pcode, []).append(item)
+
+    changes: list[dict[str, str]] = []
+    with httpx.Client(
+        headers={"User-Agent": USER_AGENT},
+        timeout=timeout_seconds,
+        follow_redirects=True,
+    ) as client:
+        for pcode, targets in by_pcode.items():
+            page_url = f"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode={pcode}"
+            resp = client.get(page_url)
+            resp.raise_for_status()
+            _, live_amended_date, links = parse_law_page(resp.text)
+
+            for target in targets:
+                rel_href, _ = _match_attachment(links, target)
+                live_download_url = urljoin(page_url, rel_href)
+                baseline = baseline_sources.get(target.source_id)
+                if baseline is None:
+                    changes.append(
+                        {
+                            "source_id": target.source_id,
+                            "pcode": pcode,
+                            "reason": "missing_in_baseline",
+                            "baseline_amended_date": "",
+                            "live_amended_date": live_amended_date,
+                            "baseline_download_url": "",
+                            "live_download_url": live_download_url,
+                        }
+                    )
+                    continue
+                if (
+                    baseline.amended_date_roc != live_amended_date
+                    or baseline.download_url != live_download_url
+                ):
+                    changes.append(
+                        {
+                            "source_id": target.source_id,
+                            "pcode": pcode,
+                            "reason": "law_or_attachment_changed",
+                            "baseline_amended_date": baseline.amended_date_roc,
+                            "live_amended_date": live_amended_date,
+                            "baseline_download_url": baseline.download_url,
+                            "live_download_url": live_download_url,
+                        }
+                    )
+    return changes

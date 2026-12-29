@@ -13,9 +13,9 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 flex flex-col">
-      <div className="bg-teal-950 text-teal-50 text-xs sm:text-sm">
+      <div className="bg-teal-950 text-teal-50 text-xs sm:text-sm print:bg-white print:text-stone-900 print:border-b print:border-stone-400">
         <div className="mx-auto flex max-w-5xl items-start gap-2 px-4 py-2.5">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300 print:text-stone-700" aria-hidden="true" />
           <p className="leading-relaxed">{RULEPACK.disclaimer_zh}</p>
         </div>
       </div>
@@ -37,14 +37,14 @@ export function App() {
             <button
               type="button"
               onClick={() => setSourcesOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-900 hover:bg-teal-100 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-900 hover:bg-teal-100 cursor-pointer print:hidden"
             >
               <ShieldCheck className="h-4 w-4 text-teal-700" aria-hidden="true" />
               {RULEPACK.verification.total_citations} 筆原文已驗證
             </button>
           </div>
 
-          <nav className="mt-5 flex flex-wrap gap-2" aria-label="主要功能切換">
+          <nav className="mt-5 flex flex-wrap gap-2 print:hidden" aria-label="主要功能切換">
             <button
               type="button"
               onClick={() => setActiveTab('ltc')}
@@ -88,7 +88,7 @@ export function App() {
           <button
             type="button"
             onClick={() => setSourcesOpen(true)}
-            className="font-semibold text-teal-800 underline hover:text-teal-950 cursor-pointer"
+            className="font-semibold text-teal-800 underline hover:text-teal-950 cursor-pointer print:hidden"
           >
             開啟官方來源與 SHA-256 驗證清冊
           </button>

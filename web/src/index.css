@@ -7,3 +7,21 @@
 body {
   font-family: var(--font-sans);
 }
+
+/* 列印／另存 PDF 時強制白底黑字、避免卡片截斷並隱藏互動操作元素 */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  article,
+  section {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}

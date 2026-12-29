@@ -11,9 +11,10 @@ import pytest
 from pydantic import ValidationError
 
 from tw_care_rules.compiler import compile_rulepack
-from tw_care_rules.pdf_extractor import normalize_for_match
+from tw_care_rules.fetcher import check_law_updates, import_local_pdf, load_manifest
+from tw_care_rules.pdf_extractor import extract_pdf_pages_dual, normalize_for_match, search_pdf_pages
 from tw_care_rules.schemas import CitationAnchor, CompiledRulePack, SourceDocument
-from tw_care_rules.verifier import load_rules, verify_rules
+from tw_care_rules.verifier import collect_all_citations, load_rules, verify_rules
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RULES_DIR = REPO_ROOT / "rules"
@@ -164,7 +165,7 @@ def test_verifier_rejects_tampered_quote_and_wrong_page(tmp_path: Path) -> None:
             "article_or_section": "Sec 1",
             "page_number": 1,
             "verbatim_quote": "REAL CLAUSE ON PAGE TWO",
-            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060015",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
         }
     ]
     mi_path.write_text(json.dumps(mi_data, ensure_ascii=False), encoding="utf-8")
@@ -295,7 +296,191 @@ def test_verifier_passes_real_compiled_rulepack_schema_and_parity() -> None:
     pack = CompiledRulePack.model_validate(json.loads(compiled_path.read_text(encoding="utf-8")))
     loaded = load_rules(RULES_DIR)
     assert pack.verification.strict_pdf_verified is True
+    assert pack.verification.total_citations == len(collect_all_citations(loaded))
     assert pack.ltc.model_dump() == loaded.ltc.model_dump()
     assert pack.local_subsidies.model_dump() == loaded.local_subsidies.model_dump()
     assert pack.nhi_oncology.model_dump() == loaded.nhi_oncology.model_dump()
     assert pack.major_illness.model_dump() == loaded.major_illness.model_dump()
+
+
+def test_dual_pdf_extractor_and_search(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    pdf_path = tmp_path / "dual.pdf"
+    _write_minimal_pdf(pdf_path, ["PRIMARY ENGINE TEXT"])
+    pages = extract_pdf_pages_dual(pdf_path)
+    assert len(pages) == 1
+    assert any("PRIMARY ENGINE TEXT" in v for v in pages[0])
+
+    # 模擬 pypdf 缺字但 pdfplumber 正常抽出文字的情境
+    monkeypatch.setattr(
+        "tw_care_rules.pdf_extractor.extract_pdf_pages",
+        lambda _: [""],
+    )
+    dual_pages = extract_pdf_pages_dual(pdf_path)
+    hits = search_pdf_pages(dual_pages, "PRIMARY ENGINE")
+    assert len(hits) == 1
+    assert hits[0]["page"] == 1
+
+
+def test_verifier_rejects_boolean_in_operator_and_url_mismatch(tmp_path: Path) -> None:
+    rules = _copy_rules(tmp_path)
+    nhi_path = rules / "nhi_section9_oncology.json"
+    nhi_data = json.loads(nhi_path.read_text(encoding="utf-8"))
+    # midostaurin_9_76 的 newly_diagnosed_aml 為 boolean 題，不可使用 in 運算子
+    midostaurin = next(d for d in nhi_data["drugs"] if d["id"] == "midostaurin_9_76")
+    midostaurin["eligibility_branches"][0]["condition"]["items"].append(
+        {"op": "in", "field": "newly_diagnosed_aml", "values": ["invalid"], "label_zh": "錯誤"}
+    )
+    nhi_path.write_text(json.dumps(nhi_data, ensure_ascii=False), encoding="utf-8")
+
+    report = verify_rules(rules_dir=rules, strict_pdf=False)
+    assert not report.ok
+    assert any("僅支援 single_select" in err for err in report.errors)
+
+    # 驗證 anchor.url 與 manifest page_url 不一致會遭拒絕
+    rules2 = _copy_rules(tmp_path / "url_case")
+    raw = tmp_path / "raw_url"
+    raw.mkdir()
+    _write_minimal_pdf(raw / "mock.pdf", ["REAL CLAUSE ON PAGE ONE"])
+    sha = hashlib.sha256((raw / "mock.pdf").read_bytes()).hexdigest()
+    bad_anchor = {
+        "source_id": "mock_pdf",
+        "article_or_section": "Table",
+        "page_number": 1,
+        "verbatim_quote": "REAL CLAUSE ON PAGE ONE",
+        "url": "https://evil.example/phish",
+    }
+    ltc_path = rules2 / "ltc_central.json"
+    ltc_data = json.loads(ltc_path.read_text(encoding="utf-8"))
+    for tier in ltc_data["tiers"]:
+        tier["citations"] = [bad_anchor]
+    ltc_data["assistive_options"] = [{**ltc_data["assistive_options"][0], "citations": [bad_anchor]}]
+    ltc_data["copay_rates"] = [{**ltc_data["copay_rates"][0], "citations": [bad_anchor]}]
+    ltc_data["transportation_zones"] = [{**z, "citations": [bad_anchor]} for z in ltc_data["transportation_zones"]]
+    ltc_path.write_text(json.dumps(ltc_data, ensure_ascii=False), encoding="utf-8")
+    nhi2 = json.loads((rules2 / "nhi_section9_oncology.json").read_text(encoding="utf-8"))
+    nhi2["drugs"] = [{**nhi2["drugs"][0], "citations": [bad_anchor], "eligibility_branches": [{**nhi2["drugs"][0]["eligibility_branches"][0], "citations": [bad_anchor]}]}]
+    (rules2 / "nhi_section9_oncology.json").write_text(json.dumps(nhi2, ensure_ascii=False), encoding="utf-8")
+    mi2 = json.loads((rules2 / "nhi_major_illness.json").read_text(encoding="utf-8"))
+    mi2["categories"] = [{**mi2["categories"][0], "citations": [bad_anchor]}]
+    (rules2 / "nhi_major_illness.json").write_text(json.dumps(mi2, ensure_ascii=False), encoding="utf-8")
+    manifest = [
+        {
+            "id": "mock_pdf",
+            "pcode": "MOCK",
+            "law_title": "Mock",
+            "attachment_title": "Mock.pdf",
+            "amended_date_roc": "115/01/01",
+            "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+            "download_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+            "local_filename": "mock.pdf",
+            "sha256": sha,
+            "page_count": 1,
+            "fetched_at_utc": "2026-12-30T00:00:00Z",
+        }
+    ]
+    (raw / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    url_report = verify_rules(rules_dir=rules2, raw_dir=raw, strict_pdf=True)
+    assert not url_report.ok
+    assert any("引用 URL 與 manifest 來源不一致" in err for err in url_report.errors)
+
+
+def test_import_local_pdf_upserts_manifest_without_losing_entries(tmp_path: Path) -> None:
+    raw = tmp_path / "raw"
+    src1 = tmp_path / "first.pdf"
+    src2 = tmp_path / "second.pdf"
+    _write_minimal_pdf(src1, ["FIRST LOCAL SUBSIDY PDF"])
+    _write_minimal_pdf(src2, ["SECOND LOCAL SUBSIDY PDF"])
+
+    doc1 = import_local_pdf(
+        src1,
+        source_id="taipei_dental_115",
+        pcode="LOCAL_TPE",
+        law_title="台北市敬老假牙補助簡章",
+        attachment_title="115年簡章.pdf",
+        amended_date_roc="民國 115 年 01 月 01 日",
+        page_url="https://example.gov.tw/taipei",
+        raw_dir=raw,
+    )
+    doc2 = import_local_pdf(
+        src2,
+        source_id="ntpc_dental_115",
+        pcode="LOCAL_NTPC",
+        law_title="新北市老人假牙補助簡章",
+        attachment_title="115年簡章.pdf",
+        amended_date_roc="民國 115 年 02 月 01 日",
+        page_url="https://example.gov.tw/ntpc",
+        raw_dir=raw,
+    )
+    manifest = load_manifest(raw)
+    assert [m.id for m in manifest] == [doc1.id, doc2.id]
+    assert (raw / "taipei_dental_115.pdf").exists()
+    assert (raw / "ntpc_dental_115.pdf").exists()
+
+
+def test_check_law_updates_detects_amendment_and_url_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pack_path = tmp_path / "rulepack.json"
+    baseline = [
+        {
+            "id": "l0070059_table2",
+            "pcode": "L0070059",
+            "law_title": "長期照顧服務申請及給付辦法",
+            "attachment_title": "附表二 長照需要等級及長照服務給付項目之額度.PDF",
+            "amended_date_roc": "民國 114 年 06 月 19 日",
+            "page_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070059",
+            "download_url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=OLD1&lan=C",
+            "local_filename": "L0070059_table2.pdf",
+            "sha256": "0" * 64,
+            "page_count": 1,
+            "fetched_at_utc": "2026-12-29T00:00:00Z",
+        }
+    ]
+    pack_path.write_text(json.dumps({"sources": baseline}), encoding="utf-8")
+
+    class FakeResp:
+        def __init__(self, text: str) -> None:
+            self.text = text
+
+        def raise_for_status(self) -> None:
+            return None
+
+    class FakeClient:
+        def __init__(self, **_: object) -> None:
+            pass
+
+        def __enter__(self) -> FakeClient:
+            return self
+
+        def __exit__(self, *_: object) -> None:
+            return None
+
+        def get(self, url: str) -> FakeResp:
+            if "L0070059" in url:
+                return FakeResp(
+                    "<title>長期照顧服務申請及給付辦法-全國法規資料庫</title>"
+                    "<th>修正日期</th><td>民國 115 年 07 月 01 日</td>"
+                    '<a href="LawGetFile.ashx?FileId=NEW2&amp;lan=C">附表二 額度.PDF</a>'
+                    '<a href="LawGetFile.ashx?FileId=T4&amp;lan=C">附表四 照顧組合表.PDF</a>'
+                    '<a href="LawGetFile.ashx?FileId=T41&amp;lan=C">附表四之一 智慧科技輔具.PDF</a>'
+                    '<a href="LawGetFile.ashx?FileId=T5&amp;lan=C">附表五 部分負擔.PDF</a>'
+                )
+            if "L0060035" in url:
+                return FakeResp(
+                    "<title>全民健康保險藥物給付項目及支付標準</title>"
+                    "<th>修正日期</th><td>民國 115 年 08 月 24 日</td>"
+                    '<a href="LawGetFile.ashx?FileId=A6&amp;lan=C">附件六 藥品給付規定.PDF</a>'
+                )
+            return FakeResp(
+                "<title>全民健康保險保險對象免自行負擔費用辦法</title>"
+                "<th>修正日期</th><td>民國 113 年 09 月 16 日</td>"
+                '<a href="LawGetFile.ashx?FileId=M1&amp;lan=C">附表一 重大傷病項目.PDF</a>'
+            )
+
+    monkeypatch.setattr("tw_care_rules.fetcher.httpx.Client", FakeClient)
+    changes = check_law_updates(rulepack_path=pack_path)
+    t2 = next(c for c in changes if c["source_id"] == "l0070059_table2")
+    assert t2["reason"] == "law_or_attachment_changed"
+    assert t2["live_amended_date"] == "民國 115 年 07 月 01 日"
+    assert "FileId=NEW2" in t2["live_download_url"]
