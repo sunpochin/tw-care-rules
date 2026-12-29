@@ -2,6 +2,8 @@
 
 **台灣長照與健保給付規定 Policy-as-Code 工具 —— 離線嚴格驗證官方 PDF 逐字引句，線上零幻覺、零個資外傳。**
 
+> **🌐 線上可用網址**：https://tw-care-rules.pages.dev （先點進去體驗，就能立刻看懂這個專案與你想幫忙改善的功能！）
+
 [線上試算](https://tw-care-rules.pages.dev) · [參與貢獻](CONTRIBUTING.md) · [架構與決策](TECHNICAL.md) · [開發規範](AGENTS.md) · [Good First Issue](https://github.com/sunpochin/tw-care-rules/labels/good%20first%20issue) · [Help Wanted](https://github.com/sunpochin/tw-care-rules/labels/help%20wanted)
 
 > [!NOTE]
