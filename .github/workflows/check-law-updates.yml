@@ -1,0 +1,81 @@
+name: Check Official Law Updates
+
+on:
+  schedule:
+    # 每週一 UTC 01:00（台灣時間 09:00）巡檢全國法規資料庫是否修法
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-updates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - name: Sync pipeline dependencies
+        working-directory: pipeline
+        run: uv sync --frozen --python 3.13
+      - name: Check law.moj.gov.tw for amendments
+        id: check
+        working-directory: pipeline
+        run: |
+          set +e
+          uv run tw-care-rules check-updates --json > "$RUNNER_TEMP/law-updates.json"
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            echo "check-updates failed with exit code $code" >&2
+            exit "$code"
+          fi
+          cat "$RUNNER_TEMP/law-updates.json"
+      - name: Open or comment deduplicated law-update issue
+        if: steps.check.outputs.exit_code == '2'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + '/law-updates.json', 'utf8'));
+            const lines = report.changes.map(
+              (c) => `- \`${c.source_id}\` (${c.pcode}): ${c.baseline_amended_date || 'N/A'} → **${c.live_amended_date}** (${c.reason})`
+            );
+            const body = [
+              '偵測到全國法規資料庫官方來源已有修法或附件連結異動，請人工重新抓取 PDF 並驗證規則：',
+              '',
+              ...lines,
+              '',
+              '更新步驟（**本排程不會自動修改規則檔**，以避免幻覺）：',
+              '```bash',
+              'cd pipeline && uv run tw-care-rules fetch && uv run tw-care-rules verify --strict-pdf && uv run tw-care-rules build-rulepack',
+              '```',
+            ].join('\n');
+
+            const label = 'law-update';
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: label,
+            });
+            if (issues.length > 0) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issues[0].number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: '官方長照／健保法規異動提醒（請人工重驗）',
+                labels: [label],
+                body,
+              });
+            }
