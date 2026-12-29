@@ -1,7 +1,7 @@
 # Repository Conventions (`tw-care-rules`)
 
 ## Visibility & Safety
-- Keep `sunpochin/tw-care-rules` **private** until citation verification, disclaimer framing, and boundary tests are reviewed and approved by the owner.
+- `sunpochin/tw-care-rules` is **public** (open source) to enable free CodeRabbit PR reviews and welcome community contributions (following `sunpochin/reviewlatch`'s contributing layout in `CONTRIBUTING.md` and `.github/ISSUE_TEMPLATE/`).
 - Never commit raw downloaded PDFs (`data/raw/`), secrets, `.env*`, or personal/medical PII.
 - Never bypass CAPTCHAs, Cloudflare challenges, anti-bot gates, or member-only logins. Use open official pages (`law.moj.gov.tw`, `.gov.tw`) or documented local drop-in files.
 

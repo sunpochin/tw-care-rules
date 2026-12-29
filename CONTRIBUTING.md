@@ -1,0 +1,49 @@
+<!-- 檔案用途：人類貢獻者指南與快速上手；所在層：根目錄；主要關聯：AGENTS.md、TECHNICAL.md、pipeline/tests/、web/。 -->
+# 參與貢獻 tw-care-rules
+
+感謝你一起讓台灣的長照與健保給付規定更好讀、更透明、更可靠！本專案採 **Policy-as-Code 雙層分離**架構：離線 Python 管線以官方 PDF 逐字驗證每條規則，線上 Cloudflare Pages 前端完全純靜態、零後端、零執行期 LLM 呼叫。
+
+提出修改前，請先閱讀 [AGENTS.md](AGENTS.md) 了解專案規範與反幻覺原則。
+
+## 快速開始（Quick Start）
+
+1. Fork 並 clone 本專案，接著準備離線管線與前端環境：
+   ```sh
+   # 離線 Python 管線（Python 3.13 + uv）
+   cd pipeline
+   uv sync --python 3.13
+   uv run pytest -v
+   uv run tw-care-rules fetch
+   uv run tw-care-rules verify --strict-pdf
+   uv run tw-care-rules build-rulepack
+
+   # 純靜態前端（Node.js 22+）
+   cd ../web
+   npm ci
+   npm run lint && npm run typecheck && npm run test && npm run build
+   ```
+2. 閱讀 [TECHNICAL.md](TECHNICAL.md) 與你要修改的模組範圍。
+3. 歡迎從 [`good first issue`](https://github.com/sunpochin/tw-care-rules/labels/good%20first%20issue) 或 [`help wanted`](https://github.com/sunpochin/tw-care-rules/labels/help%20wanted) 標籤挑選任務。
+
+## 歡迎貢獻的方向
+
+- **擴充健保抗癌藥專章**：補齊 `rules/nhi_section9_oncology.json`（例如肺腺癌、大腸癌、血癌等高關注條目），須附官方 PDF 頁碼與逐字引句。
+- **補齊縣市地方加碼補助**：使用 `uv run tw-care-rules import-local-pdf` 匯入官方公開簡章 PDF，整理至 `rules/local_subsidies.json` 並通過 `verify --strict-pdf`。
+- **法規異動與引句勘誤**：回報條文修正日期變動、錯別字、計算邏輯或無障礙／排版改善建議。
+- **邊界測試與文件**：補充 `pipeline/tests/`、`web/src/engine/__tests__/` 單元測試或白話說明。
+
+## 核心架構原則
+
+- **零幻覺規則（Zero Fabricated Rules）**：嚴禁憑記憶撰寫額度、自付比率、用藥線別、生物標記門檻或縣市補助。每筆規則都必須附帶 `CitationAnchor` 並在本地通過 `verify --strict-pdf`。
+- **純瀏覽器確定性執行**：`web/` 不得加入任何執行期 LLM 呼叫、追蹤碼或將使用者作答上傳至伺服器的行為。
+- **零 TypeScript `as` 斷言**：ESLint 已啟用 `@typescript-eslint/consistent-type-assertions: ["error", { "assertionStyle": "never" }]`（允許 `as const`）。
+- **嚴禁提交原始 PDF 或個資**：絕對不要 commit `data/raw/`、`.env*`、金鑰或任何真實病歷／個人醫療資訊（PII）。
+- **清楚的定位說明**：所有文案須維持「協助閱讀官方規定與準備診間／申請提問清單」，不構成醫療診斷、用藥建議或補助核定保證。
+
+## Pull Request 檢查清單
+
+- [ ] 從 `main` 開立獨立功能分支（建議先開 Issue 或認領既有 Issue）。
+- [ ] 修改 `rules/*.json` 時已重新執行 `uv run tw-care-rules verify --strict-pdf` 與 `uv run tw-care-rules build-rulepack`，並一併提交更新後的 `web/src/generated/rulepack.json`。
+- [ ] 已執行 `cd pipeline && uv run pytest -v` 與 `cd web && npm run lint && npm run typecheck && npm run test && npm run build`。
+- [ ] PR 說明清楚交代「為什麼修改」、驗證結果與是否有使用 AI 輔助開發。
+- [ ] 未提交 `data/raw/`、秘密金鑰或真實醫療個資。

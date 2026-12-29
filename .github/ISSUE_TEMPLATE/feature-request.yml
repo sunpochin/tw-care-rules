@@ -1,0 +1,24 @@
+# 檔案用途：新藥條目、縣市補助或功能提案 Issue 模板；所在層：GitHub 模板；主要關聯：AGENTS.md、CONTRIBUTING.md。
+name: 新增規則／功能提案（Feature Request）
+description: 提議新增健保抗癌藥專章、縣市地方補助或前端體驗改善。
+title: "[Feature] <簡短摘要>"
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 提案內容與官方依據
+      description: 想解決什麼查詢痛點？若涉及新補助或新藥規則，請附上官方公開來源（`.gov.tw`）。
+    validations:
+      required: true
+  - type: checkboxes
+    id: constitution
+    attributes:
+      label: 專案原則自我檢查（詳見 AGENTS.md）
+      options:
+        - label: 所有金額、條件與比率皆有官方公開來源與逐字引句（零憑記憶編造）
+          required: true
+        - label: 維持純靜態瀏覽器計算（不加入執行期 LLM 或上傳使用者作答）
+          required: true
+        - label: 不包含任何真實個人醫療資料（PII）或未授權／非公開檔案
+          required: true
