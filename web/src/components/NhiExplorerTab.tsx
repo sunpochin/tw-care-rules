@@ -1,5 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Check, CheckCircle2, ClipboardCopy, HelpCircle, Printer, XCircle } from 'lucide-react';
+import {
+  Check,
+  CheckCircle2,
+  ClipboardCopy,
+  HelpCircle,
+  MinusCircle,
+  Printer,
+  XCircle,
+} from 'lucide-react';
 import { RULEPACK } from '../engine/rulepackLoader';
 import {
   buildDoctorChecklistText,
@@ -30,30 +38,83 @@ function statusBadge(status: TriState): { text: string; className: string } {
   }
 }
 
-function ConditionTree({ node, depth = 0 }: { node: ConditionEvaluation; depth?: number }) {
-  const Icon =
-    node.status === 'matched'
-      ? CheckCircle2
+function ConditionTree({
+  node,
+  depth = 0,
+  negated = false,
+}: {
+  node: ConditionEvaluation;
+  depth?: number;
+  negated?: boolean;
+}) {
+  // 否定節點（not）下，子條件「未成立」代表未觸發排除（安全），改用中性圖示與文字避免誤看成不符
+  const isNegatedClear = negated && node.status === 'unmatched';
+  const isNegatedTriggered = negated && node.status === 'matched';
+
+  const Icon = isNegatedClear
+    ? MinusCircle
+    : isNegatedTriggered
+      ? XCircle
+      : node.status === 'matched'
+        ? CheckCircle2
+        : node.status === 'unmatched'
+          ? XCircle
+          : HelpCircle;
+  const iconColor = isNegatedClear
+    ? 'text-stone-500'
+    : isNegatedTriggered
+      ? 'text-rose-600'
+      : node.status === 'matched'
+        ? 'text-emerald-600'
+        : node.status === 'unmatched'
+          ? 'text-rose-600'
+          : 'text-amber-600';
+
+  const srPrefix = negated
+    ? node.status === 'unmatched'
+      ? '排除條件未觸發：'
+      : node.status === 'matched'
+        ? '已觸發排除條件：'
+        : '待確認排除條件：'
+    : node.status === 'matched'
+      ? '已符合：'
       : node.status === 'unmatched'
-        ? XCircle
-        : HelpCircle;
-  const iconColor =
-    node.status === 'matched'
-      ? 'text-emerald-600'
-      : node.status === 'unmatched'
-        ? 'text-rose-600'
-        : 'text-amber-600';
+        ? '未符合：'
+        : '待確認：';
+
+  const negatedBadge = negated
+    ? node.status === 'unmatched'
+      ? { text: '未觸發排除', className: 'bg-stone-100 text-stone-700' }
+      : node.status === 'matched'
+        ? { text: '已觸發排除', className: 'bg-rose-100 text-rose-900' }
+        : { text: '待確認', className: 'bg-amber-100 text-amber-900' }
+    : null;
 
   return (
     <div className={depth > 0 ? 'ml-5 mt-1.5' : 'mt-2'}>
-      <div className="flex items-start gap-2 text-sm">
+      <div className="flex flex-wrap items-start gap-2 text-sm">
         <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${iconColor}`} aria-hidden="true" />
-        <span className="text-stone-800">{node.labelZh}</span>
+        <span className={isNegatedClear ? 'text-stone-600' : 'text-stone-800'}>
+          <span className="sr-only">{srPrefix}</span>
+          {node.labelZh}
+        </span>
+        {negatedBadge && (
+          <span
+            className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${negatedBadge.className}`}
+          >
+            {negatedBadge.text}
+          </span>
+        )}
       </div>
       {node.children.length > 0 && (
         <div className="border-l border-stone-200 pl-1">
           {node.children.map((child, idx) => (
-            <ConditionTree key={`${child.labelZh}-${idx}`} node={child} depth={depth + 1} />
+            <ConditionTree
+              key={`${child.labelZh}-${idx}`}
+              node={child}
+              depth={depth + 1}
+              negated={node.op === 'not'}
+            />
           ))}
         </div>
       )}

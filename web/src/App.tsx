@@ -82,7 +82,7 @@ export function App() {
       <footer className="border-t border-stone-200 bg-white py-6 text-xs text-stone-600">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4">
           <p>
-            資料來源：全國法規資料庫（L0070059 / L0060035 / L0060015） · 規則編譯時間（UTC）：
+            資料來源：全國法規資料庫（L0070059 / L0060035 / L0060015）與已驗證縣市官方簡章 · 規則編譯時間（UTC）：
             {RULEPACK.generated_at_utc}
           </p>
           <button

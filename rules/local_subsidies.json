@@ -1,5 +1,138 @@
 {
   "schema_version": "1.0",
-  "status_note_zh": "本版 MVP 已 100% 完成中央《長期照顧服務申請及給付辦法》（L0070059）官方 PDF 逐字驗證。各縣市敬老假牙等地方加碼補助頁（如北市、新北等）於本次自動化探測遇到 404 或空回應，為避免收錄未經逐字核對的補助金額，目前誠實保留空清單，待以人工匯入官方簡章 PDF 後納入嚴格驗證。",
-  "programs": []
+  "status_note_zh": "本版已完成中央《長期照顧服務申請及給付辦法》（L0070059）以及臺北市（116 年）、桃園市（115 年修訂）、臺南市（115 年度）三縣市中低收入老人裝置假牙官方簡章 PDF 逐字驗證。其餘縣市之敬老假牙或輔具加碼補助，歡迎透過 `tw-care-rules import-local-pdf` 匯入公開 `.gov.tw` 官方簡章 PDF 並通過 `verify --strict-pdf` 後逐步補齊。",
+  "programs": [
+    {
+      "id": "taipei_denture_116",
+      "county_zh": "臺北市",
+      "program_name_zh": "中低收入老人補助裝置假牙及維修實施計畫（116 年）",
+      "verification_status": "verified_official",
+      "summary_zh": "由臺北市政府社會局辦理，補助列冊經濟弱勢及收容安置長者裝置活動假牙、固定式假牙與活動假牙維修；須先經篩檢核定後始可製作（未依程序辦理者僅核實補助最高額度 80%）。",
+      "eligibility_points_zh": [
+        "年滿 55 歲以上列冊臺北市低收入戶或中低收入戶。",
+        "年滿 65 歲以上經臺北市公費收容安置、領有中低收入老人生活津貼、中低收入收容安置補助、身心障礙者生活補助費，或補助身心障礙者日間照顧／住宿式照顧費用達 50% 以上。",
+        "同一牙位 5 年內（以裝置完成日起算）不得重複申請。"
+      ],
+      "benefit_summary_zh": "上下顎全口活動假牙最高 6 萬元；另補助單顎、部分活動假牙、固定式假牙（金屬冠／金屬瓷冠／釘柱）及每年最高 6,600 元活動假牙維修費。每人每年最高補助 10 萬元。",
+      "official_url": "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1",
+      "citations": [
+        {
+          "source_id": "taipei_denture_116",
+          "article_or_section": "四、補助對象",
+          "page_number": 1,
+          "verbatim_quote": "年滿五十五歲以上列冊本市之低收入戶者。",
+          "url": "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1"
+        },
+        {
+          "source_id": "taipei_denture_116",
+          "article_or_section": "五、(一) 補助態樣及基準",
+          "page_number": 2,
+          "verbatim_quote": "上下顎全口活動假牙 6 萬元 6 萬元",
+          "url": "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1"
+        },
+        {
+          "source_id": "taipei_denture_116",
+          "article_or_section": "五、(一) 備註 5",
+          "page_number": 2,
+          "verbatim_quote": "同一牙位五年內(以裝置完成日起算)不得重複申請。",
+          "url": "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1"
+        },
+        {
+          "source_id": "taipei_denture_116",
+          "article_or_section": "五、(三) 年度上限",
+          "page_number": 3,
+          "verbatim_quote": "每人每年最高補助十萬元。",
+          "url": "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1"
+        }
+      ]
+    },
+    {
+      "id": "taoyuan_denture_115",
+      "county_zh": "桃園市",
+      "program_name_zh": "辦理中低收入老人裝置假牙補助實施計畫（115 年修訂）",
+      "verification_status": "verified_official",
+      "summary_zh": "由桃園市政府社會局辦理，補助設籍本市經濟弱勢長者裝置活動假牙、固定式假牙與假牙維修；須先至合約醫療院所口腔檢查並取得核定函後 3 個月內完成裝置。",
+      "eligibility_points_zh": [
+        "設籍桃園市年滿 65 歲以上，或年滿 55 歲以上原住民，經醫師評估缺牙影響咀嚼功能。",
+        "具列冊低收入戶／中低收入戶、領有中低收入老人生活津貼、各級政府全額補助收容安置、領有身心障礙者生活補助費，或身心障礙者日間照顧／住宿式照顧費用補助達 50% 以上。",
+        "同一顎缺牙已取得補助者，須滿 5 年以上經評估有必要始得再申請（假牙維修費不在此限）。"
+      ],
+      "benefit_summary_zh": "上下顎全口活動假牙最高 44,000 元；單顎全口最高 22,000 元；上、下顎部分活動假牙最高 34,000 元；固定式假牙每顆 4,400 元（至多 10 顆，最高 44,000 元）；活動假牙維修費每年最高 6,600 元。",
+      "official_url": "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803",
+      "citations": [
+        {
+          "source_id": "taoyuan_denture_115",
+          "article_or_section": "四、補助對象",
+          "page_number": 1,
+          "verbatim_quote": "設籍本市年滿 65 歲以上或年滿 55 歲以上原住民，經醫師評估缺牙，影響咀嚼功能需裝置假牙",
+          "url": "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803"
+        },
+        {
+          "source_id": "taoyuan_denture_115",
+          "article_or_section": "五、(二) 重複申請限制",
+          "page_number": 1,
+          "verbatim_quote": "補助對象同一顎缺牙已取得補助者，須滿 5 年以上且經醫生評估有重新裝置必要，始得重新提出申請。但假牙維修費，不在此限。",
+          "url": "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803"
+        },
+        {
+          "source_id": "taoyuan_denture_115",
+          "article_or_section": "附件 1 最高補助金額一覽表",
+          "page_number": 4,
+          "verbatim_quote": "上下顎全口活動假牙 上、下顎全口假牙 4 萬 4,000 元",
+          "url": "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803"
+        },
+        {
+          "source_id": "taoyuan_denture_115",
+          "article_or_section": "附件 1 備註 3",
+          "page_number": 4,
+          "verbatim_quote": "活動假牙維修費用，每年最高補助 6,600 元。",
+          "url": "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803"
+        }
+      ]
+    },
+    {
+      "id": "tainan_denture_115",
+      "county_zh": "臺南市",
+      "program_name_zh": "115 年度中低收入老人補助裝置假牙實施計畫",
+      "verification_status": "verified_official",
+      "summary_zh": "由臺南市政府社會局辦理，受理民眾申請至 115 年 12 月 10 日止（或額滿為止），經合約醫療院所評估並由牙醫師公會與社會局核准後製作活動假牙。",
+      "eligibility_points_zh": [
+        "設籍臺南市年滿 65 歲以上，或年滿 55 歲以上原住民（需檢附戶籍謄本影本），經評估缺牙需裝置活動假牙。",
+        "具列冊低收入戶／中低收入戶、領有中低收入老人生活津貼、身心障礙者生活補助費、全額補助收容安置，或身心障礙者日間照顧／住宿式照顧費用補助達 50% 以上。",
+        "同一顎已取得相同補助項目者，須滿 5 年以上經評估有必要始得再申請（假牙維修補助不在此限）。"
+      ],
+      "benefit_summary_zh": "上下顎全口活動假牙最高 44,000 元；單顎全口最高 22,000 元；單顎全口併部分活動假牙最高 39,000 元；上、下顎部分活動假牙最高 33,000 元；活動假牙維修費最高 6,600 元。",
+      "official_url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300",
+      "citations": [
+        {
+          "source_id": "tainan_denture_115",
+          "article_or_section": "五、(一) 補助對象",
+          "page_number": 1,
+          "verbatim_quote": "設籍本市年滿 65 歲以上或年滿 55 歲以上原住民(需檢附戶籍謄本影本)，經醫師評估缺牙需裝置活動假牙",
+          "url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300"
+        },
+        {
+          "source_id": "tainan_denture_115",
+          "article_or_section": "五、(二) 重複申請限制",
+          "page_number": 1,
+          "verbatim_quote": "申請者同一顎已取得相同補助項目者，須於滿 5 年以上，經評估有重新裝置必要，始得重新提出申請。但假牙維修補助不在此限。",
+          "url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300"
+        },
+        {
+          "source_id": "tainan_denture_115",
+          "article_or_section": "八、費用標準",
+          "page_number": 3,
+          "verbatim_quote": "上下顎全口活動假牙 上、下顎全口假牙 44,000 元",
+          "url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300"
+        },
+        {
+          "source_id": "tainan_denture_115",
+          "article_or_section": "八、費用標準（維修費）",
+          "page_number": 3,
+          "verbatim_quote": "活動假牙維修費 6,600 元",
+          "url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300"
+        }
+      ]
+    }
+  ]
 }

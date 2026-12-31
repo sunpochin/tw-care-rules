@@ -52,7 +52,9 @@ jobs:
               '',
               '更新步驟（**本排程不會自動修改規則檔**，以避免幻覺）：',
               '```bash',
-              'cd pipeline && uv run tw-care-rules fetch && uv run tw-care-rules verify --strict-pdf && uv run tw-care-rules build-rulepack',
+              'cd pipeline && uv run tw-care-rules fetch',
+              '# fetch 會覆寫 data/raw/manifest.json，驗證前請先依 CONTRIBUTING.md「非內建官方來源還原指令」補回 5 份 PDF（3 縣市 + 2 份健保修訂對照表）',
+              'uv run tw-care-rules verify --strict-pdf && uv run tw-care-rules build-rulepack',
               '```',
             ].join('\n');
 

@@ -69,4 +69,13 @@ describe('ltcCalculator', () => {
     expect(() => calculateLtcBenefits(RULEPACK.ltc, 1, 'general', 'group1_standard')).toThrow();
     expect(() => calculateLtcBenefits(RULEPACK.ltc, 9, 'general', 'group1_standard')).toThrow();
   });
+
+  it('地方加碼補助收錄 3 縣市已驗證官方簡章且含引句與公告連結', () => {
+    expect(RULEPACK.local_subsidies.programs).toHaveLength(3);
+    for (const prog of RULEPACK.local_subsidies.programs) {
+      expect(prog.verification_status).toBe('verified_official');
+      expect(prog.citations.length).toBeGreaterThan(0);
+      expect(prog.official_url).toMatch(/\.gov\.(taipei|tw)/);
+    }
+  });
 });
