@@ -1,0 +1,12 @@
+# 檔案用途：Issue 表單設定與貢獻導流連結；所在層：GitHub 模板；主要關聯：CONTRIBUTING.md、AGENTS.md、TECHNICAL.md。
+blank_issues_enabled: true
+contact_links:
+  - name: 貢獻者快速上手（CONTRIBUTING.md）
+    url: https://github.com/sunpochin/tw-care-rules/blob/main/CONTRIBUTING.md
+    about: Policy-as-Code 雙層架構、本地驗證指令與 PR 檢查清單。
+  - name: 開發規範與反幻覺原則（AGENTS.md）
+    url: https://github.com/sunpochin/tw-care-rules/blob/main/AGENTS.md
+    about: 零幻覺規則、零個資外傳與零 TypeScript as 斷言政策。
+  - name: 架構與設計決策（TECHNICAL.md）
+    url: https://github.com/sunpochin/tw-care-rules/blob/main/TECHNICAL.md
+    about: 了解離線 PDF 驗證、排除的替代方案與已知限制。

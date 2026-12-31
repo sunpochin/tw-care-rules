@@ -1,8 +1,21 @@
 # tw-care-rules
 
-台灣長照與健保給付規定 **Policy-as-Code** 工具：離線用 Python 驗證全國法規資料庫官方 PDF 逐字引句並編譯規則包，線上透過 **Cloudflare Pages** 純靜態網站提供零幻覺、零個資外傳的確定性試算與診間提問清單。
+**台灣長照與健保給付規定 Policy-as-Code 工具 —— 離線嚴格驗證官方 PDF 逐字引句，線上零幻覺、零個資外傳。**
 
-> **定位與可見度提醒**：本專案目前為 **Private**，待 owner 複核所有條文核對、免責聲明與邊界測試後，再評估轉為公開開源。網站僅協助閱讀官方規定與準備提問清單，不構成醫療診斷、用藥建議或補助核定保證。
+> **🌐 線上可用網址**：https://tw-care-rules.pages.dev （先點進去體驗，就能立刻看懂這個專案與你想幫忙改善的功能！）
+
+[線上試算](https://tw-care-rules.pages.dev) · [參與貢獻](CONTRIBUTING.md) · [架構與決策](TECHNICAL.md) · [開發規範](AGENTS.md) · [Good First Issue](https://github.com/sunpochin/tw-care-rules/labels/good%20first%20issue) · [Help Wanted](https://github.com/sunpochin/tw-care-rules/labels/help%20wanted)
+
+> [!NOTE]
+> 本專案已公開開源（以啟用免費 CodeRabbit PR 審查並歡迎社群共同維護）。網站僅協助閱讀官方規定與準備診間／申請提問清單，不構成醫療診斷、用藥建議或補助核定保證。
+
+## 歡迎參與貢獻（Contribute）
+
+我們參考 [ReviewLatch](https://github.com/sunpochin/reviewlatch) 的開放協作設計，歡迎任何修正、補齊規則或體驗改善：
+
+- 挑一個 [`good first issue`](https://github.com/sunpochin/tw-care-rules/labels/good%20first%20issue) 或 [`help wanted`](https://github.com/sunpochin/tw-care-rules/labels/help%20wanted) 開始。
+- 透過 [Issue 模板](https://github.com/sunpochin/tw-care-rules/issues/new/choose) 回報條文勘誤、修法異動或提出想新增的癌症／縣市補助項目。
+- 動手前請閱讀 [CONTRIBUTING.md](CONTRIBUTING.md) 與 [AGENTS.md](AGENTS.md)（所有新規則須通過 `verify --strict-pdf`）。
 
 ## 核心模組
 

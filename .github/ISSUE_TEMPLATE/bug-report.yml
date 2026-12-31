@@ -1,0 +1,29 @@
+# 檔案用途：錯誤或條文勘誤回報 Issue 模板；所在層：GitHub 模板；主要關聯：CONTRIBUTING.md、AGENTS.md。
+name: 錯誤／條文勘誤回報（Bug Report）
+description: 回報程式異常、試算錯誤、引句頁碼不符或法規已修法異動。
+title: "[Bug] <簡短摘要>"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        請**只貼上公開官方規定或假資料範例**，切勿張貼任何真實病歷、身分證字號、醫療個資（PII）或憑證金鑰。
+  - type: textarea
+    id: summary
+    attributes:
+      label: 預期行為 vs. 實際行為
+      description: 請說明畫面顯示或 CLI 輸出與官方條文／預期結果有何差異。
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 重現步驟或官方來源連結
+      description: 若為條文勘誤，請附上 `law.moj.gov.tw` 或縣市官方頁面連結與頁碼／引句。
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 環境與版本（選填）
+      placeholder: "例如：Chrome / iPhone Safari / Python 3.13 / Node 22"
