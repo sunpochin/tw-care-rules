@@ -30,7 +30,7 @@
 - **擴充健保抗癌藥專章**：補齊 `rules/nhi_section9_oncology.json`（例如肺腺癌、大腸癌、血癌等高關注條目），須附官方 PDF 頁碼與逐字引句。
 - **補齊縣市地方加碼補助**：使用 `uv run tw-care-rules import-local-pdf` 匯入官方公開簡章 PDF（不要 commit 原始 PDF 或 `data/raw/`），整理至 `rules/local_subsidies.json`（填入真實 `official_url` 與對應的 `CitationAnchor.source_id`／`url`）並通過 `verify --strict-pdf`。**注意：`uv run tw-care-rules fetch` 會以內建來源覆寫 `data/raw/manifest.json`，清除已匯入的地方來源紀錄**；因此每次在全新環境或執行 `fetch` 後，都必須先依 PR 說明記錄的官方下載頁與參數，逐筆重新執行以下指令還原 `manifest.json`，再執行 `verify --strict-pdf` 與 `build-rulepack`（請在 PR 說明中附上完整還原參數，且 `--page-url` 須與 `CitationAnchor.url` 完全一致）：
   ```sh
-  # 從 repo 根目錄於子 shell 執行；更新既有本地來源時可加上 --overwrite
+  # 從 repo 根目錄於子 shell 執行；執行 fetch 後若 data/raw/ 仍留有既有 PDF，或要更新既有本地來源，都必須加上 --overwrite
   (cd pipeline && uv run tw-care-rules import-local-pdf \
     --file <PDF 絕對路徑> \
     --source-id <source_id> \
