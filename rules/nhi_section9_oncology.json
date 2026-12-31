@@ -1351,13 +1351,13 @@
         },
         {
           "id": "early_high_risk_criteria_and_prereqs",
-          "prompt_zh": "（早期乳癌 9.72.4）是否符合高復發風險條件之一（pALN ≥ 4、pALN 1–3 併腫瘤 > 2 cm／T4／第 3 級分化，或腋下淋巴結無轉移併腫瘤 > 5 cm／T4），且已完成標準化學及放射輔助治療、術前內分泌治療 ≦ 12 週並於手術切除後 16 個月內開始用藥？",
+          "prompt_zh": "（早期乳癌 9.72.4）是否符合高復發風險條件之一（pALN ≥ 4、pALN 1–3 併腫瘤 > 2 cm／T4／第 3 級分化，或腋下淋巴結無轉移併腫瘤 > 5 cm／T4），且已完成標準化學及放射輔助治療、使用本品前僅接受內分泌治療 ≦ 12 週並於手術切除後 16 個月內開始用藥？",
           "input_type": "boolean"
         },
         {
           "id": "prior_cdk46_or_everolimus_failed",
-          "prompt_zh": "先前是否曾在早期乳癌使用 ribociclib 或 abemaciclib 無效，或於晚期乳癌使用 ribociclib 或 palbociclib 無效？",
-          "help_zh": "依 9.72.6.(5)，符合上述無效紀錄者不得再申請其他 CDK4/6 抑制劑。",
+          "prompt_zh": "先前是否曾在早期乳癌使用 ribociclib 或 abemaciclib 無效、於晚期乳癌使用 ribociclib 或 palbociclib 無效，或使用 everolimus 無效？",
+          "help_zh": "依 9.72.6.(5) 與 9.72.8，符合上述任一無效紀錄者不得再申請其他 CDK4/6 抑制劑。",
           "input_type": "boolean"
         }
       ],
@@ -1404,12 +1404,12 @@
               },
               {
                 "op": "not",
-                "label_zh": "無先前 CDK4/6 抑制劑無效紀錄",
+                "label_zh": "無先前 CDK4/6 抑制劑或 everolimus 無效紀錄",
                 "item": {
                   "op": "eq",
                   "field": "prior_cdk46_or_everolimus_failed",
                   "value": true,
-                  "label_zh": "先前早期使用 ribociclib/abemaciclib 或晚期使用 ribociclib/palbociclib 無效"
+                  "label_zh": "先前早期使用 ribociclib/abemaciclib、晚期使用 ribociclib/palbociclib，或曾使用 everolimus 無效"
                 }
               }
             ]
@@ -1450,6 +1450,13 @@
               "page_number": 3,
               "verbatim_quote": "於遠端轉移乳癌病人，ribociclib與palbociclib僅得擇一使用，唯有在耐受不良時方可轉換使用。",
               "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
+            },
+            {
+              "source_id": "nhi_9_72_1151201",
+              "article_or_section": "9.72.8",
+              "page_number": 4,
+              "verbatim_quote": "8.若先前使用everolimus無效後，不得再申請本類藥品。（109/4/1）",
+              "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
             }
           ]
         },
@@ -1489,12 +1496,12 @@
               },
               {
                 "op": "not",
-                "label_zh": "無先前 CDK4/6 抑制劑無效紀錄",
+                "label_zh": "無先前 CDK4/6 抑制劑或 everolimus 無效紀錄",
                 "item": {
                   "op": "eq",
                   "field": "prior_cdk46_or_everolimus_failed",
                   "value": true,
-                  "label_zh": "先前早期使用 ribociclib/abemaciclib 或晚期使用 ribociclib/palbociclib 無效"
+                  "label_zh": "先前早期使用 ribociclib/abemaciclib、晚期使用 ribociclib/palbociclib，或曾使用 everolimus 無效"
                 }
               }
             ]
@@ -1519,6 +1526,13 @@
               "article_or_section": "9.72.2.(1)",
               "page_number": 1,
               "verbatim_quote": "(1)荷爾蒙接受體為：ER或PR≧1%。",
+              "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
+            },
+            {
+              "source_id": "nhi_9_72_1151201",
+              "article_or_section": "9.72.8",
+              "page_number": 4,
+              "verbatim_quote": "8.若先前使用everolimus無效後，不得再申請本類藥品。（109/4/1）",
               "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
             }
           ]
@@ -1559,19 +1573,19 @@
               },
               {
                 "op": "not",
-                "label_zh": "無先前 CDK4/6 抑制劑無效紀錄",
+                "label_zh": "無先前 CDK4/6 抑制劑或 everolimus 無效紀錄",
                 "item": {
                   "op": "eq",
                   "field": "prior_cdk46_or_everolimus_failed",
                   "value": true,
-                  "label_zh": "先前早期使用 ribociclib/abemaciclib 或晚期使用 ribociclib/palbociclib 無效"
+                  "label_zh": "先前早期使用 ribociclib/abemaciclib、晚期使用 ribociclib/palbociclib，或曾使用 everolimus 無效"
                 }
               }
             ]
           },
           "key_limits_zh": [
             "115/12/1 起適用 ribociclib（每日最多 3 粒）或 palbociclib（每日最多 1 粒）併用 fulvestrant，荷爾蒙受體門檻維持 ER 或 PR > 30%。",
-            "先前於早期乳癌使用 ribociclib/abemaciclib 無效、或晚期使用 ribociclib/palbociclib 無效者，不得再申請其他 CDK4/6 抑制劑。"
+            "先前於早期乳癌使用 ribociclib/abemaciclib 無效、或晚期使用 ribociclib/palbociclib 無效者，或先前使用 everolimus 無效者，不得再申請其他 CDK4/6 抑制劑。"
           ],
           "doctor_questions_zh": [
             "我先前接受過的內分泌療法紀錄是否足夠作為申請併用 fulvestrant 的佐證？"
@@ -1596,6 +1610,13 @@
               "article_or_section": "9.72.6.(5)",
               "page_number": 3,
               "verbatim_quote": "若先前於早期乳癌使用ribociclib或abemaciclib無效後，或於晚期乳癌使用ribociclib或palbociclib無效後，不得再申請其他CDK4/6抑制劑。",
+              "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
+            },
+            {
+              "source_id": "nhi_9_72_1151201",
+              "article_or_section": "9.72.8",
+              "page_number": 4,
+              "verbatim_quote": "8.若先前使用everolimus無效後，不得再申請本類藥品。（109/4/1）",
               "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
             }
           ]
@@ -1626,16 +1647,16 @@
                 "op": "eq",
                 "field": "early_high_risk_criteria_and_prereqs",
                 "value": true,
-                "label_zh": "符合高復發風險條件之一，且已完成標準化放療、術前內分泌治療 ≦ 12 週並於術後 16 個月內用藥"
+                "label_zh": "符合高復發風險條件之一，且已完成標準化放療、使用本品前僅接受內分泌治療 ≦ 12 週並於術後 16 個月內用藥"
               },
               {
                 "op": "not",
-                "label_zh": "無先前 CDK4/6 抑制劑無效紀錄",
+                "label_zh": "無先前 CDK4/6 抑制劑或 everolimus 無效紀錄",
                 "item": {
                   "op": "eq",
                   "field": "prior_cdk46_or_everolimus_failed",
                   "value": true,
-                  "label_zh": "先前早期使用 ribociclib/abemaciclib 或晚期使用 ribociclib/palbociclib 無效"
+                  "label_zh": "先前早期使用 ribociclib/abemaciclib、晚期使用 ribociclib/palbociclib，或曾使用 everolimus 無效"
                 }
               }
             ]
@@ -1668,6 +1689,13 @@
               "article_or_section": "9.72.6.(4)",
               "page_number": 3,
               "verbatim_quote": "於早期乳癌病人，ribociclib依仿單記載，以每人終生給付36個月為上限",
+              "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
+            },
+            {
+              "source_id": "nhi_9_72_1151201",
+              "article_or_section": "9.72.8",
+              "page_number": 4,
+              "verbatim_quote": "8.若先前使用everolimus無效後，不得再申請本類藥品。（109/4/1）",
               "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
             }
           ]
@@ -2429,7 +2457,7 @@
       "cancer_types_zh": [
         "乳癌"
       ],
-      "summary_plain_zh": "PI3K 抑制劑，115/1/1 起給付與 fulvestrant 併用，用於曾接受 CDK4/6 抑制劑治療但疾病惡化，且具 ER 或 PR＞30%、HER-2 陰性與 PIK3CA 基因突變之停經後轉移性乳癌病人。",
+      "summary_plain_zh": "PI3K 抑制劑，115/1/1 起給付與 fulvestrant 併用，用於曾接受 CDK4/6 抑制劑治療但疾病惡化，且具 ER 或 PR＞30%、HER-2 陰性與 PIK3CA 基因突變之停經後轉移性乳癌病人；115/6/1 起與 capivasertib 併用 fulvestrant 用於 PIK3CA 基因突變病人時僅得擇一給付。",
       "latest_effective_note_zh": "條文註記至 115/6/1（新增與 capivasertib 併用 fulvestrant 僅得擇一給付規定）。",
       "questions": [
         {

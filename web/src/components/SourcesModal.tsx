@@ -19,6 +19,10 @@ export function SourcesModal({ open, onClose }: SourcesModalProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) {
@@ -33,7 +37,7 @@ export function SourcesModal({ open, onClose }: SourcesModalProps) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key !== 'Tab' || !dialogRef.current) {
@@ -70,7 +74,7 @@ export function SourcesModal({ open, onClose }: SourcesModalProps) {
       }
       previousFocusRef.current = null;
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) {
     return null;

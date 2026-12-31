@@ -25,7 +25,7 @@
   - 1966 事前評估核定防踩雷提醒與逐字法規引句抽屜
   - 地方加碼補助（中低收入老人裝置假牙）：已透過 `import-local-pdf` 匯入並嚴格驗證**臺北市（116 年）、桃園市（115 年修訂）、臺南市（115 年度）**三縣市官方簡章 PDF；其餘縣市歡迎社群接力補齊
 - **Module B｜健保給付規定白話查（抗癌／重大傷病）**（`L0060035` 附件六、`L0060015` 附表一）
-  - 涵蓋第 9 節抗癌瘤藥物 **12 個代表條目**：`9.18 Trastuzumab`、`9.29 Erlotinib`、`9.69 免疫檢查點抑制劑`、`9.70 Pertuzumab`、`9.72 CDK4/6 抑制劑`、`9.74 Cabozantinib`、`9.76 Midostaurin`、`9.85 PARP 抑制劑`、`9.106 Sacituzumab govitecan`、`9.115 Trastuzumab deruxtecan`、`9.126 Amivantamab`、`9.129 Alpelisib`（全站共 **11 份官方 PDF / 118 筆**逐字引句已通過嚴格驗證）
+  - 涵蓋第 9 節抗癌瘤藥物 **12 個代表條目**：`9.18 Trastuzumab`、`9.29 Erlotinib`、`9.69 免疫檢查點抑制劑`、`9.70 Pertuzumab`、`9.72 CDK4/6 抑制劑`、`9.74 Cabozantinib`、`9.76 Midostaurin`、`9.85 PARP 抑制劑`、`9.106 Sacituzumab govitecan`、`9.115 Trastuzumab deruxtecan`、`9.126 Amivantamab`、`9.129 Alpelisib`（全站共 **11 份官方 PDF / 122 筆**逐字引句已通過嚴格驗證）
   - 三值邏輯互動條件樹（`matched` / `unmatched` / `pending`）＋一鍵複製／**列印或存成 PDF** 診間提問清單
   - 民國 114 年以後適用之常見重大傷病項目與證明有效期限速查
 

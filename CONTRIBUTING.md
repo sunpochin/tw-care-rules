@@ -14,6 +14,7 @@
    uv sync --python 3.13
    uv run pytest -v
    uv run tw-care-rules fetch
+   # 注意：fetch 會以內建來源覆寫 manifest.json；驗證前請先依下方「非內建官方來源還原指令」補回 5 份 PDF
    uv run tw-care-rules verify --strict-pdf
    uv run tw-care-rules build-rulepack
 
