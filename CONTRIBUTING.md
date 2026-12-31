@@ -28,7 +28,18 @@
 ## 歡迎貢獻的方向
 
 - **擴充健保抗癌藥專章**：補齊 `rules/nhi_section9_oncology.json`（例如肺腺癌、大腸癌、血癌等高關注條目），須附官方 PDF 頁碼與逐字引句。
-- **補齊縣市地方加碼補助**：使用 `uv run tw-care-rules import-local-pdf` 匯入官方公開簡章 PDF，整理至 `rules/local_subsidies.json` 並通過 `verify --strict-pdf`。
+- **補齊縣市地方加碼補助**：使用 `uv run tw-care-rules import-local-pdf` 匯入官方公開簡章 PDF（不要 commit 原始 PDF 或 `data/raw/`），整理至 `rules/local_subsidies.json`（填入真實 `official_url` 與對應的 `CitationAnchor.source_id`／`url`）並通過 `verify --strict-pdf`。**注意：`uv run tw-care-rules fetch` 會以內建來源覆寫 `data/raw/manifest.json`，清除已匯入的地方來源紀錄**；因此每次在全新環境或執行 `fetch` 後，都必須先依 PR 說明記錄的官方下載頁與參數，逐筆重新執行以下指令還原 `manifest.json`，再執行 `verify --strict-pdf` 與 `build-rulepack`（請在 PR 說明中附上完整還原參數，且 `--page-url` 須與 `CitationAnchor.url` 完全一致）：
+  ```sh
+  # 從 repo 根目錄於子 shell 執行；更新既有本地來源時可加上 --overwrite
+  (cd pipeline && uv run tw-care-rules import-local-pdf \
+    --file <PDF 絕對路徑> \
+    --source-id <source_id> \
+    --pcode <pcode> \
+    --law-title "<法規或簡章名稱>" \
+    --attachment-title "<附件名稱>" \
+    --amended-date "<公告或修正日期>" \
+    --page-url "<官方公開頁面 URL>")
+  ```
 - **法規異動與引句勘誤**：回報條文修正日期變動、錯別字、計算邏輯或無障礙／排版改善建議。
 - **邊界測試與文件**：補充 `pipeline/tests/`、`web/src/engine/__tests__/` 單元測試或白話說明。
 
@@ -44,6 +55,6 @@
 
 - [ ] 從 `main` 開立獨立功能分支（建議先開 Issue 或認領既有 Issue）。
 - [ ] 修改 `rules/*.json` 時已重新執行 `uv run tw-care-rules verify --strict-pdf` 與 `uv run tw-care-rules build-rulepack`，並一併提交更新後的 `web/src/generated/rulepack.json`。
-- [ ] 已執行 `cd pipeline && uv run pytest -v` 與 `cd web && npm run lint && npm run typecheck && npm run test && npm run build`。
+- [ ] 已從 repo 根目錄執行 `(cd pipeline && uv run pytest -v)` 與 `(cd web && npm run lint && npm run typecheck && npm run test && npm run build)`。
 - [ ] PR 說明清楚交代「為什麼修改」、驗證結果與是否有使用 AI 輔助開發。
 - [ ] 未提交 `data/raw/`、秘密金鑰或真實醫療個資。
