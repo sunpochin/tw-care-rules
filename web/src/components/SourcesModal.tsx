@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ExternalLink, ShieldCheck, X } from 'lucide-react';
 import { RULEPACK } from '../engine/rulepackLoader';
 
@@ -7,18 +7,69 @@ interface SourcesModalProps {
   onClose: () => void;
 }
 
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  const selector =
+    'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  return Array.from(container.querySelectorAll(selector)).filter(
+    (el): el is HTMLElement => el instanceof HTMLElement && !el.hasAttribute('aria-hidden'),
+  );
+}
+
 export function SourcesModal({ open, onClose }: SourcesModalProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     if (!open) {
       return;
     }
+    // 記錄觸發按鈕以利關閉後回復焦點，避免鍵盤使用者迷失位置
+    if (document.activeElement instanceof HTMLElement) {
+      previousFocusRef.current = document.activeElement;
+    }
+    (closeButtonRef.current ?? dialogRef.current)?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
+        return;
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) {
+        return;
+      }
+      const focusables = getFocusableElements(dialogRef.current);
+      if (focusables.length === 0) {
+        event.preventDefault();
+        dialogRef.current.focus();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!first || !last) {
+        return;
+      }
+      const active = document.activeElement;
+      const insideDialog = active instanceof Node && dialogRef.current.contains(active);
+      if (event.shiftKey) {
+        if (!insideDialog || active === first) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (!insideDialog || active === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previousFocusRef.current?.isConnected) {
+        previousFocusRef.current.focus();
+      }
+      previousFocusRef.current = null;
+    };
   }, [open, onClose]);
 
   if (!open) {
@@ -38,7 +89,11 @@ export function SourcesModal({ open, onClose }: SourcesModalProps) {
         }
       }}
     >
-      <div className="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl focus:outline-none"
+      >
         <div className="flex items-start justify-between gap-3 border-b border-stone-200 pb-4">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-6 w-6 text-teal-700" aria-hidden="true" />
@@ -54,9 +109,10 @@ export function SourcesModal({ open, onClose }: SourcesModalProps) {
             </div>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100 hover:text-stone-900 cursor-pointer"
+            className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
             aria-label="關閉視窗"
           >
             <X className="h-5 w-5" />

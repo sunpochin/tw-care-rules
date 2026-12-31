@@ -5,6 +5,7 @@ export type AnswerMap = Record<string, AnswerValue | undefined>;
 export type TriState = 'matched' | 'unmatched' | 'pending';
 
 export interface ConditionEvaluation {
+  op: ConditionNode['op'];
   status: TriState;
   labelZh: string;
   children: ConditionEvaluation[];
@@ -27,16 +28,16 @@ export function evaluateConditionNode(node: ConditionNode, answers: AnswerMap): 
       const actual = answers[node.field];
       const status: TriState =
         actual === undefined ? 'pending' : actual === node.value ? 'matched' : 'unmatched';
-      return { status, labelZh: node.label_zh, children: [] };
+      return { op: node.op, status, labelZh: node.label_zh, children: [] };
     }
     case 'in': {
       const actual = answers[node.field];
       if (actual === undefined) {
-        return { status: 'pending', labelZh: node.label_zh, children: [] };
+        return { op: node.op, status: 'pending', labelZh: node.label_zh, children: [] };
       }
       const status: TriState =
         typeof actual === 'string' && node.values.includes(actual) ? 'matched' : 'unmatched';
-      return { status, labelZh: node.label_zh, children: [] };
+      return { op: node.op, status, labelZh: node.label_zh, children: [] };
     }
     case 'not': {
       const child = evaluateConditionNode(node.item, answers);
@@ -47,6 +48,7 @@ export function evaluateConditionNode(node: ConditionNode, answers: AnswerMap): 
             ? 'unmatched'
             : 'matched';
       return {
+        op: node.op,
         status,
         labelZh: node.label_zh ?? '須排除以下條件',
         children: [child],
@@ -61,6 +63,7 @@ export function evaluateConditionNode(node: ConditionNode, answers: AnswerMap): 
         status = 'pending';
       }
       return {
+        op: node.op,
         status,
         labelZh: node.label_zh ?? '須同時符合以下條件',
         children,
@@ -75,6 +78,7 @@ export function evaluateConditionNode(node: ConditionNode, answers: AnswerMap): 
         status = 'pending';
       }
       return {
+        op: node.op,
         status,
         labelZh: node.label_zh ?? '符合以下任一條件',
         children,

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-29T19:54:59Z",
+  "generated_at_utc": "2026-12-31T18:13:46Z",
   "disclaimer_zh": "本工具僅協助民眾閱讀政府公開法規與整理就醫／申請提問清單，不構成醫療診斷、用藥建議或補助核定保證。實際健保給付與補助金額，請以主治醫師評估、中央健康保險署及各縣市主管機關最新核定為準。",
   "sources": [
     {
@@ -80,13 +80,52 @@
       "sha256": "b01e360f9b916f0ab0f24f2ece351366b453351917ecd69a37dfc6a2ce444811",
       "page_count": 27,
       "fetched_at_utc": "2026-12-29T19:17:36Z"
+    },
+    {
+      "id": "taipei_denture_116",
+      "pcode": "LOCAL_TPE_DENTURE",
+      "law_title": "臺北市政府社會局辦理中低收入老人補助裝置假牙及維修實施計畫",
+      "attachment_title": "臺北市政府社會局辦理中低收入老人補助裝置假牙及維修實施計畫-116年.pdf",
+      "amended_date_roc": "民國 115 年 12 月 16 日",
+      "page_url": "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1",
+      "download_url": "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1",
+      "local_filename": "taipei_denture_116.pdf",
+      "sha256": "a1362e42f1c23be76b145f4d7054068006952f3f5e27f5a6286d5be1298770f0",
+      "page_count": 5,
+      "fetched_at_utc": "2026-12-31T18:12:25Z"
+    },
+    {
+      "id": "taoyuan_denture_115",
+      "pcode": "LOCAL_TYN_DENTURE",
+      "law_title": "桃園市辦理中低收入老人裝置假牙補助實施計畫",
+      "attachment_title": "1-桃園市辦理中低收入老人裝置假牙補助實施計畫-115修正.pdf",
+      "amended_date_roc": "民國 115 年 10 月 16 日",
+      "page_url": "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803",
+      "download_url": "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803",
+      "local_filename": "taoyuan_denture_115.pdf",
+      "sha256": "793b854df24f2207a671cf2e42a8ac936e8a45af667675a0224e5f564301ece1",
+      "page_count": 11,
+      "fetched_at_utc": "2026-12-31T18:12:25Z"
+    },
+    {
+      "id": "tainan_denture_115",
+      "pcode": "LOCAL_TNN_DENTURE",
+      "law_title": "臺南市 115 年度中低收入老人補助裝置假牙實施計畫",
+      "attachment_title": "臺南市115年度中低收入老人補助裝置假牙實施計畫.pdf",
+      "amended_date_roc": "民國 115 年度",
+      "page_url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300",
+      "download_url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300",
+      "local_filename": "tainan_denture_115.pdf",
+      "sha256": "91732677c415896075251304da65aef5f69ec283d0d366931c7a86dcc78aac15",
+      "page_count": 4,
+      "fetched_at_utc": "2026-12-31T18:12:25Z"
     }
   ],
   "verification": {
     "strict_pdf_verified": true,
-    "total_citations": 77,
-    "verified_source_count": 6,
-    "verified_at_utc": "2026-12-29T19:54:59Z"
+    "total_citations": 110,
+    "verified_source_count": 9,
+    "verified_at_utc": "2026-12-31T18:13:46Z"
   },
   "ltc": {
     "schema_version": "1.0",
@@ -443,8 +482,141 @@
   },
   "local_subsidies": {
     "schema_version": "1.0",
-    "status_note_zh": "本版 MVP 已 100% 完成中央《長期照顧服務申請及給付辦法》（L0070059）官方 PDF 逐字驗證。各縣市敬老假牙等地方加碼補助頁（如北市、新北等）於本次自動化探測遇到 404 或空回應，為避免收錄未經逐字核對的補助金額，目前誠實保留空清單，待以人工匯入官方簡章 PDF 後納入嚴格驗證。",
-    "programs": []
+    "status_note_zh": "本版已完成中央《長期照顧服務申請及給付辦法》（L0070059）以及臺北市（116 年）、桃園市（115 年修訂）、臺南市（115 年度）三縣市中低收入老人裝置假牙官方簡章 PDF 逐字驗證。其餘縣市之敬老假牙或輔具加碼補助，歡迎透過 `tw-care-rules import-local-pdf` 匯入公開 `.gov.tw` 官方簡章 PDF 並通過 `verify --strict-pdf` 後逐步補齊。",
+    "programs": [
+      {
+        "id": "taipei_denture_116",
+        "county_zh": "臺北市",
+        "program_name_zh": "中低收入老人補助裝置假牙及維修實施計畫（116 年）",
+        "verification_status": "verified_official",
+        "summary_zh": "由臺北市政府社會局辦理，補助列冊經濟弱勢及收容安置長者裝置活動假牙、固定式假牙與活動假牙維修；須先經篩檢核定後始可製作（未依程序辦理者僅核實補助最高額度 80%）。",
+        "eligibility_points_zh": [
+          "年滿 55 歲以上列冊臺北市低收入戶或中低收入戶。",
+          "年滿 65 歲以上經臺北市公費收容安置、領有中低收入老人生活津貼、中低收入收容安置補助、身心障礙者生活補助費，或補助日間照顧／住宿式照顧費用達 50% 以上。",
+          "同一牙位 5 年內（以裝置完成日起算）不得重複申請。"
+        ],
+        "benefit_summary_zh": "上下顎全口活動假牙最高 6 萬元；另補助單顎、部分活動假牙、固定式假牙（金屬冠／金屬瓷冠／釘柱）及每年最高 6,600 元活動假牙維修費。每人每年最高補助 10 萬元。",
+        "official_url": "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1",
+        "citations": [
+          {
+            "source_id": "taipei_denture_116",
+            "article_or_section": "四、補助對象",
+            "page_number": 1,
+            "verbatim_quote": "年滿五十五歲以上列冊本市之低收入戶者。",
+            "url": "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1"
+          },
+          {
+            "source_id": "taipei_denture_116",
+            "article_or_section": "五、(一) 補助態樣及基準",
+            "page_number": 2,
+            "verbatim_quote": "上下顎全口活動假牙 6 萬元 6 萬元",
+            "url": "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1"
+          },
+          {
+            "source_id": "taipei_denture_116",
+            "article_or_section": "五、(一) 備註 5",
+            "page_number": 2,
+            "verbatim_quote": "同一牙位五年內(以裝置完成日起算)不得重複申請。",
+            "url": "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1"
+          },
+          {
+            "source_id": "taipei_denture_116",
+            "article_or_section": "五、(三) 年度上限",
+            "page_number": 3,
+            "verbatim_quote": "每人每年最高補助十萬元。",
+            "url": "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1"
+          }
+        ]
+      },
+      {
+        "id": "taoyuan_denture_115",
+        "county_zh": "桃園市",
+        "program_name_zh": "辦理中低收入老人裝置假牙補助實施計畫（115 年修訂）",
+        "verification_status": "verified_official",
+        "summary_zh": "由桃園市政府社會局辦理，補助設籍本市經濟弱勢長者裝置活動假牙、固定式假牙與假牙維修；須先至合約醫療院所口腔檢查並取得核定函後 3 個月內完成裝置。",
+        "eligibility_points_zh": [
+          "設籍桃園市年滿 65 歲以上，或年滿 55 歲以上原住民，經醫師評估缺牙影響咀嚼功能。",
+          "具列冊低收入戶／中低收入戶、領有中低收入老人生活津貼、各級政府全額補助收容安置、領有身心障礙者生活補助費，或日間照顧／住宿式照顧費用補助達 50% 以上。",
+          "同一顎缺牙已取得補助者，須滿 5 年以上經評估有必要始得再申請（假牙維修費不在此限）。"
+        ],
+        "benefit_summary_zh": "上下顎全口活動假牙最高 44,000 元；單顎全口最高 22,000 元；上、下顎部分活動假牙最高 34,000 元；固定式假牙每顆 4,400 元（至多 10 顆，最高 44,000 元）；活動假牙維修費每年最高 6,600 元。",
+        "official_url": "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803",
+        "citations": [
+          {
+            "source_id": "taoyuan_denture_115",
+            "article_or_section": "四、補助對象",
+            "page_number": 1,
+            "verbatim_quote": "設籍本市年滿 65 歲以上或年滿 55 歲以上原住民，經醫師評估缺牙，影響咀嚼功能需裝置假牙",
+            "url": "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803"
+          },
+          {
+            "source_id": "taoyuan_denture_115",
+            "article_or_section": "五、(二) 重複申請限制",
+            "page_number": 1,
+            "verbatim_quote": "補助對象同一顎缺牙已取得補助者，須滿 5 年以上且經醫生評估有重新裝置必要，始得重新提出申請。但假牙維修費，不在此限。",
+            "url": "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803"
+          },
+          {
+            "source_id": "taoyuan_denture_115",
+            "article_or_section": "附件 1 最高補助金額一覽表",
+            "page_number": 4,
+            "verbatim_quote": "上下顎全口活動假牙 上、下顎全口假牙 4 萬 4,000 元",
+            "url": "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803"
+          },
+          {
+            "source_id": "taoyuan_denture_115",
+            "article_or_section": "附件 1 備註 3",
+            "page_number": 4,
+            "verbatim_quote": "活動假牙維修費用，每年最高補助 6,600 元。",
+            "url": "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803"
+          }
+        ]
+      },
+      {
+        "id": "tainan_denture_115",
+        "county_zh": "臺南市",
+        "program_name_zh": "115 年度中低收入老人補助裝置假牙實施計畫",
+        "verification_status": "verified_official",
+        "summary_zh": "由臺南市政府社會局辦理，受理民眾申請至 115 年 12 月 10 日止（或額滿為止），經合約醫療院所評估並由牙醫師公會與社會局核准後製作活動假牙。",
+        "eligibility_points_zh": [
+          "設籍臺南市年滿 65 歲以上，或年滿 55 歲以上原住民（需檢附戶籍謄本影本），經評估缺牙需裝置活動假牙。",
+          "具列冊低收入戶／中低收入戶、領有中低收入老人生活津貼、身心障礙者生活補助費、全額補助收容安置，或身心障礙者日間照顧／住宿式照顧費用補助達 50% 以上。",
+          "同一顎已取得相同補助項目者，須滿 5 年以上經評估有必要始得再申請（假牙維修補助不在此限）。"
+        ],
+        "benefit_summary_zh": "上下顎全口活動假牙最高 44,000 元；單顎全口最高 22,000 元；單顎全口併部分活動假牙最高 39,000 元；上、下顎部分活動假牙最高 33,000 元；活動假牙維修費每年最高 6,600 元。",
+        "official_url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300",
+        "citations": [
+          {
+            "source_id": "tainan_denture_115",
+            "article_or_section": "五、(一) 補助對象",
+            "page_number": 1,
+            "verbatim_quote": "設籍本市年滿 65 歲以上或年滿 55 歲以上原住民(需檢附戶籍謄本影本)，經醫師評估缺牙需裝置活動假牙",
+            "url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300"
+          },
+          {
+            "source_id": "tainan_denture_115",
+            "article_or_section": "五、(二) 重複申請限制",
+            "page_number": 1,
+            "verbatim_quote": "申請者同一顎已取得相同補助項目者，須於滿 5 年以上，經評估有重新裝置必要，始得重新提出申請。但假牙維修補助不在此限。",
+            "url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300"
+          },
+          {
+            "source_id": "tainan_denture_115",
+            "article_or_section": "八、費用標準",
+            "page_number": 3,
+            "verbatim_quote": "上下顎全口活動假牙 上、下顎全口假牙 44,000 元",
+            "url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300"
+          },
+          {
+            "source_id": "tainan_denture_115",
+            "article_or_section": "八、費用標準（維修費）",
+            "page_number": 3,
+            "verbatim_quote": "活動假牙維修費 6,600 元",
+            "url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300"
+          }
+        ]
+      }
+    ]
   },
   "nhi_oncology": {
     "schema_version": "1.0",
@@ -1829,6 +2001,13 @@
             "help_zh": null,
             "input_type": "boolean",
             "options": []
+          },
+          {
+            "id": "postmenopausal_criteria_met",
+            "prompt_zh": "是否「目前未接受卵巢功能抑制治療（含 GnRH analogue）」，且符合「滿 55 歲、曾雙側卵巢切除、或 FSH/estradiol 達停經後數值」任一項？",
+            "help_zh": "此條件僅適用於「停經後婦女遠端轉移乳癌（9.72.1）」分支；其餘分支可略過或依實際狀況勾選。",
+            "input_type": "boolean",
+            "options": []
           }
         ],
         "eligibility_branches": [
@@ -1874,6 +2053,12 @@
                     "label_zh": "先前使用 abemaciclib / ribociclib / palbociclib / everolimus 無效"
                   },
                   "label_zh": "無先前失敗限制"
+                },
+                {
+                  "op": "eq",
+                  "field": "postmenopausal_criteria_met",
+                  "value": true,
+                  "label_zh": "目前未接受卵巢功能抑制治療，且滿 55 歲／曾雙側卵巢切除／FSH 及 estradiol 達停經後範圍"
                 }
               ],
               "label_zh": "須同時符合以下條件"
@@ -1899,6 +2084,20 @@
                 "article_or_section": "9.72.5.(3)",
                 "page_number": 75,
                 "verbatim_quote": "ribociclib 與 palbociclib 僅得擇一使用，唯有在耐受不良時方可轉換使用，使用總療程合併計算，以每人終生給付24個月為上限",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.72.1.(5)",
+                "page_number": 74,
+                "verbatim_quote": "病患目前未接受卵巢功能抑制治療 (包含 GnRH analogue 等) 且滿足下列條件之一",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.72.1.(5)Ⅱ–Ⅲ",
+                "page_number": 75,
+                "verbatim_quote": "曾接受雙側卵巢切除術。 Ⅲ.FSH 及 estradiol 血液檢測值在停經後數值範圍內。",
                 "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
               }
             ]
@@ -2244,6 +2443,649 @@
             "article_or_section": "9.74 標題",
             "page_number": 75,
             "verbatim_quote": "9.74.Cabozantinib (如 Cabometyx)",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          }
+        ]
+      },
+      {
+        "id": "sacituzumab_govitecan_9_106",
+        "section_code": "9.106",
+        "drug_generic_name": "Sacituzumab govitecan",
+        "drug_display_zh": "Sacituzumab govitecan（如 Trodelvy）",
+        "cancer_types_zh": [
+          "乳癌"
+        ],
+        "summary_plain_zh": "抗體藥物複合體（ADC），用於無法切除的局部晚期或轉移性三陰性乳癌（先前兩次以上全身性治療無效且用過 taxane），以及曾接受 CDK4/6 抑制劑 ≦ 12 個月併有內臟轉移與至少兩線化療之 HR 陽性／HER2 陰性乳癌。",
+        "latest_effective_note_zh": "條文最近修訂註記至 114/10/1（新增 HR 陽性、HER2 陰性乳癌情境）。",
+        "questions": [
+          {
+            "id": "subtype",
+            "prompt_zh": "乳癌分型屬於哪一類？",
+            "help_zh": null,
+            "input_type": "single_select",
+            "options": [
+              {
+                "value": "tnbc",
+                "label_zh": "無法切除局部晚期或轉移性三陰性乳癌（ER、PR、HER2 皆陰性）"
+              },
+              {
+                "value": "hr_pos_her2_neg",
+                "label_zh": "無法切除局部晚期或轉移性 HR 陽性、HER2 陰性乳癌"
+              }
+            ]
+          },
+          {
+            "id": "tnbc_prior_two_systemic_and_taxane",
+            "prompt_zh": "（三陰性族群）是否曾接受兩次以上全身性治療無效（其中一次為晚期治療）且使用過 taxane 類藥物至少 1 個療程？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "ecog_le_1",
+            "prompt_zh": "（三陰性族群）病人身體狀況是否良好（ECOG ≦ 1）？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "prior_tdxd",
+            "prompt_zh": "（三陰性族群）先前是否曾接受過 trastuzumab deruxtecan 治療？",
+            "help_zh": "條文規定二者僅能擇一給付，不得互換。",
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "active_brain_metastasis",
+            "prompt_zh": "（HR+/HER2- 族群）是否有活動性腦轉移？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "hr_pos_prior_cdk46_visceral_and_two_chemo",
+            "prompt_zh": "（HR+/HER2- 族群）是否曾接受 CDK4/6 抑制劑 ≦ 12 個月併有內臟轉移，且曾接受至少兩線轉移性乳癌化學治療？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          }
+        ],
+        "eligibility_branches": [
+          {
+            "id": "sg_tnbc",
+            "title_zh": "三陰性局部晚期或轉移性乳癌（9.106.1）",
+            "plain_explanation_zh": "適用於先前已接受兩次以上全身性治療無效（其中一次需為治療晚期疾病）且曾用過 taxane 類藥物至少 1 個療程的三陰性乳癌成人病人。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "經事前審查核准後使用，每次申請療程以 3 個月為限，初次申請需檢附 ER、PR、HER2 皆為陰性之檢測報告；再次申請須提出客觀證據證實無惡化。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "subtype",
+                  "value": "tnbc",
+                  "label_zh": "無法切除局部晚期或轉移性三陰性乳癌"
+                },
+                {
+                  "op": "eq",
+                  "field": "tnbc_prior_two_systemic_and_taxane",
+                  "value": true,
+                  "label_zh": "兩次以上全身性治療無效（含一次晚期）且用過 taxane 至少 1 個療程"
+                },
+                {
+                  "op": "eq",
+                  "field": "ecog_le_1",
+                  "value": true,
+                  "label_zh": "身體狀況良好（ECOG ≦ 1）"
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "eq",
+                    "field": "prior_tdxd",
+                    "value": true,
+                    "label_zh": "先前接受過 trastuzumab deruxtecan 治療"
+                  },
+                  "label_zh": "須排除先前使用 trastuzumab deruxtecan"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "每次申請療程以 3 個月為限。",
+              "Sacituzumab govitecan 和 trastuzumab deruxtecan 僅能擇一給付，不得互換。"
+            ],
+            "doctor_questions_zh": [
+              "我過往的治療線數與 taxane 紀錄是否符合申請門檻？",
+              "先前是否評估過 trastuzumab deruxtecan（二者僅能擇一給付）？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.106.1",
+                "page_number": 88,
+                "verbatim_quote": "1.用於治療先前已接受兩次以上全身性治療無效(其中一次需為治療晚期疾病)之無法切除的局部晚期或轉移性的三陰性乳癌成人病人。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.106.1.(4)",
+                "page_number": 88,
+                "verbatim_quote": "Sacituzumab govitecan 和 trastuzumab deruxtecan 僅能擇一給付，不得互換。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "sg_hr_pos_her2_neg",
+            "title_zh": "HR 陽性、HER2 陰性局部晚期或轉移性乳癌（9.106.2）",
+            "plain_explanation_zh": "114/10/1 新增給付於無法切除局部晚期或轉移性 HR 陽性、HER2 陰性乳癌成人病人，須排除活動性腦轉移並符合先前 CDK4/6 抑制劑與至少兩線化療條件。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "經事前審查核准後使用，每次申請療程以 3 個月為限，初次申請需檢附 HR 陽性、HER2 陰性（IHC 0、IHC 1+ 或 IHC 2+/ISH–）檢測報告。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "subtype",
+                  "value": "hr_pos_her2_neg",
+                  "label_zh": "無法切除局部晚期或轉移性 HR 陽性、HER2 陰性乳癌"
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "eq",
+                    "field": "active_brain_metastasis",
+                    "value": true,
+                    "label_zh": "有活動性腦轉移"
+                  },
+                  "label_zh": "須排除活動性腦轉移"
+                },
+                {
+                  "op": "eq",
+                  "field": "hr_pos_prior_cdk46_visceral_and_two_chemo",
+                  "value": true,
+                  "label_zh": "曾接受 CDK4/6 抑制劑 ≦ 12 個月併內臟轉移，且曾接受至少兩線轉移性化療"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "每次申請療程以 3 個月為限，續用須提具客觀證據證實無惡化。",
+              "每線轉移性化療須至少兩個完整療程，或於第二個療程中產生疾病惡化。"
+            ],
+            "doctor_questions_zh": [
+              "我的病理報告是否載明 HER2 陰性分級（IHC 0、IHC 1+ 或 IHC 2+/ISH–）？",
+              "我的 CDK4/6 抑制劑使用期間是否符合 ≦ 12 個月且有內臟轉移之條件？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.106.2",
+                "page_number": 88,
+                "verbatim_quote": "2.用於治療患有無法切除的局部晚期或轉移性的 HR 陽性、HER2陰性之乳癌成人病人。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.106.2.(1)Ⅱ",
+                "page_number": 88,
+                "verbatim_quote": "曾接受 CDK4/6 抑制劑≦12個月，並有內臟轉移。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.106.2.(1)Ⅲ",
+                "page_number": 88,
+                "verbatim_quote": "曾接受至少兩線(每線至少兩個完整療程或於第二個療程中產生疾病惡化)的轉移性乳癌化學治療。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          }
+        ],
+        "general_doctor_questions_zh": [
+          "開始使用前需要檢附哪些病理報告與影像學資料送事前審查？"
+        ],
+        "citations": [
+          {
+            "source_id": "l0060035_annex6",
+            "article_or_section": "9.106 標題",
+            "page_number": 88,
+            "verbatim_quote": "9.106.Sacituzumab govitecan (如 Trodelvy）",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          }
+        ]
+      },
+      {
+        "id": "trastuzumab_deruxtecan_9_115",
+        "section_code": "9.115",
+        "drug_generic_name": "Trastuzumab deruxtecan",
+        "drug_display_zh": "Trastuzumab deruxtecan（如 Enhertu）",
+        "cancer_types_zh": [
+          "乳癌"
+        ],
+        "summary_plain_zh": "HER2 導向抗體藥物複合體，涵蓋 HER2 過度表現（IHC3+ 或 FISH+）轉移性乳癌二線治療，以及 ER/PR 皆陰性且 HER2 弱陽性（IHC 1+ 或 IHC 2+/ISH-）之無法切除局部晚期或轉移性乳癌。",
+        "latest_effective_note_zh": "條文註記 114/2/1 生效。",
+        "questions": [
+          {
+            "id": "her2_group",
+            "prompt_zh": "病理報告的 HER2 與荷爾蒙受體分型屬於哪一類？",
+            "help_zh": null,
+            "input_type": "single_select",
+            "options": [
+              {
+                "value": "her2_overexpressed",
+                "label_zh": "HER2 過度表現（IHC3+ 或 FISH+）之轉移性乳癌二線"
+              },
+              {
+                "value": "her2_low_hr_neg",
+                "label_zh": "ER、PR 皆陰性且 HER2 弱陽性（IHC 1+ 或 IHC 2+/ISH-）"
+              }
+            ]
+          },
+          {
+            "id": "prior_trastuzumab_taxane_and_relapse",
+            "prompt_zh": "（HER2 過度表現族群）是否曾接受 trastuzumab 與一種 taxane（或併用 pertuzumab），且曾接受轉移性治療或於輔助療法期間／完成後 6 個月內復發？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "major_visceral_metastasis",
+            "prompt_zh": "（HER2 過度表現族群）是否合併有主要臟器（不包含骨及軟組織）轉移？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "prior_tdm1_or_lapatinib",
+            "prompt_zh": "（HER2 過度表現族群）先前是否曾使用過 trastuzumab emtansine 或 lapatinib？",
+            "help_zh": "條文規定三者僅能擇一給付，不得互換。",
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "ecog_le_1",
+            "prompt_zh": "（HER2 弱陽性族群）病人身體狀況是否良好（ECOG ≦ 1）？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "prior_chemo_at_least_one",
+            "prompt_zh": "（HER2 弱陽性族群）是否曾接受過至少一種化學療法治療？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "prior_sacituzumab",
+            "prompt_zh": "（HER2 弱陽性族群）先前是否曾使用過 sacituzumab govitecan？",
+            "help_zh": "條文規定二者僅能擇一給付，不得互換。",
+            "input_type": "boolean",
+            "options": []
+          }
+        ],
+        "eligibility_branches": [
+          {
+            "id": "tdxd_her2_pos_2l",
+            "title_zh": "HER2 過度表現轉移性乳癌二線治療（9.115.1）",
+            "plain_explanation_zh": "單獨使用於 IHC3+ 或 FISH+ 轉移性乳癌二線，須符合前線抗 HER2 與 taxane 治療史及主要臟器轉移條件。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "經事前審查核准後使用，每 12 週須檢附療效評估資料再次申請，疾病惡化即不應再申請，每位病人至多給付 18 個療程。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "her2_group",
+                  "value": "her2_overexpressed",
+                  "label_zh": "HER2 過度表現（IHC3+ 或 FISH+）轉移性乳癌"
+                },
+                {
+                  "op": "eq",
+                  "field": "prior_trastuzumab_taxane_and_relapse",
+                  "value": true,
+                  "label_zh": "曾接受 trastuzumab＋taxane（或含 pertuzumab）且符合復發／轉移治療史"
+                },
+                {
+                  "op": "eq",
+                  "field": "major_visceral_metastasis",
+                  "value": true,
+                  "label_zh": "合併主要臟器（不含骨及軟組織）轉移"
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "eq",
+                    "field": "prior_tdm1_or_lapatinib",
+                    "value": true,
+                    "label_zh": "先前已給付 trastuzumab emtansine 或 lapatinib"
+                  },
+                  "label_zh": "須排除先前使用 T-DM1 或 lapatinib"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "每位病人至多給付 18 個療程為上限。",
+              "Trastuzumab deruxtecan、trastuzumab emtansine 和 lapatinib 僅能擇一給付，不得互換。"
+            ],
+            "doctor_questions_zh": [
+              "我的轉移部位是否符合「主要臟器（不包含骨及軟組織）」認定？",
+              "與 T-DM1、lapatinib 僅能擇一給付，依目前療效數據與副作用考量應如何選擇？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.115.1",
+                "page_number": 90,
+                "verbatim_quote": "1.單獨使用於具 HER2過度表現(IHC3+或 FISH+)之轉移性乳癌病人作為二線治療",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.115.1.(4)",
+                "page_number": 90,
+                "verbatim_quote": "每位病人至多給付18個療程為上限。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.115.1.(5)",
+                "page_number": 90,
+                "verbatim_quote": "Trastuzumab deruxtecan、trastuzumab emtansine 和 lapatinib 僅能擇一給付，不得互換。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          },
+          {
+            "id": "tdxd_her2_low_hr_neg",
+            "title_zh": "ER/PR 皆陰性且 HER2 弱陽性乳癌（9.115.2）",
+            "plain_explanation_zh": "單獨使用於 ER、PR 皆陰性且具 HER2 弱陽性（IHC 1+ 或 IHC 2+/ISH-）表現之無法切除局部晚期或轉移性乳癌病人。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "經事前審查核准後使用，每次申請療程以 12 週為限，初次申請須檢附 ER、PR 皆陰性且 HER2 弱陽性之檢測報告；續用須提具客觀證據證實無惡化。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "her2_group",
+                  "value": "her2_low_hr_neg",
+                  "label_zh": "ER、PR 皆陰性且 HER2 弱陽性（IHC 1+ 或 IHC 2+/ISH-）"
+                },
+                {
+                  "op": "eq",
+                  "field": "ecog_le_1",
+                  "value": true,
+                  "label_zh": "身體狀況良好（ECOG ≦ 1）"
+                },
+                {
+                  "op": "eq",
+                  "field": "prior_chemo_at_least_one",
+                  "value": true,
+                  "label_zh": "曾接受過至少一種化學療法治療"
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "eq",
+                    "field": "prior_sacituzumab",
+                    "value": true,
+                    "label_zh": "先前已給付 sacituzumab govitecan"
+                  },
+                  "label_zh": "須排除先前使用 sacituzumab govitecan"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "每次申請療程以 12 週為限。",
+              "Trastuzumab deruxtecan 和 sacituzumab govitecan 僅能擇一給付，不得互換。"
+            ],
+            "doctor_questions_zh": [
+              "我的病理報告是否需要重新判讀 HER2 弱陽性（IHC 1+ 或 IHC 2+/ISH-）？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.115.2",
+                "page_number": 90,
+                "verbatim_quote": "2.單獨使用於 ER、PR 皆陰性且具 HER2弱陽性(IHC 1+或 IHC 2+/ISH-)表現之無法切除的局部晚期或轉移性乳癌病人",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.115.2.(5)",
+                "page_number": 90,
+                "verbatim_quote": "Trastuzumab deruxtecan 和 sacituzumab govitecan 僅能擇一給付，不得互換。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          }
+        ],
+        "general_doctor_questions_zh": [
+          "用藥期間需要追蹤哪些肺部（如間質性肺病）或心臟功能檢查？"
+        ],
+        "citations": [
+          {
+            "source_id": "l0060035_annex6",
+            "article_or_section": "9.115 標題",
+            "page_number": 90,
+            "verbatim_quote": "9.115.Trastuzumab deruxtecan (如 Enhertu)",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          }
+        ]
+      },
+      {
+        "id": "amivantamab_9_126",
+        "section_code": "9.126",
+        "drug_generic_name": "Amivantamab",
+        "drug_display_zh": "Amivantamab（如 Rybrevant）",
+        "cancer_types_zh": [
+          "非小細胞肺癌"
+        ],
+        "summary_plain_zh": "雙特異性抗體，114/10/1 起給付與 carboplatin 及 pemetrexed 併用，作為帶有 EGFR exon 20 插入突變之局部晚期或轉移性非小細胞肺癌（NSCLC）成人第一線治療。",
+        "latest_effective_note_zh": "條文註記 114/10/1 生效。",
+        "questions": [
+          {
+            "id": "nsclc_advanced",
+            "prompt_zh": "是否確診為局部晚期或轉移性非小細胞肺癌（NSCLC）成人病人？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "egfr_exon20_ins",
+            "prompt_zh": "基因檢測報告是否帶有 EGFR exon 20 插入突變（且檢測符合通則十二）？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "first_line_with_chemo",
+            "prompt_zh": "是否作為第一線治療且與 carboplatin 及 pemetrexed 併用？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          }
+        ],
+        "eligibility_branches": [
+          {
+            "id": "amivantamab_1l_egfr_ex20ins",
+            "title_zh": "EGFR exon 20 插入突變非小細胞肺癌第一線治療（9.126.1）",
+            "plain_explanation_zh": "限與 carboplatin 及 pemetrexed 併用，用於帶有 EGFR exon 20 插入突變之局部晚期或轉移性非小細胞肺癌成人病人第一線治療。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "經事前審查核准後使用，初次申請需檢附病理或細胞檢查報告與 EGFR exon 20 插入突變分析檢測報告；每次申請療程以 3 個月為限，病情惡化不得再次申請。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "nsclc_advanced",
+                  "value": true,
+                  "label_zh": "局部晚期或轉移性非小細胞肺癌（NSCLC）成人病人"
+                },
+                {
+                  "op": "eq",
+                  "field": "egfr_exon20_ins",
+                  "value": true,
+                  "label_zh": "帶有 EGFR exon 20 插入突變（符合通則十二）"
+                },
+                {
+                  "op": "eq",
+                  "field": "first_line_with_chemo",
+                  "value": true,
+                  "label_zh": "第一線與 carboplatin 及 pemetrexed 併用"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "每次申請事前審查之療程以 3 個月為限，每 3 個月需再次申請並檢附療效評估資料。",
+              "基因檢測須符合全民健康保險藥品給付規定之通則十二。"
+            ],
+            "doctor_questions_zh": [
+              "我的 EGFR exon 20 插入突變檢測單位與報告格式是否符合健保通則十二？",
+              "併用 carboplatin 與 pemetrexed 的輸注排程及可能副作用為何？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.126.1",
+                "page_number": 96,
+                "verbatim_quote": "1.與 carboplatin 及 pemetrexed 併用，適用於罹患帶有表皮生長因子受體(EGFR) exon 20插入突變之局部晚期或轉移性非小細胞肺癌(NSCLC)的成人病人，作為第一線治療。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.126.2.(2)",
+                "page_number": 96,
+                "verbatim_quote": "每次申請事前審查之療程以3個月為限，每3個月需再次申請",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          }
+        ],
+        "general_doctor_questions_zh": [
+          "第一次申請事前審查需要預留多久的審核與準備時間？"
+        ],
+        "citations": [
+          {
+            "source_id": "l0060035_annex6",
+            "article_or_section": "9.126 標題",
+            "page_number": 96,
+            "verbatim_quote": "9.126.Amivantamab(如 Rybrevant)",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          }
+        ]
+      },
+      {
+        "id": "alpelisib_9_129",
+        "section_code": "9.129",
+        "drug_generic_name": "Alpelisib",
+        "drug_display_zh": "Alpelisib（如 Piqray）",
+        "cancer_types_zh": [
+          "乳癌"
+        ],
+        "summary_plain_zh": "PI3K 抑制劑，115/1/1 起給付與 fulvestrant 併用，用於曾接受 CDK4/6 抑制劑治療但疾病惡化，且具 ER 或 PR＞30%、HER-2 陰性與 PIK3CA 基因突變之停經後轉移性乳癌病人。",
+        "latest_effective_note_zh": "條文註記 115/1/1 生效。",
+        "questions": [
+          {
+            "id": "postmenopausal_post_cdk46",
+            "prompt_zh": "是否為曾接受 CDK4/6 抑制劑治療但疾病惡化的停經後轉移性乳癌病人，且預計與 fulvestrant 併用？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "hr_gt_30_her2_neg",
+            "prompt_zh": "病理報告是否同時為「ER 或 PR ＞ 30%」且「HER-2 檢測為陰性」？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "pik3ca_mutated",
+            "prompt_zh": "基因檢測報告是否具有 PIK3CA 基因突變（且符合通則十二）？",
+            "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          }
+        ],
+        "eligibility_branches": [
+          {
+            "id": "alpelisib_fulvestrant_pik3ca",
+            "title_zh": "PIK3CA 突變停經後轉移性乳癌（與 fulvestrant 併用，9.129.1）",
+            "plain_explanation_zh": "適用於 CDK4/6 抑制劑治療後惡化、荷爾蒙受體強陽性（ER 或 PR＞30%）、HER-2 陰性且具 PIK3CA 基因突變之停經後轉移性乳癌病人。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "經事前審查核准後使用，初次申請需檢附 PIK3CA 基因突變檢測報告（符合通則十二），核准後每 12 週須檢附療效評估資料再次申請。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "postmenopausal_post_cdk46",
+                  "value": true,
+                  "label_zh": "曾接受 CDK4/6 抑制劑惡化之停經後轉移性乳癌，且與 fulvestrant 併用"
+                },
+                {
+                  "op": "eq",
+                  "field": "hr_gt_30_her2_neg",
+                  "value": true,
+                  "label_zh": "ER 或 PR ＞ 30% 且 HER-2 陰性"
+                },
+                {
+                  "op": "eq",
+                  "field": "pik3ca_mutated",
+                  "value": true,
+                  "label_zh": "具有 PIK3CA 基因突變（符合通則十二）"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "核准後每 12 週需檢附療效評估資料再次申請，疾病惡化即必須停止使用。",
+              "每日最多處方 2 粒。"
+            ],
+            "doctor_questions_zh": [
+              "我的 PIK3CA 基因檢測是否已完成並符合健保通則十二規範？",
+              "用藥期間是否需要特別監測血糖、皮疹或腸胃道副作用？"
+            ],
+            "citations": [
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.129.1",
+                "page_number": 97,
+                "verbatim_quote": "1.與 fulvestrant 併用於曾接受 CDK4/6抑制劑治療但疾病惡化的停經後轉移性乳癌病人",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.129.2.(2)",
+                "page_number": 97,
+                "verbatim_quote": "核准後每12週需檢附療效評估資料再次申請，若疾病惡化及必須停止使用。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "l0060035_annex6",
+                "article_or_section": "9.129.3",
+                "page_number": 97,
+                "verbatim_quote": "3.每日最多處方2粒。",
+                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              }
+            ]
+          }
+        ],
+        "general_doctor_questions_zh": [
+          "與 fulvestrant 併用的給付規定（9.130）是否會同步送審？"
+        ],
+        "citations": [
+          {
+            "source_id": "l0060035_annex6",
+            "article_or_section": "9.129 標題",
+            "page_number": 97,
+            "verbatim_quote": "9.129.Alpelisib (如 Piqray）",
             "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
           }
         ]

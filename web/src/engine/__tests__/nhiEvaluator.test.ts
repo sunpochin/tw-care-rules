@@ -80,8 +80,8 @@ describe('nhiEvaluator', () => {
     expect(evaluateConditionNode(node, { a: true }).status).toBe('matched');
   });
 
-  it('規則包涵蓋 8 個抗癌瘤藥物專章且皆可正常求值並產生提問清單', () => {
-    expect(RULEPACK.nhi_oncology.drugs).toHaveLength(8);
+  it('規則包涵蓋 12 個抗癌瘤藥物專章且皆可正常求值並產生提問清單', () => {
+    expect(RULEPACK.nhi_oncology.drugs).toHaveLength(12);
     for (const drug of RULEPACK.nhi_oncology.drugs) {
       const evals = evaluateDrugRule(drug, {});
       expect(evals.length).toBeGreaterThan(0);
@@ -101,5 +101,128 @@ describe('nhiEvaluator', () => {
     });
     expect(matched.find((e) => e.branch.id === 'cdk46_palbo_fulvestrant')?.status).toBe('matched');
     expect(matched.find((e) => e.branch.id === 'cdk46_postmenopausal')?.status).toBe('unmatched');
+  });
+
+  it('CDK4/6 (9.72) 停經後分支正確檢核停經／未接受卵巢抑制條件（9.72.1.(5)）', () => {
+    const cdk46 = RULEPACK.nhi_oncology.drugs.find((d) => d.id === 'cdk46_9_72');
+    expect(cdk46).toBeDefined();
+    if (!cdk46) return;
+
+    const base = {
+      patient_group: 'postmenopausal_distant',
+      hr_gt_30_her2_neg: true,
+      no_visceral_crisis_no_cns: true,
+      not_bone_only: true,
+      prior_cdk46_or_everolimus_failed: false,
+    };
+
+    expect(
+      evaluateDrugRule(cdk46, base).find((e) => e.branch.id === 'cdk46_postmenopausal')?.status,
+    ).toBe('pending');
+    expect(
+      evaluateDrugRule(cdk46, { ...base, postmenopausal_criteria_met: false }).find(
+        (e) => e.branch.id === 'cdk46_postmenopausal',
+      )?.status,
+    ).toBe('unmatched');
+    expect(
+      evaluateDrugRule(cdk46, { ...base, postmenopausal_criteria_met: true }).find(
+        (e) => e.branch.id === 'cdk46_postmenopausal',
+      )?.status,
+    ).toBe('matched');
+  });
+
+  it('否定條件節點保留 op === "not" 與子節點狀態語意', () => {
+    const node = {
+      op: 'not' as const,
+      label_zh: '須排除活動性腦轉移',
+      item: {
+        op: 'eq' as const,
+        field: 'active_brain_metastasis',
+        value: true,
+        label_zh: '有活動性腦轉移',
+      },
+    };
+    const clear = evaluateConditionNode(node, { active_brain_metastasis: false });
+    expect(clear.op).toBe('not');
+    expect(clear.status).toBe('matched');
+    expect(clear.children[0]?.status).toBe('unmatched');
+
+    const triggered = evaluateConditionNode(node, { active_brain_metastasis: true });
+    expect(triggered.op).toBe('not');
+    expect(triggered.status).toBe('unmatched');
+    expect(triggered.children[0]?.status).toBe('matched');
+  });
+
+  it('新增之 4 項抗癌專章（9.106、9.115、9.126、9.129）皆可正確求值', () => {
+    const sg = RULEPACK.nhi_oncology.drugs.find((d) => d.id === 'sacituzumab_govitecan_9_106');
+    expect(sg).toBeDefined();
+    if (sg) {
+      const sgRes = evaluateDrugRule(sg, {
+        subtype: 'tnbc',
+        tnbc_prior_two_systemic_and_taxane: true,
+        ecog_le_1: true,
+        prior_tdxd: false,
+      });
+      expect(sgRes.find((e) => e.branch.id === 'sg_tnbc')?.status).toBe('matched');
+      expect(sgRes.find((e) => e.branch.id === 'sg_hr_pos_her2_neg')?.status).toBe('unmatched');
+
+      const sgBlocked = evaluateDrugRule(sg, {
+        subtype: 'hr_pos_her2_neg',
+        active_brain_metastasis: true,
+        hr_pos_prior_cdk46_visceral_and_two_chemo: true,
+      });
+      expect(sgBlocked.find((e) => e.branch.id === 'sg_hr_pos_her2_neg')?.status).toBe('unmatched');
+    }
+
+    const tdxd = RULEPACK.nhi_oncology.drugs.find((d) => d.id === 'trastuzumab_deruxtecan_9_115');
+    expect(tdxd).toBeDefined();
+    if (tdxd) {
+      const tdxdRes = evaluateDrugRule(tdxd, {
+        her2_group: 'her2_overexpressed',
+        prior_trastuzumab_taxane_and_relapse: true,
+        major_visceral_metastasis: true,
+        prior_tdm1_or_lapatinib: false,
+      });
+      expect(tdxdRes.find((e) => e.branch.id === 'tdxd_her2_pos_2l')?.status).toBe('matched');
+      expect(tdxdRes.find((e) => e.branch.id === 'tdxd_her2_low_hr_neg')?.status).toBe('unmatched');
+    }
+
+    const ami = RULEPACK.nhi_oncology.drugs.find((d) => d.id === 'amivantamab_9_126');
+    expect(ami).toBeDefined();
+    if (ami) {
+      expect(
+        evaluateDrugRule(ami, {
+          nsclc_advanced: true,
+          egfr_exon20_ins: true,
+          first_line_with_chemo: true,
+        })[0]?.status,
+      ).toBe('matched');
+      expect(
+        evaluateDrugRule(ami, {
+          nsclc_advanced: true,
+          egfr_exon20_ins: false,
+          first_line_with_chemo: true,
+        })[0]?.status,
+      ).toBe('unmatched');
+    }
+
+    const alp = RULEPACK.nhi_oncology.drugs.find((d) => d.id === 'alpelisib_9_129');
+    expect(alp).toBeDefined();
+    if (alp) {
+      expect(
+        evaluateDrugRule(alp, {
+          postmenopausal_post_cdk46: true,
+          hr_gt_30_her2_neg: true,
+          pik3ca_mutated: true,
+        })[0]?.status,
+      ).toBe('matched');
+      expect(
+        evaluateDrugRule(alp, {
+          postmenopausal_post_cdk46: true,
+          hr_gt_30_her2_neg: true,
+          pik3ca_mutated: false,
+        })[0]?.status,
+      ).toBe('unmatched');
+    }
   });
 });

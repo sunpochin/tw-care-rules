@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, Calculator, Info } from 'lucide-react';
+import { AlertTriangle, Calculator, ExternalLink, Info, ShieldCheck } from 'lucide-react';
 import { RULEPACK } from '../engine/rulepackLoader';
 import {
   calculateLtcBenefits,
@@ -222,7 +222,7 @@ export function LtcCalculatorTab() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
         <div className="flex items-start gap-2.5">
           <Info className="mt-0.5 h-5 w-5 shrink-0 text-stone-500" aria-hidden="true" />
           <div className="space-y-1.5 text-sm text-stone-700 leading-relaxed">
@@ -235,6 +235,60 @@ export function LtcCalculatorTab() {
             </ul>
           </div>
         </div>
+
+        {RULEPACK.local_subsidies.programs.length > 0 && (
+          <div className="grid gap-4 pt-2 md:grid-cols-2 lg:grid-cols-3">
+            {RULEPACK.local_subsidies.programs.map((prog) => (
+              <article
+                key={prog.id}
+                className="flex flex-col justify-between rounded-xl border border-stone-200 bg-stone-50/70 p-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-full bg-teal-700 px-2.5 py-0.5 text-xs font-bold text-white">
+                      {prog.county_zh}
+                    </span>
+                    {prog.verification_status === 'verified_official' && (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-900">
+                        <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                        官方簡章已驗證
+                      </span>
+                    )}
+                  </div>
+
+                  <h4 className="text-sm font-bold text-stone-900 leading-snug">
+                    {prog.program_name_zh}
+                  </h4>
+                  <p className="text-xs leading-relaxed text-stone-700">{prog.summary_zh}</p>
+
+                  <div className="rounded-lg border border-teal-200 bg-teal-50/60 p-2.5 text-xs text-teal-950 leading-relaxed">
+                    <p className="font-semibold">補助重點</p>
+                    <p className="mt-0.5">{prog.benefit_summary_zh}</p>
+                  </div>
+
+                  <ul className="list-disc pl-4 space-y-1 text-xs text-stone-700">
+                    {prog.eligibility_points_zh.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-3 space-y-1">
+                  <a
+                    href={prog.official_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800 underline hover:text-teal-950"
+                  >
+                    前往{prog.county_zh}官方公告頁面
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                  <CitationDrawer citations={prog.citations} label="查看官方簡章原文" />
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

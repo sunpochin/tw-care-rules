@@ -55,7 +55,7 @@ export function CitationDrawer({ citations, label = '查看官方原文引句與
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-teal-800 underline hover:text-teal-950"
                   >
-                    全國法規資料庫
+                    {anchor.url.includes('law.moj.gov.tw') ? '全國法規資料庫' : '官方來源頁面'}
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </a>
                 </div>
