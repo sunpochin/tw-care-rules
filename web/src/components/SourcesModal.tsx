@@ -53,7 +53,7 @@ export function SourcesModal({ open, onClose }: SourcesModalProps) {
       const active = document.activeElement;
       const insideDialog = active instanceof Node && dialogRef.current.contains(active);
       if (event.shiftKey) {
-        if (!insideDialog || active === first) {
+        if (!insideDialog || active === first || active === dialogRef.current) {
           event.preventDefault();
           last.focus();
         }

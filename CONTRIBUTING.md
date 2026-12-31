@@ -40,6 +40,67 @@
     --amended-date "<公告或修正日期>" \
     --page-url "<官方公開頁面 URL>")
   ```
+
+### 非內建官方來源還原指令（5 份 PDF）
+
+執行 `uv run tw-care-rules fetch` 後、執行 `verify --strict-pdf` 前，請先下載並逐筆還原以下 5 份非內建官方 PDF：
+
+```sh
+# 1. 臺北市 116 年假牙補助（官方公告頁：https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1）
+(cd pipeline && uv run tw-care-rules import-local-pdf \
+  --file <taipei_denture_116.pdf 絕對路徑> \
+  --source-id taipei_denture_116 \
+  --pcode LOCAL_TPE_DENTURE \
+  --law-title "臺北市政府社會局辦理中低收入老人補助裝置假牙及維修實施計畫" \
+  --attachment-title "臺北市政府社會局辦理中低收入老人補助裝置假牙及維修實施計畫-116年.pdf" \
+  --amended-date "民國 115 年 12 月 16 日" \
+  --page-url "https://dosw.gov.taipei/cp.aspx?n=504ccd746b074dae&s=33103352076FE4A1" \
+  --overwrite)
+
+# 2. 桃園市 115 年修訂假牙補助（官方公告頁：https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803）
+(cd pipeline && uv run tw-care-rules import-local-pdf \
+  --file <taoyuan_denture_115.pdf 絕對路徑> \
+  --source-id taoyuan_denture_115 \
+  --pcode LOCAL_TYN_DENTURE \
+  --law-title "桃園市辦理中低收入老人裝置假牙補助實施計畫" \
+  --attachment-title "1-桃園市辦理中低收入老人裝置假牙補助實施計畫-115修正.pdf" \
+  --amended-date "民國 115 年 10 月 16 日" \
+  --page-url "https://sab.tycg.gov.tw/News_Content.aspx?n=7374&sms=11907&s=684803" \
+  --overwrite)
+
+# 3. 臺南市 115 年度假牙補助（官方公告頁：https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300）
+(cd pipeline && uv run tw-care-rules import-local-pdf \
+  --file <tainan_denture_115.pdf 絕對路徑> \
+  --source-id tainan_denture_115 \
+  --pcode LOCAL_TNN_DENTURE \
+  --law-title "臺南市 115 年度中低收入老人補助裝置假牙實施計畫" \
+  --attachment-title "臺南市115年度中低收入老人補助裝置假牙實施計畫.pdf" \
+  --amended-date "民國 115 年度" \
+  --page-url "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300" \
+  --overwrite)
+
+# 4. 健保署第 9.72 節 CDK4/6 抑制劑修訂對照表（115/12/1 生效）
+(cd pipeline && uv run tw-care-rules import-local-pdf \
+  --file <nhi_9_72_1151201.pdf 絕對路徑> \
+  --source-id nhi_9_72_1151201 \
+  --pcode NHI_9_72_1151201 \
+  --law-title "全民健康保險藥品給付規定第 9.72 節修訂對照表" \
+  --attachment-title "藥品給付規定修訂對照表-第9.72節CDK4/6抑制劑(115年12月1日生效).pdf" \
+  --amended-date "民國 115 年 12 月 01 日" \
+  --page-url "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf" \
+  --overwrite)
+
+# 5. 健保署第 9.129 節 Alpelisib 修訂對照表（115/6/1 生效）
+(cd pipeline && uv run tw-care-rules import-local-pdf \
+  --file <nhi_9_129_1150601.pdf 絕對路徑> \
+  --source-id nhi_9_129_1150601 \
+  --pcode NHI_9_129_1150601 \
+  --law-title "全民健康保險藥品給付規定第 9.129 節修訂對照表" \
+  --attachment-title "藥品給付規定修訂對照表-第9.129節Alpelisib(115年6月1日生效).pdf" \
+  --amended-date "民國 115 年 06 月 01 日" \
+  --page-url "https://www.nhi.gov.tw/ch/dl-98965-4a58782b1fdd4aec84dd94f00dce8458-1.pdf" \
+  --overwrite)
+```
 - **法規異動與引句勘誤**：回報條文修正日期變動、錯別字、計算邏輯或無障礙／排版改善建議。
 - **邊界測試與文件**：補充 `pipeline/tests/`、`web/src/engine/__tests__/` 單元測試或白話說明。
 

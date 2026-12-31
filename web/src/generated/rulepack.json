@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-31T18:13:46Z",
+  "generated_at_utc": "2026-12-31T18:56:48Z",
   "disclaimer_zh": "本工具僅協助民眾閱讀政府公開法規與整理就醫／申請提問清單，不構成醫療診斷、用藥建議或補助核定保證。實際健保給付與補助金額，請以主治醫師評估、中央健康保險署及各縣市主管機關最新核定為準。",
   "sources": [
     {
@@ -119,13 +119,39 @@
       "sha256": "91732677c415896075251304da65aef5f69ec283d0d366931c7a86dcc78aac15",
       "page_count": 4,
       "fetched_at_utc": "2026-12-31T18:12:25Z"
+    },
+    {
+      "id": "nhi_9_72_1151201",
+      "pcode": "NHI_9_72_1151201",
+      "law_title": "全民健康保險藥品給付規定第 9.72 節修訂對照表",
+      "attachment_title": "藥品給付規定修訂對照表-第9.72節CDK4/6抑制劑(115年12月1日生效).pdf",
+      "amended_date_roc": "民國 115 年 12 月 01 日",
+      "page_url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf",
+      "download_url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf",
+      "local_filename": "nhi_9_72_1151201.pdf",
+      "sha256": "b2a1e171232cb055e12d7e10870237e0dfcb894e041c3d9a57e9fdf82898f2d3",
+      "page_count": 5,
+      "fetched_at_utc": "2026-12-31T18:55:47Z"
+    },
+    {
+      "id": "nhi_9_129_1150601",
+      "pcode": "NHI_9_129_1150601",
+      "law_title": "全民健康保險藥品給付規定第 9.129 節修訂對照表",
+      "attachment_title": "藥品給付規定修訂對照表-第9.129節Alpelisib(115年6月1日生效).pdf",
+      "amended_date_roc": "民國 115 年 06 月 01 日",
+      "page_url": "https://www.nhi.gov.tw/ch/dl-98965-4a58782b1fdd4aec84dd94f00dce8458-1.pdf",
+      "download_url": "https://www.nhi.gov.tw/ch/dl-98965-4a58782b1fdd4aec84dd94f00dce8458-1.pdf",
+      "local_filename": "nhi_9_129_1150601.pdf",
+      "sha256": "1be9d3ca65934f98a603b7a973e637e68d166f5b5fe71d355ea94c59861841b2",
+      "page_count": 2,
+      "fetched_at_utc": "2026-12-31T18:55:47Z"
     }
   ],
   "verification": {
     "strict_pdf_verified": true,
-    "total_citations": 110,
-    "verified_source_count": 9,
-    "verified_at_utc": "2026-12-31T18:13:46Z"
+    "total_citations": 118,
+    "verified_source_count": 11,
+    "verified_at_utc": "2026-12-31T18:56:48Z"
   },
   "ltc": {
     "schema_version": "1.0",
@@ -492,7 +518,7 @@
         "summary_zh": "由臺北市政府社會局辦理，補助列冊經濟弱勢及收容安置長者裝置活動假牙、固定式假牙與活動假牙維修；須先經篩檢核定後始可製作（未依程序辦理者僅核實補助最高額度 80%）。",
         "eligibility_points_zh": [
           "年滿 55 歲以上列冊臺北市低收入戶或中低收入戶。",
-          "年滿 65 歲以上經臺北市公費收容安置、領有中低收入老人生活津貼、中低收入收容安置補助、身心障礙者生活補助費，或補助日間照顧／住宿式照顧費用達 50% 以上。",
+          "年滿 65 歲以上經臺北市公費收容安置、領有中低收入老人生活津貼、中低收入收容安置補助、身心障礙者生活補助費，或補助身心障礙者日間照顧／住宿式照顧費用達 50% 以上。",
           "同一牙位 5 年內（以裝置完成日起算）不得重複申請。"
         ],
         "benefit_summary_zh": "上下顎全口活動假牙最高 6 萬元；另補助單顎、部分活動假牙、固定式假牙（金屬冠／金屬瓷冠／釘柱）及每年最高 6,600 元活動假牙維修費。每人每年最高補助 10 萬元。",
@@ -536,7 +562,7 @@
         "summary_zh": "由桃園市政府社會局辦理，補助設籍本市經濟弱勢長者裝置活動假牙、固定式假牙與假牙維修；須先至合約醫療院所口腔檢查並取得核定函後 3 個月內完成裝置。",
         "eligibility_points_zh": [
           "設籍桃園市年滿 65 歲以上，或年滿 55 歲以上原住民，經醫師評估缺牙影響咀嚼功能。",
-          "具列冊低收入戶／中低收入戶、領有中低收入老人生活津貼、各級政府全額補助收容安置、領有身心障礙者生活補助費，或日間照顧／住宿式照顧費用補助達 50% 以上。",
+          "具列冊低收入戶／中低收入戶、領有中低收入老人生活津貼、各級政府全額補助收容安置、領有身心障礙者生活補助費，或身心障礙者日間照顧／住宿式照顧費用補助達 50% 以上。",
           "同一顎缺牙已取得補助者，須滿 5 年以上經評估有必要始得再申請（假牙維修費不在此限）。"
         ],
         "benefit_summary_zh": "上下顎全口活動假牙最高 44,000 元；單顎全口最高 22,000 元；上、下顎部分活動假牙最高 34,000 元；固定式假牙每顆 4,400 元（至多 10 顆，最高 44,000 元）；活動假牙維修費每年最高 6,600 元。",
@@ -583,7 +609,7 @@
           "具列冊低收入戶／中低收入戶、領有中低收入老人生活津貼、身心障礙者生活補助費、全額補助收容安置，或身心障礙者日間照顧／住宿式照顧費用補助達 50% 以上。",
           "同一顎已取得相同補助項目者，須滿 5 年以上經評估有必要始得再申請（假牙維修補助不在此限）。"
         ],
-        "benefit_summary_zh": "上下顎全口活動假牙最高 44,000 元；單顎全口最高 22,000 元；單顎全口併部分活動假牙最高 39,000 元；上、下顎部分活動假牙最高 33,000 元；活動假牙維修費每年最高 6,600 元。",
+        "benefit_summary_zh": "上下顎全口活動假牙最高 44,000 元；單顎全口最高 22,000 元；單顎全口併部分活動假牙最高 39,000 元；上、下顎部分活動假牙最高 33,000 元；活動假牙維修費最高 6,600 元。",
         "official_url": "https://sab.tainan.gov.tw/News_Content.aspx?n=21370&s=4378300",
         "citations": [
           {
@@ -1951,8 +1977,8 @@
         "cancer_types_zh": [
           "乳癌"
         ],
-        "summary_plain_zh": "用於荷爾蒙受體強陽性（ER 或 PR > 30%）且 HER-2 陰性之晚期／轉移性乳癌；涵蓋停經後遠端轉移、停經前／正在停經及男性乳癌（併用芳香環轉化酶抑制劑與 GnRH analogue），以及 115 年起新增 palbociclib 併用 fulvestrant 用於曾接受內分泌療法之族群。",
-        "latest_effective_note_zh": "條文最近修訂註記至 115/1/1（新增 palbociclib 併用 fulvestrant 情境）。",
+        "summary_plain_zh": "用於荷爾蒙受體陽性且 HER-2 陰性乳癌：依 115/12/1 生效之修訂對照表，遠端轉移乳癌（9.72.1 停經後、9.72.2 停經前／正在停經及男性）門檻放寬為 ER 或 PR ≧ 1% 並取消遠端轉移 24 個月終生上限；9.72.3 併用 fulvestrant 擴增至 ribociclib 或 palbociclib（門檻維持 ER 或 PR > 30%）；9.72.4 新增 ribociclib 併用芳香環轉化酶抑制劑作為高復發風險早期乳癌成年病人輔助療法（終生上限 36 個月）。",
+        "latest_effective_note_zh": "已對照健保署 115/12/1 生效修訂對照表（ER 或 PR ≧ 1%、fulvestrant 併用擴至 ribociclib、新增早期乳癌輔助療法）。",
         "questions": [
           {
             "id": "patient_group",
@@ -1962,50 +1988,68 @@
             "options": [
               {
                 "value": "postmenopausal_distant",
-                "label_zh": "停經後婦女遠端轉移乳癌"
+                "label_zh": "停經後婦女遠端轉移乳癌（9.72.1）"
               },
               {
                 "value": "premenopausal_or_male",
-                "label_zh": "停經前／正在停經婦女或男性遠端轉移乳癌"
+                "label_zh": "停經前／正在停經婦女或男性遠端轉移乳癌（9.72.2）"
               },
               {
                 "value": "post_endocrine_palbo_fulv",
-                "label_zh": "曾接受內分泌療法之局部晚期或轉移性乳癌（palbociclib＋fulvestrant）"
+                "label_zh": "曾接受內分泌療法之局部晚期或轉移性乳癌，併用 fulvestrant（9.72.3，ribociclib 或 palbociclib）"
+              },
+              {
+                "value": "early_high_risk_ribociclib",
+                "label_zh": "高復發風險早期乳癌成年病人輔助療法（9.72.4，限 ribociclib 併用芳香環轉化酶抑制劑）"
               }
             ]
           },
           {
+            "id": "hr_ge_1_her2_neg",
+            "prompt_zh": "（遠端轉移 9.72.1／9.72.2）病理報告是否同時為「ER 或 PR ≧ 1%」且「HER-2 陰性」？",
+            "help_zh": "依 115/12/1 修訂對照表，遠端轉移乳癌門檻已由 > 30% 放寬為 ≧ 1%。",
+            "input_type": "boolean",
+            "options": []
+          },
+          {
             "id": "hr_gt_30_her2_neg",
-            "prompt_zh": "病理報告是否同時為「ER 或 PR > 30%」且「HER-2 陰性」？",
-            "help_zh": null,
+            "prompt_zh": "（併用 fulvestrant 9.72.3／早期乳癌 9.72.4）病理報告是否同時為「ER 或 PR > 30%」且「HER-2 陰性」？",
+            "help_zh": "9.72.3 與 9.72.4 仍維持 ER 或 PR > 30% 門檻。",
             "input_type": "boolean",
             "options": []
           },
           {
             "id": "no_visceral_crisis_no_cns",
-            "prompt_zh": "是否「未出現器官轉移危急症狀（visceral crisis）」且「無中樞神經系統（CNS）轉移」？",
+            "prompt_zh": "（遠端轉移／併用 fulvestrant）是否「未出現器官轉移危急症狀（visceral crisis）」且「無中樞神經系統（CNS）轉移」？",
             "help_zh": null,
             "input_type": "boolean",
             "options": []
           },
           {
             "id": "not_bone_only",
-            "prompt_zh": "骨轉移是否「不是」唯一轉移部位？",
+            "prompt_zh": "（遠端轉移／併用 fulvestrant）骨轉移是否「不是」唯一轉移部位？",
             "help_zh": "條文要求：骨轉移不可為唯一轉移部位。",
             "input_type": "boolean",
             "options": []
           },
           {
-            "id": "prior_cdk46_or_everolimus_failed",
-            "prompt_zh": "先前是否曾在晚期使用 ribociclib/palbociclib 無效、早期使用 abemaciclib 無效，或使用 everolimus 無效？",
+            "id": "postmenopausal_criteria_met",
+            "prompt_zh": "（停經後 9.72.1）是否「目前未接受卵巢功能抑制治療（含 GnRH analogue）」，且符合「滿 55 歲、曾雙側卵巢切除、或 FSH/estradiol 達停經後數值」任一項？",
+            "help_zh": "此條件僅適用於「停經後婦女遠端轉移乳癌（9.72.1）」分支；其餘分支可略過。",
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "early_high_risk_criteria_and_prereqs",
+            "prompt_zh": "（早期乳癌 9.72.4）是否符合高復發風險條件之一（pALN ≥ 4、pALN 1–3 併腫瘤 > 2 cm／T4／第 3 級分化，或腋下淋巴結無轉移併腫瘤 > 5 cm／T4），且已完成標準化學及放射輔助治療、術前內分泌治療 ≦ 12 週並於手術切除後 16 個月內開始用藥？",
             "help_zh": null,
             "input_type": "boolean",
             "options": []
           },
           {
-            "id": "postmenopausal_criteria_met",
-            "prompt_zh": "是否「目前未接受卵巢功能抑制治療（含 GnRH analogue）」，且符合「滿 55 歲、曾雙側卵巢切除、或 FSH/estradiol 達停經後數值」任一項？",
-            "help_zh": "此條件僅適用於「停經後婦女遠端轉移乳癌（9.72.1）」分支；其餘分支可略過或依實際狀況勾選。",
+            "id": "prior_cdk46_or_everolimus_failed",
+            "prompt_zh": "先前是否曾在早期乳癌使用 ribociclib 或 abemaciclib 無效，或於晚期乳癌使用 ribociclib 或 palbociclib 無效？",
+            "help_zh": "依 9.72.6.(5)，符合上述無效紀錄者不得再申請其他 CDK4/6 抑制劑。",
             "input_type": "boolean",
             "options": []
           }
@@ -2013,10 +2057,10 @@
         "eligibility_branches": [
           {
             "id": "cdk46_postmenopausal",
-            "title_zh": "停經後婦女遠端轉移乳癌",
-            "plain_explanation_zh": "適用停經後婦女發生遠端轉移之全身性藥物治療；病患目前須未接受卵巢功能抑制治療（含 GnRH analogue 等），並滿足年齡滿 55 歲、曾雙側卵巢切除、或 FSH/estradiol 在停經後範圍內其中一項。",
+            "title_zh": "停經後婦女遠端轉移乳癌（9.72.1）",
+            "plain_explanation_zh": "適用停經後婦女發生遠端轉移之全身性藥物治療；115/12/1 起荷爾蒙接受體門檻放寬為 ER 或 PR ≧ 1%，且須未接受卵巢功能抑制治療並符合滿 55 歲／曾雙側卵巢切除／FSH 及 estradiol 停經後範圍其中一項。",
             "prior_auth_required": true,
-            "prior_auth_note_zh": "經事前審查核准後使用，每 24 週須檢附療效評估資料再次申請；疾病惡化須停用。",
+            "prior_auth_note_zh": "經事前審查核准後使用（ribociclib 事審代碼 C50R1；palbociclib 無須填寫），每 24 週須檢附療效評估資料再次申請；疾病惡化須停用且後續不得再申請本類藥品。",
             "condition": {
               "op": "all",
               "items": [
@@ -2028,9 +2072,9 @@
                 },
                 {
                   "op": "eq",
-                  "field": "hr_gt_30_her2_neg",
+                  "field": "hr_ge_1_her2_neg",
                   "value": true,
-                  "label_zh": "ER 或 PR > 30% 且 HER-2 陰性"
+                  "label_zh": "ER 或 PR ≧ 1% 且 HER-2 陰性（115/12/1 修訂）"
                 },
                 {
                   "op": "eq",
@@ -2045,69 +2089,69 @@
                   "label_zh": "骨轉移非唯一轉移部位"
                 },
                 {
+                  "op": "eq",
+                  "field": "postmenopausal_criteria_met",
+                  "value": true,
+                  "label_zh": "目前未接受卵巢功能抑制治療，且滿 55 歲／曾雙側卵巢切除／FSH 及 estradiol 達停經後範圍"
+                },
+                {
                   "op": "not",
                   "item": {
                     "op": "eq",
                     "field": "prior_cdk46_or_everolimus_failed",
                     "value": true,
-                    "label_zh": "先前使用 abemaciclib / ribociclib / palbociclib / everolimus 無效"
+                    "label_zh": "先前早期使用 ribociclib/abemaciclib 或晚期使用 ribociclib/palbociclib 無效"
                   },
-                  "label_zh": "無先前失敗限制"
-                },
-                {
-                  "op": "eq",
-                  "field": "postmenopausal_criteria_met",
-                  "value": true,
-                  "label_zh": "目前未接受卵巢功能抑制治療，且滿 55 歲／曾雙側卵巢切除／FSH 及 estradiol 達停經後範圍"
+                  "label_zh": "無先前 CDK4/6 抑制劑無效紀錄"
                 }
               ],
               "label_zh": "須同時符合以下條件"
             },
             "key_limits_zh": [
-              "ribociclib 每日最多處方 3 粒；palbociclib 每日最多處方 1 粒。",
-              "ribociclib 與 palbociclib 僅得擇一使用（耐受不良才可轉換），合併計算終生給付上限 24 個月。"
+              "遠端轉移乳癌：ribociclib 每日最多處方 3 粒；palbociclib 每日最多處方 1 粒。",
+              "ribociclib 與 palbociclib 僅得擇一使用，唯有在耐受不良時方可轉換使用（115/12/1 修訂後條文已不再記載遠端轉移 24 個月終生上限）。"
             ],
             "doctor_questions_zh": [
-              "我的 ER/PR 百分比是否大於 30%？骨轉移以外是否還有其他轉移部位？",
+              "我的 ER/PR 數值是否達到 115/12/1 新版 ≧ 1% 門檻？骨轉移以外是否還有其他轉移部位？",
               "我是否符合條文認定的停經後條件（滿 55 歲、雙側卵巢切除或荷爾蒙數值）？"
             ],
             "citations": [
               {
-                "source_id": "l0060035_annex6",
+                "source_id": "nhi_9_72_1151201",
                 "article_or_section": "9.72.1",
-                "page_number": 74,
+                "page_number": 1,
                 "verbatim_quote": "1.用於停經後乳癌婦女發生遠端轉移後之全身性藥物治療，須完全符合以下條件",
-                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+                "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
               },
               {
-                "source_id": "l0060035_annex6",
-                "article_or_section": "9.72.5.(3)",
-                "page_number": 75,
-                "verbatim_quote": "ribociclib 與 palbociclib 僅得擇一使用，唯有在耐受不良時方可轉換使用，使用總療程合併計算，以每人終生給付24個月為上限",
-                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+                "source_id": "nhi_9_72_1151201",
+                "article_or_section": "9.72.1.(1)",
+                "page_number": 1,
+                "verbatim_quote": "(1)荷爾蒙接受體為：ER或PR≧1%。",
+                "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
               },
               {
-                "source_id": "l0060035_annex6",
+                "source_id": "nhi_9_72_1151201",
                 "article_or_section": "9.72.1.(5)",
-                "page_number": 74,
-                "verbatim_quote": "病患目前未接受卵巢功能抑制治療 (包含 GnRH analogue 等) 且滿足下列條件之一",
-                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+                "page_number": 1,
+                "verbatim_quote": "病人目前未接受卵巢功能抑制治療(包含GnRH analogue等)且滿足下列條件之一",
+                "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
               },
               {
-                "source_id": "l0060035_annex6",
-                "article_or_section": "9.72.1.(5)Ⅱ–Ⅲ",
-                "page_number": 75,
-                "verbatim_quote": "曾接受雙側卵巢切除術。 Ⅲ.FSH 及 estradiol 血液檢測值在停經後數值範圍內。",
-                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+                "source_id": "nhi_9_72_1151201",
+                "article_or_section": "9.72.6.(3)",
+                "page_number": 3,
+                "verbatim_quote": "於遠端轉移乳癌病人，ribociclib與palbociclib僅得擇一使用，唯有在耐受不良時方可轉換使用。",
+                "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
               }
             ]
           },
           {
-            "id": "cdk46_premenopausal_male",
-            "title_zh": "停經前／正在停經婦女及男性遠端轉移乳癌",
-            "plain_explanation_zh": "須與芳香環轉化酶抑制劑及 GnRH analogue 併用，並滿足 ER 或 PR > 30%、HER-2 陰性、無器官轉移危急症狀與無 CNS 轉移、且骨轉移不可為唯一轉移部位。",
+            "id": "cdk46_premenopausal_or_male",
+            "title_zh": "停經前／正在停經婦女或男性遠端轉移乳癌（9.72.2）",
+            "plain_explanation_zh": "用於停經前／正在停經乳癌婦女及男性乳癌發生遠端轉移後之全身性藥物治療，須與芳香環轉化酶抑制劑及 GnRH analogue 併用；115/12/1 起門檻放寬為 ER 或 PR ≧ 1%。",
             "prior_auth_required": true,
-            "prior_auth_note_zh": "經事前審查核准後使用，每 24 週須檢附療效評估資料再次申請。",
+            "prior_auth_note_zh": "經事前審查核准後使用（ribociclib 事審代碼 C50R1；palbociclib 無須填寫），每 24 週須檢附療效評估資料再次申請；疾病惡化須停用。",
             "condition": {
               "op": "all",
               "items": [
@@ -2119,9 +2163,9 @@
                 },
                 {
                   "op": "eq",
-                  "field": "hr_gt_30_her2_neg",
+                  "field": "hr_ge_1_her2_neg",
                   "value": true,
-                  "label_zh": "ER 或 PR > 30% 且 HER-2 陰性"
+                  "label_zh": "ER 或 PR ≧ 1% 且 HER-2 陰性（115/12/1 修訂）"
                 },
                 {
                   "op": "eq",
@@ -2141,36 +2185,43 @@
                     "op": "eq",
                     "field": "prior_cdk46_or_everolimus_failed",
                     "value": true,
-                    "label_zh": "先前使用 abemaciclib / ribociclib / palbociclib / everolimus 無效"
+                    "label_zh": "先前早期使用 ribociclib/abemaciclib 或晚期使用 ribociclib/palbociclib 無效"
                   },
-                  "label_zh": "無先前失敗限制"
+                  "label_zh": "無先前 CDK4/6 抑制劑無效紀錄"
                 }
               ],
               "label_zh": "須同時符合以下條件"
             },
             "key_limits_zh": [
               "須與芳香環轉化酶抑制劑及 GnRH analogue 併用。",
-              "ribociclib 與 palbociclib 終生合併給付上限 24 個月。"
+              "ribociclib 與 palbociclib 僅得擇一使用，唯有在耐受不良時方可轉換使用（115/12/1 修訂後條文已不再記載遠端轉移 24 個月終生上限）。"
             ],
             "doctor_questions_zh": [
               "併用芳香環轉化酶抑制劑與 GnRH analogue 的時程與副作用追蹤方式為何？"
             ],
             "citations": [
               {
-                "source_id": "l0060035_annex6",
+                "source_id": "nhi_9_72_1151201",
                 "article_or_section": "9.72.2",
-                "page_number": 75,
-                "verbatim_quote": "2.用於停經前/正在停經乳癌婦女及男性乳癌發生遠端轉移後之全身性藥物治療，須與芳香環轉化酶抑制劑及 GnRH analogue 併用",
-                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+                "page_number": 1,
+                "verbatim_quote": "2.用於停經前/正在停經乳癌婦女及男性乳癌發生遠端轉移後之全身性藥物治療，須與芳香環轉化酶抑制劑及GnRH analogue併用。",
+                "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
+              },
+              {
+                "source_id": "nhi_9_72_1151201",
+                "article_or_section": "9.72.2.(1)",
+                "page_number": 1,
+                "verbatim_quote": "(1)荷爾蒙接受體為：ER或PR≧1%。",
+                "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
               }
             ]
           },
           {
             "id": "cdk46_palbo_fulvestrant",
-            "title_zh": "palbociclib 併用 fulvestrant（115/1/1 新增）",
-            "plain_explanation_zh": "限 palbociclib 與 fulvestrant 併用於曾接受過內分泌療法之局部晚期或轉移性乳癌病人，同樣須符合 ER/PR > 30%、HER-2 陰性、無 visceral crisis 與 CNS 轉移、且骨轉移不可為唯一部位。",
+            "title_zh": "與 fulvestrant 併用（ribociclib 或 palbociclib，9.72.3）",
+            "plain_explanation_zh": "115/12/1 起擴增為 ribociclib 或 palbociclib 皆可與 fulvestrant 併用於曾接受過內分泌療法之局部晚期或轉移性乳癌病人，仍須符合 ER 或 PR > 30%、HER-2 陰性、無 visceral crisis 與 CNS 轉移、且骨轉移不可為唯一部位。",
             "prior_auth_required": true,
-            "prior_auth_note_zh": "經事前審查核准後使用，每 24 週須檢附療效評估資料再次申請；疾病惡化不得再申請本類藥品。",
+            "prior_auth_note_zh": "經事前審查核准後使用（ribociclib 事審代碼 C50R2；palbociclib 無須填寫），每 24 週須檢附療效評估資料再次申請；疾病惡化不得再申請本類藥品。",
             "condition": {
               "op": "all",
               "items": [
@@ -2204,45 +2255,131 @@
                     "op": "eq",
                     "field": "prior_cdk46_or_everolimus_failed",
                     "value": true,
-                    "label_zh": "先前使用 abemaciclib / ribociclib / palbociclib / everolimus 無效"
+                    "label_zh": "先前早期使用 ribociclib/abemaciclib 或晚期使用 ribociclib/palbociclib 無效"
                   },
-                  "label_zh": "無先前失敗限制"
+                  "label_zh": "無先前 CDK4/6 抑制劑無效紀錄"
                 }
               ],
               "label_zh": "須同時符合以下條件"
             },
             "key_limits_zh": [
-              "此情境限使用 palbociclib 併用 fulvestrant（每日最多處方 1 粒）。",
-              "先前於早期使用 abemaciclib 無效、或晚期使用本類藥品／everolimus 無效者不得再申請。"
+              "115/12/1 起適用 ribociclib（每日最多 3 粒）或 palbociclib（每日最多 1 粒）併用 fulvestrant，荷爾蒙受體門檻維持 ER 或 PR > 30%。",
+              "先前於早期乳癌使用 ribociclib/abemaciclib 無效、或晚期使用 ribociclib/palbociclib 無效者，不得再申請其他 CDK4/6 抑制劑。"
             ],
             "doctor_questions_zh": [
-              "我先前接受過的內分泌療法紀錄是否足夠作為申請 palbociclib＋fulvestrant 的佐證？"
+              "我先前接受過的內分泌療法紀錄是否足夠作為申請併用 fulvestrant 的佐證？"
             ],
             "citations": [
               {
-                "source_id": "l0060035_annex6",
+                "source_id": "nhi_9_72_1151201",
                 "article_or_section": "9.72.3",
-                "page_number": 75,
-                "verbatim_quote": "3.限 palbociclib 與 fulvestrant 併用於治療曾接受過內分泌療法之局部晚期或轉移性乳癌病人",
-                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+                "page_number": 2,
+                "verbatim_quote": "3.與fulvestrant併用於治療曾接受過內分泌療法之局部晚期或轉移性乳癌病人",
+                "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
               },
               {
-                "source_id": "l0060035_annex6",
-                "article_or_section": "9.72.5.(4)",
-                "page_number": 75,
-                "verbatim_quote": "若先前於早期乳癌使用 abemaciclib 無效後，或於晚期乳癌使用 ribociclib、palbociclib 無效後，不得再申請 ribociclib、palbociclib",
-                "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+                "source_id": "nhi_9_72_1151201",
+                "article_or_section": "9.72.3.(1)",
+                "page_number": 2,
+                "verbatim_quote": "(1)荷爾蒙接受體為：ER或PR>30%。",
+                "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
+              },
+              {
+                "source_id": "nhi_9_72_1151201",
+                "article_or_section": "9.72.6.(5)",
+                "page_number": 3,
+                "verbatim_quote": "若先前於早期乳癌使用ribociclib或abemaciclib無效後，或於晚期乳癌使用ribociclib或palbociclib無效後，不得再申請其他CDK4/6抑制劑。",
+                "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
+              }
+            ]
+          },
+          {
+            "id": "cdk46_early_high_risk_ribociclib",
+            "title_zh": "高復發風險早期乳癌輔助療法（限 ribociclib，9.72.4）",
+            "plain_explanation_zh": "115/12/1 新增給付 ribociclib 併用芳香環轉化酶抑制劑，作為 ER 或 PR > 30%、HER-2 陰性且具高復發風險之早期乳癌成年病人輔助療法（palbociclib 無此適應症）。",
+            "prior_auth_required": true,
+            "prior_auth_note_zh": "經事前審查核准後使用（ribociclib 事審代碼 C50P1），每 24 週須檢附療效評估資料再次申請；使用中若疾病惡化須停止使用且不得再使用其他 CDK4/6 抑制劑。",
+            "condition": {
+              "op": "all",
+              "items": [
+                {
+                  "op": "eq",
+                  "field": "patient_group",
+                  "value": "early_high_risk_ribociclib",
+                  "label_zh": "高復發風險早期乳癌成年病人（限 ribociclib）"
+                },
+                {
+                  "op": "eq",
+                  "field": "hr_gt_30_her2_neg",
+                  "value": true,
+                  "label_zh": "ER 或 PR > 30% 且 HER-2 陰性"
+                },
+                {
+                  "op": "eq",
+                  "field": "early_high_risk_criteria_and_prereqs",
+                  "value": true,
+                  "label_zh": "符合高復發風險條件之一，且已完成標準化放療、術前內分泌治療 ≦ 12 週並於術後 16 個月內用藥"
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "eq",
+                    "field": "prior_cdk46_or_everolimus_failed",
+                    "value": true,
+                    "label_zh": "先前早期使用 ribociclib/abemaciclib 或晚期使用 ribociclib/palbociclib 無效"
+                  },
+                  "label_zh": "無先前 CDK4/6 抑制劑無效紀錄"
+                }
+              ],
+              "label_zh": "須同時符合以下條件"
+            },
+            "key_limits_zh": [
+              "早期乳癌病人每日最多處方 ribociclib 2 粒，每人終生給付 36 個月為上限。",
+              "與 abemaciclib 僅得擇一使用（耐受不良才可轉換，且須符合高復發風險條件，總療程合併計算以 36 個月為上限）。"
+            ],
+            "doctor_questions_zh": [
+              "我的淋巴結數目、腫瘤大小與分化級數是否符合 9.72.4 高復發風險條件之一？",
+              "從手術切除起算是否在 16 個月內，且先前的輔助內分泌治療未超過 12 週？"
+            ],
+            "citations": [
+              {
+                "source_id": "nhi_9_72_1151201",
+                "article_or_section": "9.72.4",
+                "page_number": 2,
+                "verbatim_quote": "4.限ribociclib併用芳香環轉化酶抑制劑，作為荷爾蒙受體(HR)陽性(ER或PR>30%)、第二型人類表皮生長因子受體(HER2)陰性，高復發風險之早期乳癌成年病人的輔助療法。",
+                "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
+              },
+              {
+                "source_id": "nhi_9_72_1151201",
+                "article_or_section": "9.72.4.(3)",
+                "page_number": 2,
+                "verbatim_quote": "使用前，僅能接受最多12週的內分泌治療，且應於手術切除後16個月內接受本品治療。",
+                "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
+              },
+              {
+                "source_id": "nhi_9_72_1151201",
+                "article_or_section": "9.72.6.(4)",
+                "page_number": 3,
+                "verbatim_quote": "於早期乳癌病人，ribociclib依仿單記載，以每人終生給付36個月為上限",
+                "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
               }
             ]
           }
         ],
         "general_doctor_questions_zh": [
-          "ribociclib 與 palbociclib 僅能擇一使用且合併上限 24 個月，依我的共病與抽血數值較適合哪一種？"
+          "依我的乳癌分型、共病與抽血數值，較適合選擇 ribociclib 或 palbociclib（或早期乳癌改評估 abemaciclib）？"
         ],
         "citations": [
           {
+            "source_id": "nhi_9_72_1151201",
+            "article_or_section": "9.72 標題（115/12/1 修訂）",
+            "page_number": 1,
+            "verbatim_quote": "9.72.CDK4/6抑制劑（如ribociclib；palbociclib）",
+            "url": "https://www.nhi.gov.tw/ch/dl-104108-0d9c7d9a66224a27951e2b50a377e2f8-1.pdf"
+          },
+          {
             "source_id": "l0060035_annex6",
-            "article_or_section": "9.72 標題",
+            "article_or_section": "9.72 標題（附件六原版）",
             "page_number": 74,
             "verbatim_quote": "9.72. CDK4/6抑制劑 (如 ribociclib；palbociclib)",
             "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
@@ -2459,6 +2596,13 @@
         "latest_effective_note_zh": "條文最近修訂註記至 114/10/1（新增 HR 陽性、HER2 陰性乳癌情境）。",
         "questions": [
           {
+            "id": "is_adult",
+            "prompt_zh": "是否為成人病人？",
+            "help_zh": "9.106.1 與 9.106.2 均限用於成人病人。",
+            "input_type": "boolean",
+            "options": []
+          },
+          {
             "id": "subtype",
             "prompt_zh": "乳癌分型屬於哪一類？",
             "help_zh": null,
@@ -2466,11 +2610,11 @@
             "options": [
               {
                 "value": "tnbc",
-                "label_zh": "無法切除局部晚期或轉移性三陰性乳癌（ER、PR、HER2 皆陰性）"
+                "label_zh": "無法切除局部晚期或轉移性三陰性乳癌成人病人（ER、PR、HER2 皆陰性）"
               },
               {
                 "value": "hr_pos_her2_neg",
-                "label_zh": "無法切除局部晚期或轉移性 HR 陽性、HER2 陰性乳癌"
+                "label_zh": "無法切除局部晚期或轉移性 HR 陽性、HER2 陰性乳癌成人病人"
               }
             ]
           },
@@ -2504,7 +2648,7 @@
           },
           {
             "id": "hr_pos_prior_cdk46_visceral_and_two_chemo",
-            "prompt_zh": "（HR+/HER2- 族群）是否曾接受 CDK4/6 抑制劑 ≦ 12 個月併有內臟轉移，且曾接受至少兩線轉移性乳癌化學治療？",
+            "prompt_zh": "（HR+/HER2- 族群）是否曾接受 CDK4/6 抑制劑 ≦ 12 個月併有內臟轉移，且曾接受至少兩線轉移性乳癌化學治療（每線至少兩個完整療程，或於第二個療程中產生疾病惡化）？",
             "help_zh": null,
             "input_type": "boolean",
             "options": []
@@ -2520,6 +2664,12 @@
             "condition": {
               "op": "all",
               "items": [
+                {
+                  "op": "eq",
+                  "field": "is_adult",
+                  "value": true,
+                  "label_zh": "成人病人"
+                },
                 {
                   "op": "eq",
                   "field": "subtype",
@@ -2587,6 +2737,12 @@
               "items": [
                 {
                   "op": "eq",
+                  "field": "is_adult",
+                  "value": true,
+                  "label_zh": "成人病人"
+                },
+                {
+                  "op": "eq",
                   "field": "subtype",
                   "value": "hr_pos_her2_neg",
                   "label_zh": "無法切除局部晚期或轉移性 HR 陽性、HER2 陰性乳癌"
@@ -2605,7 +2761,7 @@
                   "op": "eq",
                   "field": "hr_pos_prior_cdk46_visceral_and_two_chemo",
                   "value": true,
-                  "label_zh": "曾接受 CDK4/6 抑制劑 ≦ 12 個月併內臟轉移，且曾接受至少兩線轉移性化療"
+                  "label_zh": "曾接受 CDK4/6 抑制劑 ≦ 12 個月併內臟轉移，且曾接受至少兩線轉移性化療（每線至少兩個完整療程，或於第二個療程中惡化）"
                 }
               ],
               "label_zh": "須同時符合以下條件"
@@ -2679,7 +2835,7 @@
               },
               {
                 "value": "her2_low_hr_neg",
-                "label_zh": "ER、PR 皆陰性且 HER2 弱陽性（IHC 1+ 或 IHC 2+/ISH-）"
+                "label_zh": "ER、PR 皆陰性且 HER2 弱陽性（IHC 1+ 或 IHC 2+/ISH-）之無法切除局部晚期或轉移性乳癌"
               }
             ]
           },
@@ -2722,6 +2878,13 @@
             "id": "prior_sacituzumab",
             "prompt_zh": "（HER2 弱陽性族群）先前是否曾使用過 sacituzumab govitecan？",
             "help_zh": "條文規定二者僅能擇一給付，不得互換。",
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "unresectable_or_metastatic",
+            "prompt_zh": "（HER2 弱陽性族群）是否為「無法切除的局部晚期或轉移性」乳癌（排除可切除之早期乳癌）？",
+            "help_zh": null,
             "input_type": "boolean",
             "options": []
           }
@@ -2813,6 +2976,12 @@
                   "field": "her2_group",
                   "value": "her2_low_hr_neg",
                   "label_zh": "ER、PR 皆陰性且 HER2 弱陽性（IHC 1+ 或 IHC 2+/ISH-）"
+                },
+                {
+                  "op": "eq",
+                  "field": "unresectable_or_metastatic",
+                  "value": true,
+                  "label_zh": "無法切除的局部晚期或轉移性乳癌"
                 },
                 {
                   "op": "eq",
@@ -2989,7 +3158,7 @@
           "乳癌"
         ],
         "summary_plain_zh": "PI3K 抑制劑，115/1/1 起給付與 fulvestrant 併用，用於曾接受 CDK4/6 抑制劑治療但疾病惡化，且具 ER 或 PR＞30%、HER-2 陰性與 PIK3CA 基因突變之停經後轉移性乳癌病人。",
-        "latest_effective_note_zh": "條文註記 115/1/1 生效。",
+        "latest_effective_note_zh": "條文註記至 115/6/1（新增與 capivasertib 併用 fulvestrant 僅得擇一給付規定）。",
         "questions": [
           {
             "id": "postmenopausal_post_cdk46",
@@ -3009,6 +3178,13 @@
             "id": "pik3ca_mutated",
             "prompt_zh": "基因檢測報告是否具有 PIK3CA 基因突變（且符合通則十二）？",
             "help_zh": null,
+            "input_type": "boolean",
+            "options": []
+          },
+          {
+            "id": "prior_capivasertib",
+            "prompt_zh": "先前是否曾給付 capivasertib 併用 fulvestrant 用於 PIK3CA 基因突變？",
+            "help_zh": "9.129.4 規定本藥品與 capivasertib 併用 fulvestrant 用於 PIK3CA 基因突變病人時，僅得擇一給付。",
             "input_type": "boolean",
             "options": []
           }
@@ -3040,13 +3216,24 @@
                   "field": "pik3ca_mutated",
                   "value": true,
                   "label_zh": "具有 PIK3CA 基因突變（符合通則十二）"
+                },
+                {
+                  "op": "not",
+                  "item": {
+                    "op": "eq",
+                    "field": "prior_capivasertib",
+                    "value": true,
+                    "label_zh": "先前已給付 capivasertib 併用 fulvestrant（PIK3CA 突變）"
+                  },
+                  "label_zh": "須排除先前給付 capivasertib 併用 fulvestrant"
                 }
               ],
               "label_zh": "須同時符合以下條件"
             },
             "key_limits_zh": [
               "核准後每 12 週需檢附療效評估資料再次申請，疾病惡化即必須停止使用。",
-              "每日最多處方 2 粒。"
+              "每日最多處方 2 粒。",
+              "本藥品併用 fulvestrant 與 capivasertib 併用 fulvestrant 用於 PIK3CA 基因突變病人時，僅得擇一給付（115/6/1 新增）。"
             ],
             "doctor_questions_zh": [
               "我的 PIK3CA 基因檢測是否已完成並符合健保通則十二規範？",
@@ -3073,6 +3260,13 @@
                 "page_number": 97,
                 "verbatim_quote": "3.每日最多處方2粒。",
                 "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+              },
+              {
+                "source_id": "nhi_9_129_1150601",
+                "article_or_section": "9.129.4（115/6/1 新增）",
+                "page_number": 2,
+                "verbatim_quote": "4.本藥品併用fulvestrant與capivasertib併用fulvestrant用於PIK3CA基因突變病人時，僅得擇一給付。(115/6/1)",
+                "url": "https://www.nhi.gov.tw/ch/dl-98965-4a58782b1fdd4aec84dd94f00dce8458-1.pdf"
               }
             ]
           }
@@ -3087,6 +3281,13 @@
             "page_number": 97,
             "verbatim_quote": "9.129.Alpelisib (如 Piqray）",
             "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060035"
+          },
+          {
+            "source_id": "nhi_9_129_1150601",
+            "article_or_section": "9.129 標題（115/6/1 修訂）",
+            "page_number": 1,
+            "verbatim_quote": "9.129.Alpelisib(如Piqray)：(115/1/1、115/6/1)",
+            "url": "https://www.nhi.gov.tw/ch/dl-98965-4a58782b1fdd4aec84dd94f00dce8458-1.pdf"
           }
         ]
       }

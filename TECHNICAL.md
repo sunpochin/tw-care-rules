@@ -36,9 +36,12 @@
   - 臺北市（`taipei_denture_116`，民國 115 年 12 月 16 日北市社老字第 1153206777 號令公告之 116 年實施計畫）
   - 桃園市（`taoyuan_denture_115`，民國 115 年 10 月 16 日修訂）
   - 臺南市（`tainan_denture_115`，115 年度實施計畫）
+- 健保署藥品給付規定後續修訂對照表 PDF（已匯入並逐字驗證）：
+  - 第 `9.72` 節 CDK4/6 抑制劑（`nhi_9_72_1151201`，民國 115 年 12 月 01 日生效）
+  - 第 `9.129` 節 Alpelisib（`nhi_9_129_1150601`，民國 115 年 06 月 01 日生效）
 
 ## 4. 已知限制與後續路線
 
-- 雙引擎抽取（`pypdf` + `pdfplumber`）已擴充至 **12 個抗癌瘤藥物專章（全站共 9 份官方 PDF / 110 筆已驗證逐字引句）**；惟 `osimertinib` 專章與 `alectinib` 在目前文字層仍未完整列出，後續可搭配 PDF 頁面轉圖視覺檢核逐步補齊。
+- 雙引擎抽取（`pypdf` + `pdfplumber`）已擴充至 **12 個抗癌瘤藥物專章（全站共 11 份官方 PDF / 118 筆已驗證逐字引句）**；惟 `osimertinib` 專章與 `alectinib` 在目前文字層仍未完整列出，後續可搭配 PDF 頁面轉圖視覺檢核逐步補齊。
 - 地方縣市加碼補助目前已完成臺北市、桃園市、臺南市三縣市假牙補助簡章驗證；其餘縣市歡迎透過 `tw-care-rules import-local-pdf` 匯入公開 `.gov.tw` 官方簡章 PDF 並逐筆通過 `verify --strict-pdf` 後納入編譯。
 - `web/` 目前採 Cloudflare Pages 部署；所有計算邏輯已完全獨立於 `src/engine/`，未來可無痛包裝為 Workers Static Assets 或提供靜態 JSON API。

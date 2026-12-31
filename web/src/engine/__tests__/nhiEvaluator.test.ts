@@ -103,14 +103,15 @@ describe('nhiEvaluator', () => {
     expect(matched.find((e) => e.branch.id === 'cdk46_postmenopausal')?.status).toBe('unmatched');
   });
 
-  it('CDK4/6 (9.72) 停經後分支正確檢核停經／未接受卵巢抑制條件（9.72.1.(5)）', () => {
+  it('CDK4/6 (9.72) 停經後分支正確檢核 115/12/1 新版 ER/PR≧1% 與停經條件（9.72.1.(5)）', () => {
     const cdk46 = RULEPACK.nhi_oncology.drugs.find((d) => d.id === 'cdk46_9_72');
     expect(cdk46).toBeDefined();
     if (!cdk46) return;
 
     const base = {
       patient_group: 'postmenopausal_distant',
-      hr_gt_30_her2_neg: true,
+      hr_ge_1_her2_neg: true,
+      hr_gt_30_her2_neg: false,
       no_visceral_crisis_no_cns: true,
       not_bone_only: true,
       prior_cdk46_or_everolimus_failed: false,
@@ -129,6 +130,32 @@ describe('nhiEvaluator', () => {
         (e) => e.branch.id === 'cdk46_postmenopausal',
       )?.status,
     ).toBe('matched');
+
+    // 9.72.3 併用 fulvestrant 仍維持 ER 或 PR > 30%
+    expect(
+      evaluateDrugRule(cdk46, {
+        ...base,
+        patient_group: 'post_endocrine_palbo_fulv',
+      }).find((e) => e.branch.id === 'cdk46_palbo_fulvestrant')?.status,
+    ).toBe('unmatched');
+
+    // 9.72.4 早期高復發風險乳癌輔助療法（限 ribociclib）
+    expect(
+      evaluateDrugRule(cdk46, {
+        patient_group: 'early_high_risk_ribociclib',
+        hr_gt_30_her2_neg: true,
+        early_high_risk_criteria_and_prereqs: true,
+        prior_cdk46_or_everolimus_failed: false,
+      }).find((e) => e.branch.id === 'cdk46_early_high_risk_ribociclib')?.status,
+    ).toBe('matched');
+    expect(
+      evaluateDrugRule(cdk46, {
+        patient_group: 'early_high_risk_ribociclib',
+        hr_gt_30_her2_neg: true,
+        early_high_risk_criteria_and_prereqs: false,
+        prior_cdk46_or_everolimus_failed: false,
+      }).find((e) => e.branch.id === 'cdk46_early_high_risk_ribociclib')?.status,
+    ).toBe('unmatched');
   });
 
   it('否定條件節點保留 op === "not" 與子節點狀態語意', () => {
@@ -158,6 +185,7 @@ describe('nhiEvaluator', () => {
     expect(sg).toBeDefined();
     if (sg) {
       const sgRes = evaluateDrugRule(sg, {
+        is_adult: true,
         subtype: 'tnbc',
         tnbc_prior_two_systemic_and_taxane: true,
         ecog_le_1: true,
@@ -166,7 +194,19 @@ describe('nhiEvaluator', () => {
       expect(sgRes.find((e) => e.branch.id === 'sg_tnbc')?.status).toBe('matched');
       expect(sgRes.find((e) => e.branch.id === 'sg_hr_pos_her2_neg')?.status).toBe('unmatched');
 
+      // 非成人應排除兩個分支
+      const sgMinor = evaluateDrugRule(sg, {
+        is_adult: false,
+        subtype: 'tnbc',
+        tnbc_prior_two_systemic_and_taxane: true,
+        ecog_le_1: true,
+        prior_tdxd: false,
+      });
+      expect(sgMinor.find((e) => e.branch.id === 'sg_tnbc')?.status).toBe('unmatched');
+      expect(sgMinor.find((e) => e.branch.id === 'sg_hr_pos_her2_neg')?.status).toBe('unmatched');
+
       const sgBlocked = evaluateDrugRule(sg, {
+        is_adult: true,
         subtype: 'hr_pos_her2_neg',
         active_brain_metastasis: true,
         hr_pos_prior_cdk46_visceral_and_two_chemo: true,
@@ -185,6 +225,24 @@ describe('nhiEvaluator', () => {
       });
       expect(tdxdRes.find((e) => e.branch.id === 'tdxd_her2_pos_2l')?.status).toBe('matched');
       expect(tdxdRes.find((e) => e.branch.id === 'tdxd_her2_low_hr_neg')?.status).toBe('unmatched');
+
+      // 可切除早期乳癌不可符合 HER2 弱陽性分支
+      const tdxdEarly = evaluateDrugRule(tdxd, {
+        her2_group: 'her2_low_hr_neg',
+        unresectable_or_metastatic: false,
+        ecog_le_1: true,
+        prior_chemo_at_least_one: true,
+        prior_sacituzumab: false,
+      });
+      expect(tdxdEarly.find((e) => e.branch.id === 'tdxd_her2_low_hr_neg')?.status).toBe('unmatched');
+      const tdxdAdv = evaluateDrugRule(tdxd, {
+        her2_group: 'her2_low_hr_neg',
+        unresectable_or_metastatic: true,
+        ecog_le_1: true,
+        prior_chemo_at_least_one: true,
+        prior_sacituzumab: false,
+      });
+      expect(tdxdAdv.find((e) => e.branch.id === 'tdxd_her2_low_hr_neg')?.status).toBe('matched');
     }
 
     const ami = RULEPACK.nhi_oncology.drugs.find((d) => d.id === 'amivantamab_9_126');
@@ -214,13 +272,23 @@ describe('nhiEvaluator', () => {
           postmenopausal_post_cdk46: true,
           hr_gt_30_her2_neg: true,
           pik3ca_mutated: true,
+          prior_capivasertib: false,
         })[0]?.status,
       ).toBe('matched');
       expect(
         evaluateDrugRule(alp, {
           postmenopausal_post_cdk46: true,
           hr_gt_30_her2_neg: true,
+          pik3ca_mutated: true,
+          prior_capivasertib: true,
+        })[0]?.status,
+      ).toBe('unmatched');
+      expect(
+        evaluateDrugRule(alp, {
+          postmenopausal_post_cdk46: true,
+          hr_gt_30_her2_neg: true,
           pik3ca_mutated: false,
+          prior_capivasertib: false,
         })[0]?.status,
       ).toBe('unmatched');
     }
