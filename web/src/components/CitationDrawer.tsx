@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronUp, ExternalLink, ShieldCheck } from 'lucide-react';
 import type { CitationAnchor } from '../engine/types';
 import { SOURCE_BY_ID } from '../engine/rulepackLoader';
+import { buildCitationFeedbackUrl } from '../engine/citationFeedback';
 
 interface CitationDrawerProps {
   citations: CitationAnchor[];
@@ -62,6 +63,18 @@ export function CitationDrawer({ citations, label = '查看官方原文引句與
                 <blockquote className="mt-1.5 border-l-2 border-teal-500 pl-2.5 text-stone-800 leading-relaxed">
                   「{anchor.verbatim_quote}」
                 </blockquote>
+                <div className="mt-2 flex justify-end">
+                  {/* 僅以公開引用欄位預填勘誤 Issue，不存取或傳遞任何使用者問卷答案 */}
+                  <a
+                    href={buildCitationFeedbackUrl(anchor, src?.law_title)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-stone-600 underline hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-500 rounded"
+                  >
+                    回報條文修法／頁碼勘誤
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
               </li>
             );
           })}

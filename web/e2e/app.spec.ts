@@ -47,6 +47,15 @@ test('長照試算與三縣市已驗證假牙補助卡片（Issue #8）', async 
   await expect(taipeiCard.getByRole('link', { name: '官方來源頁面' }).first()).toBeVisible();
   await expect(taipeiCard.getByRole('link', { name: '全國法規資料庫' })).toHaveCount(0);
 
+  const errataLink = taipeiCard.getByRole('link', { name: '回報條文修法／頁碼勘誤' }).first();
+  await expect(errataLink).toBeVisible();
+  await expect(errataLink).toHaveAttribute('target', '_blank');
+  await expect(errataLink).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(errataLink).toHaveAttribute(
+    'href',
+    /^https:\/\/github\.com\/sunpochin\/tw-care-rules\/issues\/new\?template=bug-report\.yml&/,
+  );
+
   assertNoErrors();
 });
 
