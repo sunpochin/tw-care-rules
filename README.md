@@ -76,6 +76,7 @@ uv run tw-care-rules import-local-pdf \
 cd web
 npm ci
 npm run lint && npm run typecheck && npm run test && npm run build
+npx playwright install chromium && npm run test:e2e
 npm run dev
 ```
 
